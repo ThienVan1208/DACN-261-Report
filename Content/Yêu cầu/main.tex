@@ -81,8 +81,8 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
     \item \textbf{Tính sẵn sàng thương mại hóa cho Smart Customization:} Quy trình tạo nhân vật 3D của bản phát hành phải tự chủ về thuật toán khi chạy và không tích hợp các mô hình có giấy phép phi thương mại (như HRN hoặc IC-Light), bảo đảm an toàn pháp lý khi phát hành sản phẩm công khai. Riêng mô hình nghiên cứu HRN chỉ được dùng ngoại tuyến để sinh nhãn huấn luyện ở giai đoạn nghiên cứu và phải được thay bằng nguồn dữ liệu sạch bản quyền trước khi phát hành.
     \item \textbf{Hiệu năng tính toán:}
     \begin{itemize}
-        \item Chế độ chơi thực tế duy trì tốc độ khung hình ổn định từ $60$ khung hình/giây trở lên trên máy tính cá nhân tầm trung (cạc đồ họa RTX 4050 Laptop).
-        \item Thời gian phản hồi trung bình của tác nhân AI trong trận đấu thực tế dưới $0.5$ giây mỗi nước đi (mục tiêu dưới $100$ mili-giây đối với thành phần đánh giá nhanh ở độ sâu 4).
+        \item Chế độ chơi thực tế duy trì tốc độ khung hình ổn định từ $60$ khung hình/giây trở lên trên máy tính cá nhân tầm trung.
+        \item Thời gian phản hồi trung bình của tác nhân AI trong trận đấu thực tế dưới $3$ giây mỗi nước đi.
         \item Chế độ mô phỏng không hiển thị đồ họa cho phép chạy hàng trăm ván đấu trong vài chục giây mà không gây rò rỉ bộ nhớ.
     \end{itemize}
     \item \textbf{Hiệu quả băng thông mạng (Network Efficiency):} Tối ưu kích thước gói tin đồng bộ nước đi xuống mức tối thiểu (dưới $100$ bytes cho chuỗi 10 lần thăm dò) để bảo đảm tính ổn định kể cả trên đường truyền mạng thông thường.
@@ -91,6 +91,6 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 
 \subsection{Yêu cầu kỹ thuật và trải nghiệm người dùng}
 \begin{itemize}
-    \item \textbf{Nền tảng mục tiêu:} Hệ điều hành Windows (ứng dụng PC 64-bit), xây dựng trên nền tảng Unity 6 \cite{unity6} với ngôn ngữ C\# kết hợp môi trường Python (PyTorch, PyTorch3D \cite{pytorch3d}, ONNX Runtime, MediaPipe \cite{mediapipe}) phục vụ huấn luyện AI và quy trình tái tạo nhân vật 3D cục bộ.
+    \item \textbf{Nền tảng mục tiêu:} Hệ điều hành Windows, xây dựng trên nền tảng Unity 6 với ngôn ngữ C\# kết hợp môi trường Python (PyTorch, PyTorch3D, ONNX Runtime, MediaPipe) phục vụ huấn luyện AI và quy trình tái tạo nhân vật 3D cục bộ.
     \item \textbf{Trải nghiệm người dùng:} Cung cấp phản hồi hình ảnh và âm thanh tức thời khi di chuột qua ô cờ, chọn quân, di chuyển, va chạm khiên hoặc hợp thể; bố cục giao diện tự co giãn theo độ phân giải màn hình và trình bày rõ ràng trạng thái điểm hành động để giảm bớt độ phức tạp cho người mới làm quen với luật hợp thể.
 \end{itemize}

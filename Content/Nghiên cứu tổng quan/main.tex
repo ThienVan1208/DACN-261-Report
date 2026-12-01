@@ -34,9 +34,9 @@ Các công cụ hỗ trợ quản lý và triển khai gồm:
 \end{table}
 
 \subsubsection{Kiến trúc và các mẫu thiết kế nhóm lựa chọn}
-Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc lục giác tách biệt lõi xử lý khỏi đồ họa \cite{cockburn} kết hợp cô lập dịch vụ theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
+Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc lục giác tách biệt lõi xử lý khỏi đồ họa kết hợp cô lập dịch vụ theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
 \begin{itemize}
-    \item \textbf{Tách biệt lõi xử lý và các cổng giao tiếp chuẩn \cite{cockburn}:} Đặt toàn bộ thực thể bàn cờ và quy tắc thẩm định trong vùng lõi độc lập khỏi đồ họa 3D. Mọi tương tác vào ra của ván đấu đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, từ mạng trực tuyến hoặc từ AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị hoặc bộ ghi nhận thực nghiệm.
+    \item \textbf{Tách biệt lõi xử lý và các cổng giao tiếp chuẩn:} Đặt toàn bộ thực thể bàn cờ và quy tắc thẩm định trong vùng lõi độc lập khỏi đồ họa 3D. Mọi tương tác vào ra của ván đấu đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, từ mạng trực tuyến hoặc từ AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị hoặc bộ ghi nhận thực nghiệm.
     \item \textbf{Cô lập dịch vụ theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột khi chạy song song nhiều bàn cờ huấn luyện AI, mỗi bàn đấu sở hữu một vùng quản lý dịch vụ riêng được lắp ráp linh hoạt theo từng chế độ chơi.
     \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất; sau khi lõi luật xử lý xong sẽ phát ra một đợt sự kiện theo đúng trình tự xảy ra, giúp tầng hiển thị diễn hoạt tuần tự còn các bộ theo dõi huấn luyện vẫn lắng nghe độc lập.
     \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý rõ ràng 5 trạng thái hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị đánh trúng và bị tiêu diệt), giúp mã xử lý hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân cờ mới.
@@ -107,15 +107,15 @@ Thuật toán Minimax tìm nước đi tối ưu trong trò chơi đối kháng 
     \item \textbf{Giảm độ sâu thăm dò có kiểm chứng lại theo mạng chính sách:} Khi kết hợp với mạng nơ-ron gợi ý nước đi, bộ tìm kiếm duyệt đủ độ sâu cho nước đi tốt nhất từ bảng hoán vị, nhóm nước đi có xác suất cao và toàn bộ nước ăn quân hoặc hợp thể; với các nước đi tĩnh ít tiềm năng hơn, hệ thống duyệt nông hơn để tiết kiệm thời gian và tự động kiểm chứng lại ở độ sâu đầy đủ nếu phát hiện điểm số vượt trội.
 \end{itemize}
 
-\subsubsection{Học tăng cường PPO tự đấu và định hình phần thưởng (thành phần huấn luyện Hybrid Bot)}
-Huấn luyện học tăng cường từ con số không trên trò chơi có tín hiệu thưởng thưa (chỉ phân định thắng thua khi tiêu diệt Vua) thường hội tụ rất chậm. Mạng chính sách của Hybrid Bot được huấn luyện bằng thuật toán \textbf{PPO} \cite{ppo} qua tự đấu trên nhiều bàn cờ song song, trên nền tảng \textbf{Unity ML-Agents} \cite{mlagents}:
+\subsubsection{Học tăng cường tự đấu và định hình phần thưởng (thành phần huấn luyện Hybrid Bot)}
+Huấn luyện học tăng cường từ con số không trên trò chơi có tín hiệu thưởng thưa (chỉ phân định thắng thua khi tiêu diệt Vua) thường hội tụ rất chậm. Mạng chính sách của Hybrid Bot được huấn luyện bằng thuật toán \textbf{PPO} qua tự đấu trên nhiều bàn cờ song song, trên nền tảng \textbf{Unity ML-Agents}:
 \begin{itemize}
     \item \textbf{Học tăng cường tối ưu chính sách cắt ngưỡng (PPO):} Tinh chỉnh chính sách chọn nước đi $\pi_\theta(a|s)$ bằng hàm mục tiêu cắt ngưỡng, ngăn bước cập nhật quá lớn làm sụp đổ chiến thuật đã học:
     \begin{equation}
         L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\left( r_t(\theta)\hat{A}_t,\; \text{clip}\left(r_t(\theta), 1-\epsilon, 1+\epsilon\right)\hat{A}_t \right) \right]
     \end{equation}
     trong đó $r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{\text{old}}}(a_t|s_t)}$ là tỷ số xác suất giữa chính sách mới và cũ, còn $\hat{A}_t$ là ước lượng mức độ lợi thế của hành động.
-    \item \textbf{Định hình phần thưởng theo hàm thế năng \cite{potential_shaping}:} Để cung cấp tín hiệu dẫn hướng đều đặn hơn trong trận mà không làm lệch mục tiêu thắng thua gốc, phần thưởng trung gian được tính từ chênh lệch điểm đánh giá thế cờ của mạng NNUE:
+    \item \textbf{Định hình phần thưởng theo hàm thế năng:} Để cung cấp tín hiệu dẫn hướng đều đặn hơn trong trận mà không làm lệch mục tiêu thắng thua gốc, phần thưởng trung gian được tính từ chênh lệch điểm đánh giá thế cờ của mạng NNUE:
     \begin{equation}
         F(s_t, s_{t+1}) = \lambda \cdot \left( \gamma \Phi_{\text{NNUE}}(s_{t+1}, p) - \Phi_{\text{NNUE}}(s_t, p) \right)
     \end{equation}
@@ -124,8 +124,8 @@ Huấn luyện học tăng cường từ con số không trên trò chơi có t�
 \subsubsection{Mạng đánh giá nhanh dạng dư (Residual NNUE)}
 Lấy cảm hứng từ kiến trúc \textbf{NNUE} trong máy đánh cờ Stockfish \cite{nnue}, thay vì chạy suy luận mạng nơ-ron nặng ở từng nút lá của cây tìm kiếm, nhóm sử dụng một mạng nơ-ron gọn ba tầng ($654 \to 128 \to 64 \to 1$) tận dụng tính thưa của bàn cờ $6 \times 6$: chỉ cộng dồn trọng số tại những ô thực sự có quân cờ hoặc vật cản và bỏ qua toàn bộ ô trống. Nhóm chỉ sử dụng biến thể \textbf{dạng dư (Residual NNUE)}: điểm đánh giá vật chất và kỹ năng viết tay đóng vai trò mốc neo, còn mạng nơ-ron chỉ học phần hiệu chỉnh vị trí và chiến thuật tinh tế trong biên độ giới hạn $[-3.0, +3.0]$. Cách làm này tránh sai lệch nghiêm trọng về giá trị quân cờ và giúp thứ tự đánh giá nút lá chính xác hơn nên cắt tỉa Alpha-Beta hiệu quả hơn.
 
-\subsubsection{Tiến hóa hàm đánh giá biểu tượng bằng Mô hình Ngôn ngữ Lớn (nền tảng LLM Bot)}
-Song song với hướng học sâu của Hybrid Bot, nhóm nghiên cứu hướng \textbf{LLM Bot} theo phương pháp \textbf{FunSearch} \cite{funsearch} nhằm tạo ra tri thức chiến thuật có thể đọc hiểu và kiểm chứng được. Khác với việc gọi LLM chọn nước đi ở từng lượt, hệ thống chỉ dùng Gemini API \textbf{một lần ngoại tuyến} để sinh và tiến hóa các đoạn quy tắc đánh giá ngắn gọn, phân loại theo 8 tình huống chiến thuật của ván đấu (luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp thể, tàn cuộc ít quân, tranh chấp khiên, Vua bị đe dọa, đua phong cấp Tốt, dự trữ AP cao). Mỗi quy tắc sinh ra đều trải qua 4 bước sàng lọc tự động về tính hợp lệ, tốc độ, tính đối xứng và tỷ lệ thắng đối kháng trước khi được lưu vào ngân hàng luật; sau đó các luật được biên dịch sẵn nên không tốn chi phí gọi API trong lúc thi đấu.
+\subsubsection{Tiến hóa hàm đánh giá bằng Mô hình Ngôn ngữ Lớn}
+Song song với hướng học sâu của Hybrid Bot, nhóm nghiên cứu hướng \textbf{LLM Bot} theo phương pháp \textbf{FunSearch} \cite{funsearch} nhằm tạo ra chiến thuật có thể đọc hiểu và kiểm chứng được. Khác với việc gọi LLM chọn nước đi ở từng lượt, hệ thống chỉ dùng Gemini API \textbf{một lần ngoại tuyến} để sinh và tiến hóa các đoạn quy tắc đánh giá ngắn gọn, phân loại theo 8 tình huống chiến thuật của ván đấu (luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp thể, tàn cuộc ít quân, tranh chấp khiên, Vua bị đe dọa, đua phong cấp Tốt, dự trữ AP cao). Mỗi quy tắc sinh ra đều trải qua 4 bước sàng lọc tự động về tính hợp lệ, tốc độ, tính đối xứng và tỷ lệ thắng đối kháng trước khi được lưu vào ngân hàng luật; sau đó các luật được biên dịch sẵn nên không tốn chi phí gọi API trong lúc thi đấu.
 
 \subsection{Bài toán tùy biến nhân vật 3D (Smart Customization) và khảo sát hướng tiếp cận}
 \subsubsection{Bài toán đặt ra và các phương pháp triển khai trên mạng hiện nay}

@@ -49,7 +49,7 @@ Bàn cờ gồm $36$ ô được đánh chỉ số từ $0$ đến $35$ theo cô
     \end{tabularx}
 \end{table}
 
-\subsubsection{Kinh tế điểm hành động (AP) và cơ chế chống kéo dài trận đấu}
+\subsubsection{Điểm hành động (AP) và cơ chế chống kéo dài trận đấu}
 Thay vì cho phép mọi quân cờ di chuyển miễn phí với cự ly bất kỳ như cờ vua cổ điển, mỗi hành động trong \textit{Convergence Chess} đều tiêu hao Điểm hành động (AP) theo quy tắc cân bằng linh hoạt:
 \begin{itemize}
     \item Hai bên khởi đầu với lượng AP bằng nhau ($3$ AP). Ở đầu mỗi lượt, người chơi được hồi $+2$ AP (cộng thêm $+1$ AP cho mỗi quân đang sở hữu kỹ năng cộng thêm AP), tích lũy tối đa đến ngưỡng \textbf{5 AP} và không bao giờ giảm xuống dưới $0$.
@@ -60,7 +60,7 @@ Thay vì cho phép mọi quân cờ di chuyển miễn phí với cự ly bất 
 \subsubsection{Cơ chế hợp thể quân cờ, khiên hộ mệnh và đòn bồi Surge}
 Điểm sáng tạo cốt lõi tạo nên tên gọi \textit{Convergence Chess} là hệ thống hợp thể quân cờ:
 \begin{enumerate}
-    \item \textbf{Điều kiện và chi phí hợp thể:} Một quân đồng minh A (quân nguồn, không phải Vua) di chuyển hợp lệ vào ô của quân đồng minh B (quân đích, không phải Vua) sẽ tiêu tốn tổng AP bằng chi phí di chuyển. Sau khi hợp thể, quân A rời khỏi bàn cờ; quân B giữ nguyên vị trí, kế thừa kỹ năng di chuyển gốc của A và đồng thời \textbf{thức tỉnh} kỹ năng đặc biệt của A. Để bảo đảm tính cân bằng, luật áp dụng hai giới hạn cứng: không cho phép hợp thể hai quân cùng loại cơ bản ban đầu và mỗi quân cờ chỉ được tham gia hợp thể tối đa một lần trong suốt ván đấu.
+    \item \textbf{Điều kiện và chi phí hợp thể:} Một quân đồng minh A (quân nguồn, không phải Vua) di chuyển hợp lệ vào ô của quân đồng minh B (quân đích, không phải Vua) sẽ tiêu tốn tổng AP bằng chi phí di chuyển. Sau khi hợp thể, quân A rời khỏi bàn cờ; quân B giữ nguyên vị trí, kế thừa kỹ năng di chuyển gốc của A và đồng thời \textbf{thức tỉnh} kỹ năng đặc biệt của A. Để bảo đảm tính cân bằng, luật áp dụng hai giới hạn cứng: không cho phép hợp thể hai quân cùng loại ban đầu và mỗi quân cờ chỉ được tham gia hợp thể tối đa một lần trong suốt ván đấu.
     \item \textbf{Cơ chế đòn bồi (Surge):} Ngay sau khi quân B hoàn tất hợp thể, nếu người chơi vẫn còn đủ AP cho ít nhất một nước đi hoặc đòn tấn công hợp lệ từ chính quân B, hệ thống sẽ mở giai đoạn \textbf{đòn bồi (Surge)} ngay trong lượt đó. Người chơi có thể chọn tung thêm một nước đi bồi bằng quân vừa hợp thể hoặc kết thúc lượt để giữ lại AP mà \textbf{không bị trừ} số lần bỏ lượt.
     \item \textbf{Tương tác giữa Khiên hộ mệnh và Phá khiên:} Khi một quân địch không có kỹ năng Phá khiên tấn công mục tiêu đang mang Khiên hộ mệnh, lớp khiên sẽ vỡ, mục tiêu sống sót tại chỗ còn kẻ tấn công bị đẩy ngược về ô xuất phát và vẫn mất AP. Ngược lại, kẻ tấn công có kỹ năng Phá khiên sẽ xuyên qua lớp khiên và tiêu diệt mục tiêu ngay lập tức.
     \item \textbf{Phong cấp Tốt:} Khi quân Tốt tiến tới hàng cuối cùng bên sân đối phương, quân này lập tức tiến hóa thành Hậu, nhận kỹ năng rút AP đối thủ trong khi vẫn bảo lưu các kỹ năng sẵn có.
