@@ -51,7 +51,7 @@ Không gian hành động rời rạc gồm $36 \times 36 + 1 = 1{,}297$ lựa c
 \subsubsection{Hướng tác nhân 1: Hybrid Bot}
 \textbf{Hybrid Bot} kết hợp giữa tìm kiếm cây trò chơi cổ điển và học sâu nhằm khắc phục cả tầm nhìn ngắn hạn của mạng chính sách thuần túy lẫn giới hạn của hàm đánh giá viết tay. Hybrid Bot gồm ba thành phần:
 \begin{enumerate}
-    \item \textbf{Khung tìm kiếm Minimax Alpha-Beta tối ưu:} Cài đặt tìm kiếm cây trò chơi với cắt tỉa Alpha-Beta, bảng hoán vị 64-bit Zobrist, ghi nhớ nước cắt tỉa tốt theo độ sâu, bảng điểm lịch sử cho nước đi tĩnh, ưu tiên duyệt nước ăn quân hoặc hợp thể và tự động gia hạn tối đa $2$ tầng tìm kiếm khi xuất hiện đòn bồi Surge. Cấu hình mặc định tìm kiếm ở độ sâu $4$.
+    \item \textbf{Khung tìm kiếm Minimax Alpha-Beta tối ưu:} Cài đặt tìm kiếm cây trò chơi với cắt tỉa Alpha-Beta, bảng hoán vị 64-bit Zobrist, ghi nhớ nước cắt tỉa tốt theo độ sâu, bảng điểm lịch sử cho nước đi tĩnh, ưu tiên duyệt nước ăn quân hoặc hợp thể và không trừ độ sâu khi kích hoạt đòn bồi Surge để xét trọn bước bồi trước khi chuyển lượt. Cấu hình mặc định tìm kiếm ở độ sâu $4$.
     \item \textbf{Mạng chính sách gợi ý nước đi:} Huấn luyện bằng học tăng cường PPO tự đấu \cite{ppo} trên nhiều bàn cờ chạy song song, kết hợp định hình phần thưởng theo hàm thế năng của mạng Residual NNUE \cite{potential_shaping}:
     \[
         \Delta V_{\text{NNUE}} = \text{hệ số} \cdot \left(\gamma \Phi(s_{t+1}, p) - \Phi(s_t, p)\right)
