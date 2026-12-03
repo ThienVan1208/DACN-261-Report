@@ -17,7 +17,7 @@ interface "Cổng lắng nghe sự kiện" as OutPort {
 }
 
 class "Hàng đợi diễn hoạt bất đồng bộ" as VisualQ {
-  +Phát lần lượt 8 nhóm sự kiện trọng tâm
+  +Phát lần lượt 10 loại sự kiện
   +Phát tín hiệu cập nhật bảng thông số
   +Tự hủy an toàn khi chuyển màn chơi()
 }

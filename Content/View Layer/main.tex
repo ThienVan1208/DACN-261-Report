@@ -10,7 +10,7 @@ Từ phân tích bài toán đồng bộ hiển thị ở Mục 3.6, tầng hi�
 \end{itemize}
 
 \subsubsection{Thiết kế bàn cờ 3D, bộ quân cờ Trung cổ và điều phối hoạt họa}
-Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ chức theo cấu trúc đối tượng tái sử dụng (\texttt{Prefab}, minh họa tại Hình \ref{fig:unity_view_prefabs}):
+Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ chức theo cấu trúc mẫu vật thể tái sử dụng (minh họa tại Hình \ref{fig:unity_view_prefabs}):
 \begin{itemize}
     \item \textbf{Hiển thị bàn cờ và ô cờ 3D:} Tự động dựng lưới $36$ ô cờ 3D và các mô hình vật cản vùng trung tuyến khớp dữ liệu từ lõi trò chơi; phản hồi trực tiếp thao tác di chuột và tô sáng phân biệt rõ ba nhóm nước đi: ô di chuyển thông thường, ô tấn công quân địch và ô hợp thể với quân đồng minh.
     \item \textbf{Bộ 6 quân cờ 3D phong cách Trung cổ:} Toàn bộ khối hình học tạm ở giai đoạn dựng khung đã được thay thế bằng $6$ mẫu nhân vật 3D đặc trưng: Nhà vua (Vua), Pháp sư Hắc ám (Hậu), Hiệp sĩ Đại kiếm (Mã), Hiệp sĩ Khiên kiếm (Xe), Pháp sư Tập sự (Tốt) và Ma cà rồng (Tượng). Mỗi quân cờ vận hành bằng máy trạng thái $5$ pha (đứng chờ, di chuyển, tấn công, bị đánh trúng và bị tiêu diệt) kèm biểu tượng nhận diện phe và loại quân nổi trong không gian 3D.
@@ -19,18 +19,18 @@ Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ ch�
 
 \begin{figure}[H]
     \centering
-    \screenshotplaceholder{Content/View Layer/images/unity\_view\_board\_prefabs.png}{Chụp ảnh màn chơi bàn cờ 3D trong Scene View cùng danh sách các Prefab 6 quân cờ Trung cổ và ô cờ trong Unity Editor.}
-    \caption{Tổ chức không gian bàn cờ 3D và hệ thống Prefab quân cờ Trung cổ trong Unity 6}
+    \includegraphics[width=0.98\textwidth]{Content/View Layer/images/unity_view_board_prefabs.png}
+    \caption{Tổ chức không gian bàn cờ 3D và bộ mẫu quân cờ Trung cổ trong Unity 6}
     \label{fig:unity_view_prefabs}
 \end{figure}
 
 \subsubsection{Kiến trúc giao diện người dùng và luồng màn hình chính}
 Toàn bộ giao diện trò chơi được thiết lập tự co giãn theo độ phân giải màn hình và quản lý tập trung qua các thành phần chính:
 \begin{itemize}
-    \item \textbf{Quản lý màn hình và hộp thoại tập trung:} Toàn bộ màn hình chính và hộp thoại bật lên được quản lý qua một bảng ánh xạ duy nhất lập chỉ mục ngay khi khởi động, giúp bật/tắt bất đồng bộ các màn hình và xếp chồng hộp thoại gọn gàng mà không chồng chéo giao diện.
+    \item \textbf{Quản lý màn hình và hộp thoại tập trung:} Toàn bộ màn hình chính và hộp thoại bật lên được quản lý tại một điểm điều phối trung tâm, giúp chuyển đổi mượt mà giữa các màn hình và xếp chồng các hộp thoại gọn gàng mà không bị chồng chéo giao diện.
     \item \textbf{Màn hình xây dựng đội hình:} Gồm bảng thẻ quân cờ, lưới $12$ ô sân nhà và hình bóng kéo thả trực quan; tự động đọc hạn mức ngân sách $12$ điểm, khóa các quân vượt ngân sách hoặc đang khóa mua trước trận và tự động phản chiếu đúng hướng bàn cờ cho cả hai phe.
     \item \textbf{Màn hình sảnh chờ trực tuyến (\texttt{UIPopupLobby}):} Cho phép chọn khu vực máy chủ Photon, tạo hoặc vào phòng theo mã, hiển thị danh sách người chơi ở 3 nhóm Trắng -- Đen -- Khán giả, đổi vị trí và bật trạng thái sẵn sàng.
-    \item \textbf{Bảng thông số trong trận:} Hiển thị thanh điểm hành động hiện tại cùng lượng điểm dự kiến hồi ở lượt kế tiếp cho cả hai phe, nút bỏ lượt kèm số lượt bỏ còn lại, thẻ xem nhanh kỹ năng của quân cờ đang chọn, danh sách lịch sử nước đi cho phép xem lại thế cờ trước đó, danh sách quân cờ đã bị tiêu diệt và bảng thông báo khi kết thúc trận. Bối cảnh sàn đấu đồng thời được hoàn thiện ánh sáng, bầu trời 3D và hiệu ứng chuyển cảnh mờ.
+    \item \textbf{Bảng thông số trong trận:} Hiển thị thanh điểm hành động hiện tại cùng lượng điểm dự kiến hồi ở lượt kế tiếp cho cả hai phe, nút bỏ lượt kèm số lượt bỏ còn lại, thẻ xem nhanh kỹ năng của quân cờ đang chọn, danh sách lịch sử nước đi cho phép xem lại thế cờ trước đó và bảng thông báo khi kết thúc trận; riêng khung giao diện cho danh sách quân cờ đã bị tiêu diệt đã được bố trí sẵn nhưng chưa nối dữ liệu thực tế trong Giai đoạn 1. Bối cảnh sàn đấu đồng thời được hoàn thiện ánh sáng, bầu trời 3D và hiệu ứng chuyển cảnh mờ.
 \end{itemize}
 
 \subsubsection{Đánh giá ưu và nhược điểm của tầng hiển thị hướng sự kiện}

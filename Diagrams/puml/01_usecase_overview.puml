@@ -37,13 +37,13 @@ left to right direction
 actor "Người chơi chính\n(Player 1)" as P1
 actor "Người chơi 2 /\nĐối thủ Online" as P2
 actor "Khán giả\n(Spectator)" as Spec
-actor "Bot AI\n(Minimax/RL/NNUE/LLM)" as Bot
+actor "Tác nhân AI\n(Hybrid Bot / LLM Bot)" as Bot
 
 rectangle "Hệ thống game Convergence Chess (Giai đoạn 1 - DACN)" {
   package "Chuẩn bị và cấu hình" {
-    usecase "UC01: Xây dựng và lưu đội hình\n(Squad Builder - 12 Slot Points)" as UC1
-    usecase "UC02: Cài đặt tên người chơi & hệ thống\n(UIPopupSettings / SaveLoad)" as UC2
-    usecase "UC03: Tùy biến nhân vật 3D từ ảnh\n(Smart Customization - CLI)" as UC3
+    usecase "UC01: Xây dựng và lưu đội hình\n(Ngân sách 12 điểm)" as UC1
+    usecase "UC02: Cài đặt tên người chơi & hệ thống\n(Lưu cấu hình cục bộ)" as UC2
+    usecase "UC03: Tùy biến nhân vật 3D từ ảnh\n(Màn thử nghiệm độc lập)" as UC3
   }
   package "Quản lý phòng Online" {
     usecase "UC04: Chọn khu vực máy chủ\n(Photon Region)" as UC4
@@ -52,10 +52,10 @@ rectangle "Hệ thống game Convergence Chess (Giai đoạn 1 - DACN)" {
   }
   package "Thi đấu chiến thuật 6x6" {
     usecase "UC07: Đấu PvE với Bot AI" as UC7
-    usecase "UC08: Đấu PvP Offline (Hotseat)" as UC8
+    usecase "UC08: Đấu PvP Offline (Cùng máy)" as UC8
     usecase "UC09: Đấu PvP Online (Photon Fusion)" as UC9
-    usecase "UC10: Di chuyển, Tấn công, Hợp thể\n(Merge) và Surge Phase" as UC10
-    usecase "UC11: Bỏ lượt (Pass Turn)\n& Khung đầu hàng (GĐ2)" as UC11
+    usecase "UC10: Di chuyển, Tấn công, Hợp thể\nvà đòn bồi Surge" as UC10
+    usecase "UC11: Bỏ lượt\n& Khung đầu hàng (GĐ2)" as UC11
     usecase "UC12: Quan sát trận đấu trực tiếp" as UC12
   }
 }

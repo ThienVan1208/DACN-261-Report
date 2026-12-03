@@ -48,7 +48,7 @@ class "Quân cờ & 9 kỹ năng" as Piece {
 class "Bộ thẩm định luật chơi" as Validator {
   +Kiểm tra nước đi hợp lệ & chi phí AP()
   +Sinh danh sách nước đi hợp lệ()
-  +Kiểm tra chiếu Vua & hết nước đi()
+  +Kiểm tra hết nước đi hợp lệ()
 }
 
 class "Bộ mã hóa 654 đặc trưng" as Encoder {
@@ -58,20 +58,21 @@ class "Bộ mã hóa 654 đặc trưng" as Encoder {
 class "Khung tìm kiếm Minimax Alpha-Beta" as Minimax {
   +Cắt tỉa Alpha-Beta & bảng Zobrist 64-bit
   +Gia hạn độ sâu khi có Surge (tối đa 2)
-  +Giảm độ sâu thăm dò theo mạng chính sách()
+  +Giảm độ sâu thăm dò nước đi xếp sau()
 }
 
-class "Mạng chính sách (BC / PPO)" as PolicyNet {
+class "Mạng chính sách (PPO)" as PolicyNet {
   +Gợi ý phân phối xác suất nước đi()
+  +Ưu tiên nhóm nước cho tìm kiếm()
 }
 
-class "Mạng đánh giá nhanh NNUE" as NNUE {
+class "Mạng đánh giá nhanh Residual NNUE" as NNUE {
   +Kiến trúc thưa 654 -> 128 -> 64 -> 1
-  +Biến thể Residual NNUE (hiệu chỉnh dư)()
+  +Mốc neo viết tay + hiệu chỉnh dư [-3, +3]()
 }
 
 class "Hybrid Bot" as HybridBot {
-  +Kết hợp Minimax + Chính sách PPO + NNUE()
+  +Kết hợp Minimax + Chính sách PPO + Residual NNUE()
 }
 
 class "LLM Bot" as LLMBot {
@@ -79,7 +80,7 @@ class "LLM Bot" as LLMBot {
 }
 
 class "Ngân hàng luật biểu tượng" as LLMBank {
-  +5 mô-đun kiểm định theo 8 ngữ cảnh
+  +4 mô-đun đạt chuẩn (từ 8 ngữ cảnh)
   +Đánh giá đối xứng hai phe()
 }
 

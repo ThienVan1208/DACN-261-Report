@@ -38,6 +38,6 @@ state "Máy trạng thái 5 pha của quân cờ 3D" as PieceFSM {
   BịĐánhTrúng --> ĐứngChờ : Hồi tư thế
   ĐứngChờ --> BịTiêuDiệt : Sự kiện tiêu diệt quân
   BịĐánhTrúng --> BịTiêuDiệt : Bị hạ gục sau đòn đánh
-  BịTiêuDiệt --> [*] : Ẩn quân 3D / đưa vào danh sách bị diệt
+  BịTiêuDiệt --> [*] : Ẩn quân 3D trên bàn cờ
 }
 @enduml

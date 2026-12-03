@@ -26,7 +26,7 @@ package "Khởi tạo và cô lập theo từng bàn đấu" #F1F5F9 {
 package "Nguồn phát sinh nước đi (Driving Adapters)" #EFF6FF {
   [Điều khiển chuột\n(Người chơi cục bộ)] as Raycast
   [Tầng mạng trực tuyến\n(Photon Fusion Shared)] as NetCtrl
-  [Hybrid Bot\n(Minimax + PPO + NNUE)] as HybridBot
+  [Hybrid Bot\n(Minimax + PPO + Residual NNUE)] as HybridBot
   [LLM Bot\n(Ngân hàng luật biểu tượng)] as LLMBot
 }
 
@@ -36,9 +36,9 @@ package "Khối lõi luật chơi (Tách rời hoàn toàn đồ họa 3D)" #ECF
   [Bộ điều phối vòng lặp trận đấu] as MatchMgr
   [Bộ xử lý sự kiện và cập nhật bàn cờ] as EvtHandler
   [Trạng thái bàn cờ 6x6\n(Vật cản, Điểm AP, Đòn bồi Surge)] as State
-  [Bộ thẩm định luật chơi\n(Di chuyển, Hợp thể, Chiếu Vua)] as Validator
+  [Bộ thẩm định luật chơi\n(Di chuyển, AP, Hợp thể, Khiên)] as Validator
   [Quân cờ & 9 kỹ năng nội tại] as Piece
-  [Cấu hình cân bằng tập trung\n(ScriptableObject, 12 điểm)] as Config
+  [Cấu hình cân bằng tập trung\n(12 điểm đội hình, tối đa 5 AP)] as Config
   MatchMgr --> EvtHandler
   MatchMgr --> State
   EvtHandler --> State
@@ -52,14 +52,14 @@ rectangle "Cổng phát sự kiện diễn biến ván đấu" as OutPort #FEF3C
 package "Thành phần tiếp nhận sự kiện (Driven Adapters)" #FFFBEB {
   [Hàng đợi diễn hoạt 3D\n(Bàn cờ, Quân cờ, Giao diện)] as VisualQ
   [Xoay bàn cờ & Đếm giờ lượt] as AuxList
-  [Định hình phần thưởng AI\n(Hàm thế năng NNUE)] as RewardList
+  [Định hình phần thưởng AI\n(Hàm thế năng Residual NNUE)] as RewardList
   [Chế độ chạy không đồ họa\n(Huấn luyện AI song song)] as NullList
   [Ghi nhận đối kháng tự động] as BenchRec
 }
 
 package "Phân hệ mở rộng: Tùy biến nhân vật 3D (Sẵn sàng thương mại hóa)" #F5F3FF {
-  [Giao diện tùy biến Unity 6\n(Chọn ảnh 2D, 6 kiểu tóc 3D)] as SCUnity
-  [Bộ xử lý cục bộ tự xây dựng\n(Hình học 25 thông số + Chiếu ngược PyTorch3D\n+ Khử bóng đối xứng Lab, tắt HRN & IC-Light)] as SCPy
+  [Màn thử nghiệm tùy biến Unity 6\n(Chọn ảnh 2D, 14 kiểu tóc 3D)] as SCUnity
+  [Bộ xử lý cục bộ tự xây dựng\n(Hình học 60 thông số + Chiếu ngược PyTorch3D\n+ Khử bóng đối xứng Lab, mặc định tắt HRN & IC-Light)] as SCPy
   SCUnity <--> SCPy : trao đổi thông số & bản đồ da
 }
 

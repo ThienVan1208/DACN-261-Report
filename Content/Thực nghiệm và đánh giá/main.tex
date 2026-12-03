@@ -11,11 +11,11 @@ Cần lưu ý về độ tin cậy: với $100$ trận, khoảng tin cậy $95\%
 \begin{table}[H]
     \centering
     \footnotesize
-    \caption{Kết quả đối kháng của các cấu hình AI trước Minimax thuần}
+    \caption{Kết quả đối kháng của các cấu hình AI trước Minimax thuần và giữa LLM Bot với Residual NNUE}
     \label{tab:ai_benchmark_full}
     \begin{tabularx}{\textwidth}{|L{4.6cm}|L{2.8cm}|C{0.9cm}|C{1.1cm}|C{1.0cm}|C{1.1cm}|Y|}
         \hline
-        \textbf{Cấu hình thử nghiệm (P1)} & \textbf{Đối thủ chuẩn (P2)} & \textbf{Số trận} & \textbf{P1 thắng} & \textbf{Hòa} & \textbf{P2 thắng} & \textbf{Thời gian/nước (P1 vs P2)} \\
+        \textbf{Cấu hình thử nghiệm (P1)} & \textbf{Đối thủ (P2)} & \textbf{Số trận} & \textbf{P1 thắng} & \textbf{Hòa} & \textbf{P2 thắng} & \textbf{Thời gian/nước (P1 vs P2)} \\
         \hline
         Mạng chính sách thuần, thế hệ 7 (không tìm kiếm) & Minimax độ sâu 3 & 100 & 9.00\% & 9.00\% & 82.00\% & 21 ms vs 11 ms \\
         \hline
@@ -25,10 +25,12 @@ Cần lưu ý về độ tin cậy: với $100$ trận, khoảng tin cậy $95\%
         \hline
         LLM Bot, 4 mô-đun (độ sâu 4) & Minimax độ sâu 4 & 100 & 42.00\% & 34.00\% & 24.00\% & 13 ms vs 10 ms \\
         \hline
+        LLM Bot, 4 mô-đun (độ sâu 4) & Minimax + Residual NNUE thế hệ 8 (độ sâu 4) & 100 & 31.00\% & 23.00\% & 46.00\% & 16 ms vs 214 ms \\
+        \hline
     \end{tabularx}
 \end{table}
 
-Ghi chú: nhóm chưa đo mạng chính sách thuần ở độ sâu 4 và chưa tổ chức đối đầu trực tiếp giữa LLM Bot và Hybrid Bot; hai phép đo này nằm trong kế hoạch Giai đoạn 2.
+Ghi chú: nhóm chưa đo mạng chính sách thuần ở độ sâu 4 và chưa tổ chức đối đầu trực tiếp giữa LLM Bot với Hybrid Bot (cấu hình đầy đủ có mạng chính sách); hai phép đo này nằm trong kế hoạch Giai đoạn 2.
 
 \begin{figure}[H]
     \centering
@@ -63,7 +65,7 @@ Từ Bảng \ref{tab:ai_benchmark_full}, Bảng \ref{tab:ai_depth_compare} và H
     \item \textbf{Mạng tự quyết định nước đi không đủ mạnh khi đứng một mình:} Mạng chính sách thuần chỉ thắng $9.00\%$ và thua $82.00\%$ trước Minimax độ sâu 3 dù phản hồi nhanh (khoảng $21$ mili-giây). Nguyên nhân phù hợp với phân tích ở Chương 3: mạng chỉ nhìn một nước đi nên dễ mắc sai lầm trước các chuỗi ăn quân nhiều bước do luật hợp thể và Surge tạo ra. Kết quả này khẳng định cần có tìm kiếm cây đi kèm.
     \item \textbf{Đóng góp rõ rệt nhất là Residual NNUE kết hợp tìm kiếm:} Cấu hình Minimax cùng Residual NNUE thế hệ 7 thắng $51.00\%$ và chỉ thua $21.00\%$ trước Minimax độ sâu 4 với khoảng $66$ mili-giây mỗi nước. Ở các đợt đo riêng, Residual NNUE thế hệ 8 thắng thế hệ 7 với tỷ số $43\%$ so với $33\%$ ($100$ trận, độ sâu 4, hòa $24\%$), cho thấy dữ liệu nhiều thế hệ giúp mạng đánh giá tiếp tục cải thiện.
     \item \textbf{Mạng chính sách trong Hybrid Bot hiện chưa chứng minh được lợi ích:} Hybrid Bot thế hệ 8 thắng $45.00\%$ trước Minimax độ sâu 4 nhưng khi đấu trực tiếp với cấu hình Minimax cùng Residual NNUE thuần ở cùng độ sâu và thời gian suy nghĩ gần bằng nhau, Hybrid Bot thua ở cả độ sâu 4, 5 và 6 (Bảng \ref{tab:ai_depth_compare}; hai độ sâu sau chỉ có $20$ trận nên chưa đủ chắc chắn). Nhóm ghi nhận đây là kết quả thực nghiệm trung thực và là hướng cải thiện trọng tâm của Hybrid Bot ở Giai đoạn 2, ví dụ điều chỉnh cách mạng chính sách giảm độ sâu thăm dò.
-    \item \textbf{LLM Bot cho hiệu quả cao trên mỗi đơn vị thời gian:} LLM Bot với $4$ mô-đun thắng $42.00\%$ và thua $24.00\%$ trước Minimax độ sâu 4 chỉ với khoảng $13$ mili-giây mỗi nước, trong khi tri thức đánh giá nằm ở dạng luật đọc hiểu được. Chênh lệch $3$ điểm phần trăm so với Hybrid Bot ($45\%$) nằm trong sai số của $100$ trận nên không thể kết luận hơn kém; việc so sánh này cần đối đầu trực tiếp giữa hai hướng ở Giai đoạn 2.
+    \item \textbf{LLM Bot đạt hiệu quả cao trên mỗi đơn vị thời gian:} LLM Bot với $4$ mô-đun thắng $42.00\%$ và thua $24.00\%$ trước Minimax độ sâu 4 chỉ với khoảng $13$ mili-giây mỗi nước, trong khi tri thức đánh giá nằm ở dạng luật đọc hiểu được. Khi đấu trực tiếp với cấu hình Minimax kết hợp Residual NNUE thế hệ 8 ở cùng độ sâu 4 ($100$ trận), LLM Bot thắng $31.00\%$, hòa $23.00\%$ và thua $46.00\%$, cho thấy Residual NNUE thế hệ 8 nhỉnh hơn về sức mạnh cờ nhưng đổi lại LLM Bot phản hồi nhanh hơn gấp hơn $13$ lần ($16$ mili-giây so với $214$ mili-giây mỗi nước). Riêng cặp đối đầu trực tiếp giữa LLM Bot và Hybrid Bot đầy đủ (có mạng chính sách) vẫn nằm trong kế hoạch Giai đoạn 2.
 \end{enumerate}
 
 \subsection{Đánh giá thực nghiệm hệ thống Multiplayer (Photon Fusion)}
@@ -77,10 +79,10 @@ Hình \ref{fig:chart_net_bench} trực quan hóa sự đánh đổi giữa băng
 \end{figure}
 
 \subsection{Đánh giá thực nghiệm phân hệ tùy biến nhân vật 3D (Smart Customization)}
-Trên máy trạm có cạc đồ họa NVIDIA GeForce RTX 4050 Laptop (bộ nhớ đồ họa 6 GB), quy trình tùy biến nhân vật 3D tự xây dựng (bản phát hành không gọi HRN và IC-Light) đã đạt được các kết quả kiểm chứng thực tế sau:
+Trên máy trạm có cạc đồ họa NVIDIA GeForce RTX 4050 Laptop (bộ nhớ đồ họa 6 GB), quy trình tùy biến nhân vật 3D tự xây dựng trên màn hình thử nghiệm trong Unity (luồng mặc định không gọi HRN và IC-Light) đã đạt được các kết quả kiểm chứng thực tế sau:
 \begin{itemize}
     \item \textbf{Độ chính xác hình học khuôn mặt:} Mạng học sinh hai nhánh dự đoán $60$ thông số hình thái 3D, huấn luyện $40$ chu kỳ trên $5{,}000$ ảnh chân dung thật (FairFace), đạt sai số hình học 3D trên tập kiểm định khoảng \textbf{1.52 mm} đối với mẫu Nam và \textbf{1.39 mm} đối với mẫu Nữ. Cần lưu ý đây là sai số so với nhãn của giáo viên HRN chứ chưa phải so với số liệu thật độc lập.
-    \item \textbf{Chất lượng bề mặt da, khử bóng đối xứng và thời gian xử lý:} Kết hợp chiếu ngược tam giác tự cài đặt trên PyTorch3D (tham khảo ý tưởng MeInGame \cite{meingame}), khử bóng đối xứng hai bên trong không gian màu Lab, tách vùng hốc mắt, lọc bỏ vệt men răng và hòa trộn biên đa tầng (vùng chuyển tiếp $64$ điểm ảnh) giúp loại bỏ viền ghép gò má -- cổ và tránh hiện tượng bề mặt da bị bệt mờ như tượng sáp. Tổng thời gian xử lý toàn trình cho một ảnh chân dung khoảng \textbf{5 giây} trên máy tính cục bộ (lần đo gần nhất $4.999$ mili-giây).
+    \item \textbf{Chất lượng bề mặt da, khử bóng đối xứng và thời gian xử lý:} Kết hợp chiếu ngược tam giác tự cài đặt trên PyTorch3D (tham khảo ý tưởng MeInGame \cite{meingame}), khử bóng đối xứng hai bên trong không gian màu Lab, tách vùng hốc mắt, lọc bỏ vệt răng trắng và hòa trộn biên cổ trên dải chuyển tiếp $64$ điểm ảnh giúp loại bỏ viền ghép gò má -- cổ và tránh hiện tượng bề mặt da bị bệt mờ như tượng sáp. Tổng thời gian xử lý toàn trình cho một ảnh chân dung khoảng \textbf{5 giây} trên máy tính cục bộ (lần đo gần nhất đạt $4{,}999$ mili-giây).
     \item \textbf{Hiệu quả hiển thị 3D trong Unity 6:} Hệ thống $14$ kiểu tóc 3D cùng chế độ không tóc và vật liệu mắt tạo đốm sáng tự nhiên trên giác mạc hiển thị ổn định trong trò chơi như minh họa tại Hình \ref{fig:sc_results}.
 \end{itemize}
 
@@ -120,25 +122,45 @@ Một giá trị thực nghiệm quan trọng của giai đoạn Đồ án chuy�
 \end{notebox}
 
 \subsection{Kết quả giao diện bản thử nghiệm các màn hình trò chơi}
-Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã kết nối hoàn chỉnh các màn hình điều hướng chính trong Unity 6, bao gồm màn hình chính và xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), sảnh chờ trực tuyến (Hình \ref{fig:ui_lobby_placeholder}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình \ref{fig:ui_ingame_placeholder}). Ba khung hình dưới đây đánh dấu các góc chụp giao diện thực tế từ bản dựng hiện tại để nhóm chèn ảnh chụp màn hình trước khi in nộp:
+Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã kết nối hoàn chỉnh các màn hình điều hướng chính trong Unity 6, bao gồm màn hình chính và xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), sảnh chờ trực tuyến (Hình \ref{fig:ui_lobby_placeholder}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình \ref{fig:ui_ingame_placeholder}):
 
 \begin{figure}[H]
     \centering
-    \screenshotplaceholder{Content/Thực nghiệm và đánh giá/images/ui\_mainmenu\_squad.png}{Chụp ảnh màn hình chính và giao diện xây dựng đội hình đang kéo thả quân cờ trong ngân sách 12 điểm.}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_mainmenu.png}
+        \caption{Màn hình chính}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_squad_builder.png}
+        \caption{Giao diện xây dựng đội hình (12 điểm)}
+    \end{subfigure}
     \caption{Giao diện màn hình chính và màn hình thiết lập đội hình}
     \label{fig:ui_squad_placeholder}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \screenshotplaceholder{Content/Thực nghiệm và đánh giá/images/ui\_lobby\_online.png}{Chụp ảnh màn hình sảnh chờ PvP Online (UIPopupLobby) thể hiện lựa chọn Photon Region, mã phòng, 3 nhóm vị trí (Trắng, Đen, Khán giả) và trạng thái Sẵn sàng.}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
+        \caption{Chọn khu vực Photon và tạo hoặc vào phòng}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
+        \caption{Phòng chờ trực tuyến với mã phòng và trạng thái Sẵn sàng}
+    \end{subfigure}
     \caption{Giao diện sảnh chờ PvP Online hỗ trợ phân vai và đồng bộ đội hình}
     \label{fig:ui_lobby_placeholder}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \screenshotplaceholder{Content/Thực nghiệm và đánh giá/images/ui\_ingame\_6x6.png}{Chụp ảnh trận đấu thực tế trên bàn cờ 3D 6x6 gồm bộ quân cờ Trung cổ, ô vật cản trung tuyến, vùng tô sáng nước đi/hợp thể và bảng thông số trong trận.}
+    \includegraphics[width=0.95\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_ingame_6x6.png}
     \caption{Giao diện bàn cờ 3D 6x6 và bảng thông số chiến thuật trong trận đấu}
     \label{fig:ui_ingame_placeholder}
 \end{figure}
