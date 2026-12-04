@@ -22,7 +22,7 @@ Vòng lặp trận đấu vận hành theo cơ chế bất đồng bộ từng l
     \item \textbf{Tiếp nhận nước đi theo chế độ chơi:} Hệ thống chờ nhận lệnh hành động (di chuyển, tấn công, hợp thể hoặc bỏ lượt) từ đúng nguồn điều khiển của phe đang tới lượt, bao gồm thao tác chuột của người chơi, dữ liệu từ đối thủ trực tuyến hoặc quyết định từ tác nhân AI.
     \item \textbf{Thẩm định toàn diện tính hợp lệ:} Bộ thẩm định luật chơi kiểm tra đồng thời mọi điều kiện của nước đi:
     \begin{itemize}
-        \item Đủ lượng AP cần thiết theo loại quân và khoảng cách di chuyển; đường trượt không bị chặn bởi quân cờ khác hoặc vật cản trung tuyến (ngoại trừ quân có kỹ năng nhảy chữ L).
+        \item Đủ lượng AP cần thiết theo loại quân và khoảng cách di chuyển; đường đi không bị chặn bởi quân cờ khác hoặc vật cản trung tuyến (ngoại trừ quân có kỹ năng nhảy chữ L).
         \item Tuân thủ đầy đủ quy tắc hợp thể: cấm hợp thể hai quân cùng loại gốc, mỗi quân chỉ tham gia hợp thể tối đa một lần trong trận và không cho phép quân Vua tham gia hợp thể.
         \item Khi đang ở giai đoạn đòn bồi Surge, chỉ cho phép quân cờ vừa hợp thể thực hiện hành động hoặc chọn kết thúc lượt để giữ lại AP.
         \item Xử lý tương tác giữa Khiên hộ mệnh với Phá khiên và phong cấp Tốt khi tiến tới hàng cuối sân đối phương. Lưu ý rằng luật chơi không cấm người chơi tự đi vào thế bị chiếu như cờ vua cổ điển vì ván đấu kết thúc khi Vua bị ăn trực tiếp; phép kiểm tra chiếu Vua chỉ được sử dụng cho các bộ đánh giá AI nhằm tính điểm đe dọa lên Vua.
