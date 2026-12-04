@@ -81,38 +81,29 @@ Hình \ref{fig:chart_net_bench} trực quan hóa sự đánh đổi giữa băng
 \subsection{Đánh giá thực nghiệm phân hệ tùy biến nhân vật 3D (Smart Customization)}
 Trên máy trạm có cạc đồ họa NVIDIA GeForce RTX 4050 Laptop (bộ nhớ đồ họa 6 GB), quy trình tùy biến nhân vật 3D tự xây dựng trên màn hình thử nghiệm trong Unity (luồng mặc định không gọi HRN và IC-Light) đã đạt được các kết quả kiểm chứng thực tế sau:
 \begin{itemize}
-    \item \textbf{Độ chính xác hình học khuôn mặt:} Mạng học sinh hai nhánh dự đoán $60$ thông số hình thái 3D, huấn luyện $40$ chu kỳ trên $5{,}000$ ảnh chân dung thật (FairFace), đạt sai số hình học 3D trên tập kiểm định khoảng \textbf{1.52 mm} đối với mẫu Nam và \textbf{1.39 mm} đối với mẫu Nữ. Cần lưu ý đây là sai số so với nhãn của giáo viên HRN chứ chưa phải so với số liệu thật độc lập.
+    \item \textbf{Độ chính xác hình học khuôn mặt:} Mạng học sinh hai nhánh dự đoán $60$ thông số hình thái 3D, huấn luyện $40$ vòng (epoch) trên $5{,}000$ ảnh chân dung thật (FairFace), đạt sai số hình học 3D trên tập kiểm định khoảng \textbf{1.52 mm} đối với mẫu Nam và \textbf{1.39 mm} đối với mẫu Nữ. Cần lưu ý đây là sai số so với nhãn của mô hình giáo viên HRN chứ chưa phải so với dữ liệu thực tế chuẩn độc lập (ground truth).
     \item \textbf{Chất lượng bề mặt da, khử bóng đối xứng và thời gian xử lý:} Kết hợp chiếu ngược tam giác tự cài đặt trên PyTorch3D (tham khảo ý tưởng MeInGame \cite{meingame}), khử bóng đối xứng hai bên trong không gian màu Lab, tách vùng hốc mắt, lọc bỏ vệt răng trắng và hòa trộn biên cổ trên dải chuyển tiếp $64$ điểm ảnh giúp loại bỏ viền ghép gò má -- cổ và tránh hiện tượng bề mặt da bị bệt mờ như tượng sáp. Tổng thời gian xử lý toàn trình cho một ảnh chân dung khoảng \textbf{5 giây} trên máy tính cục bộ (lần đo gần nhất đạt $4{,}999$ mili-giây).
-    \item \textbf{Hiệu quả hiển thị 3D trong Unity 6:} Hệ thống $14$ kiểu tóc 3D cùng chế độ không tóc và vật liệu mắt tạo đốm sáng tự nhiên trên giác mạc hiển thị ổn định trong trò chơi như minh họa tại Hình \ref{fig:sc_results}.
+    \item \textbf{Hiệu quả hiển thị 3D trong Unity 6:} Hệ thống $14$ kiểu tóc 3D cùng chế độ không tóc và vật liệu mắt tạo đốm sáng tự nhiên trên giác mạc hiển thị ổn định trong trò chơi; kết quả đối chiếu định tính giữa ảnh chân dung đầu vào với mô hình tái tạo 3D ở hai góc nhìn chính diện và nghiêng $3/4$ trên 8 mẫu đa dạng (4 Nam, 4 Nữ) được minh họa tại Hình \ref{fig:sc_results} và Hình \ref{fig:sc_results_female}.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/sc_hair_male_short01.png}
-        \caption{Mẫu Nam kèm tóc ngắn}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/sc_hair_long01_verified.png}
-        \caption{Mẫu Nữ kèm tóc dài}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/sc_hair_test_obama.png}
-        \caption{Kiểm chứng tái tạo từ ảnh chân dung thực tế}
-    \end{subfigure}
-    \caption{Kết quả thực nghiệm tái tạo khuôn mặt, khử bóng da, vật liệu mắt và gắn tóc 3D trong Unity 6 (ảnh minh họa từ phiên bản trước khi nâng cấp mạng hình học)}
+    \includegraphics[width=0.92\textwidth,height=0.84\textheight,keepaspectratio]{Content/Thực nghiệm và đánh giá/images/sc_eval_male_grid.png}
+    \caption{Đối chiếu định tính kết quả tái tạo khuôn mặt 3D trên 4 mẫu chân dung Nam trong Unity 6 (ảnh đầu vào, góc chính diện và góc nghiêng 3/4)}
     \label{fig:sc_results}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.84\textheight,keepaspectratio]{Content/Thực nghiệm và đánh giá/images/sc_eval_female_grid.png}
+    \caption{Đối chiếu định tính kết quả tái tạo khuôn mặt 3D trên 4 mẫu chân dung Nữ trong Unity 6 (ảnh đầu vào, góc chính diện và góc nghiêng 3/4)}
+    \label{fig:sc_results_female}
 \end{figure}
 
 \begin{notebox}{Các hướng tiếp cận đã khảo sát và loại bỏ khỏi luồng sản phẩm}
 Một giá trị thực nghiệm quan trọng của giai đoạn Đồ án chuyên ngành là sớm phát hiện và loại bỏ các phương án kém hiệu quả hoặc không phù hợp mục tiêu thương mại hóa để tránh lãng phí nguồn lực ở Giai đoạn 2:
 \begin{enumerate}
-    \item \textbf{Dùng trực tiếp chiều sâu ước lượng từ MediaPipe:} Gây sai số trung bình bình phương tới $0.1415$ theo khoảng cách hai mắt (gấp $2.5$ lần sai số chiều ngang), nên không dùng chiều sâu này làm đầu vào hình học.
+    \item \textbf{Dùng trực tiếp chiều sâu ước lượng từ MediaPipe:} Gây sai số bình phương trung bình tới $0.1415$ theo khoảng cách hai mắt (gấp $2.5$ lần sai số chiều ngang), nên không dùng chiều sâu này làm đầu vào hình học.
     \item \textbf{Mạng hình học thế hệ đầu ($25$ thông số, huấn luyện từ ảnh tổng hợp):} Đã được thay bằng mạng hai nhánh chưng cất từ ảnh chân dung thật để mở rộng lên $60$ thông số 3D và bám sát phân bố khuôn mặt thực.
     \item \textbf{Huấn luyện mạng sinh kết cấu da trên dữ liệu tổng hợp:} Gây hiện tượng loang màu hồng nhân tạo quanh miệng và làm bề mặt da bệt mờ như tượng sáp; đã loại bỏ khỏi quy trình chính.
     \item \textbf{Khử bóng bằng mô hình khuếch tán IC-Light \cite{iclight}:} Loại bỏ hoàn toàn vì phụ thuộc trọng số nặng, có nguy cơ làm biến đổi nét chân dung gốc và có ràng buộc giấy phép phi thương mại.
@@ -122,39 +113,33 @@ Một giá trị thực nghiệm quan trọng của giai đoạn Đồ án chuy�
 \end{notebox}
 
 \subsection{Kết quả giao diện bản thử nghiệm các màn hình trò chơi}
-Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã kết nối hoàn chỉnh các màn hình điều hướng chính trong Unity 6, bao gồm màn hình chính và xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), sảnh chờ trực tuyến (Hình \ref{fig:ui_lobby_placeholder}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình \ref{fig:ui_ingame_placeholder}):
+Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã kết nối hoàn chỉnh các màn hình điều hướng chính trong Unity 6, bao gồm màn hình chính (Hình \ref{fig:ui_mainmenu}), màn hình xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), sảnh chờ trực tuyến (Hình \ref{fig:ui_lobby_custom} và Hình \ref{fig:ui_lobby_placeholder}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình \ref{fig:ui_ingame_placeholder}):
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_mainmenu.png}
-        \caption{Màn hình chính}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_squad_builder.png}
-        \caption{Giao diện xây dựng đội hình (12 điểm)}
-    \end{subfigure}
-    \caption{Giao diện màn hình chính và màn hình thiết lập đội hình}
+    \includegraphics[width=0.85\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_mainmenu.png}
+    \caption{Giao diện màn hình chính của Convergence Chess}
+    \label{fig:ui_mainmenu}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_squad_builder.png}
+    \caption{Giao diện xây dựng đội hình theo ngân sách 12 điểm}
     \label{fig:ui_squad_placeholder}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
-        \caption{Chọn khu vực Photon và tạo hoặc vào phòng}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
-        \caption{Phòng chờ trực tuyến với mã phòng và trạng thái Sẵn sàng}
-    \end{subfigure}
-    \caption{Giao diện sảnh chờ PvP Online hỗ trợ phân vai và đồng bộ đội hình}
+    \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
+    \caption{Giao diện sảnh chờ PvP Online cho phép chọn khu vực Photon và tạo hoặc vào phòng}
+    \label{fig:ui_lobby_custom}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
+    \caption{Giao diện phòng chờ trực tuyến hiển thị mã phòng và trạng thái Sẵn sàng}
     \label{fig:ui_lobby_placeholder}
 \end{figure}
 

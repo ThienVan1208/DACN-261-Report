@@ -100,7 +100,7 @@ Git là hệ thống quản lý phiên bản phân tán mã nguồn mở, đư�
 
 Một trong những ưu điểm nổi bật của Git là tốc độ xử lý nhanh và tính phân tán hoàn toàn: mỗi thành viên đều sở hữu một bản sao đầy đủ của lịch sử dự án trên máy cục bộ, cho phép kiểm tra thay đổi và làm việc ngoại tuyến trước khi đồng bộ. Ngoài ra, Git sử dụng cơ chế kiểm tra toàn vẹn bằng hàm băm mật mã giúp phát hiện nhanh các thay đổi sai lệch.
 
-Bên cạnh đó, cơ chế phân nhánh (branch) của Git giúp hai thành viên trong nhóm phát triển song song các phân hệ độc lập (Lõi luật chơi, AI và tùy biến nhân vật 3D với phân hệ Multiplayer và tầng hiển thị) mà không làm ảnh hưởng trực tiếp đến nhánh chính ổn định của dự án.
+Bên cạnh đó, cơ chế phân nhánh (branch) của Git giúp hai thành viên trong nhóm phát triển song song các phân hệ độc lập (Logic trò chơi, AI và tùy biến nhân vật 3D với phân hệ Multiplayer và tầng hiển thị) mà không làm ảnh hưởng trực tiếp đến nhánh chính ổn định của dự án.
 
 \subsubsubsection{GitHub}
 \begin{center}
@@ -129,7 +129,7 @@ Game Engine là phần mềm chuyên dụng đóng vai trò lớp trung gian k�
 \begin{center}
     \includegraphics[height=2.1cm]{Content/Nghiên cứu tổng quan/images/logo_unity.png}
 \end{center}
-Unity là một trong những nền tảng phát triển trò chơi phổ biến nhất hiện nay nhờ tính linh hoạt cao, dễ tiếp cận và khả năng xuất bản đa nền tảng như Windows, macOS, Linux, di động và trình duyệt web. Unity hỗ trợ phát triển tốt cả trò chơi 2D lẫn 3D với ngôn ngữ lập trình chính là C\#, tạo điều kiện thuận lợi cho việc thiết kế phần lõi luật chơi hướng đối tượng tách biệt hoàn toàn khỏi đồ họa 3D.
+Unity là một trong những nền tảng phát triển trò chơi phổ biến nhất hiện nay nhờ tính linh hoạt cao, dễ tiếp cận và khả năng xuất bản đa nền tảng như Windows, macOS, Linux, di động và trình duyệt web. Unity hỗ trợ phát triển tốt cả trò chơi 2D lẫn 3D với ngôn ngữ lập trình chính là C\#, tạo điều kiện thuận lợi cho việc thiết kế phần logic trò chơi hướng đối tượng tách biệt hoàn toàn khỏi đồ họa 3D.
 
 Bên cạnh các hệ thống kết xuất hiện đại như Universal Render Pipeline (URP) và High Definition Render Pipeline (HDRP) giúp cân bằng chất lượng hình ảnh với hiệu năng trên phần cứng tầm trung, Unity còn sở hữu kho tài nguyên Asset Store phong phú và cộng đồng phát triển rất lớn. Đặc biệt đối với đề tài \textit{Convergence Chess}, Unity cung cấp sẵn gói chính chủ \textbf{Unity ML-Agents} \cite{mlagents} phục vụ huấn luyện học tăng cường song song nhiều bàn cờ và hệ sinh thái tích hợp mượt mà với \textbf{Photon Fusion 2} \cite{photon_fusion}.
 
@@ -145,7 +145,7 @@ Unreal Engine do Epic Games phát triển, nổi tiếng là một trong những
 \begin{center}
     \includegraphics[height=2.1cm]{Content/Nghiên cứu tổng quan/images/logo_godot.png}
 \end{center}
-Godot là Game Engine mã nguồn mở hoàn toàn miễn phí, không ràng buộc phí bản quyền thương mại và cho phép tùy biến sâu mã nguồn khi cần thiết. Godot có dung lượng cài đặt rất nhẹ, kiến trúc tổ chức đối tượng theo cây cảnh (Scene và Node) trực quan cùng ngôn ngữ GDScript có cú pháp tương tự Python (bên cạnh hỗ trợ C\# và C++).
+Godot là Game Engine mã nguồn mở hoàn toàn miễn phí, không ràng buộc phí bản quyền thương mại và cho phép tùy biến sâu mã nguồn khi cần thiết. Godot có dung lượng cài đặt rất nhẹ, kiến trúc tổ chức đối tượng theo cây phân cấp cảnh (Scene và Node) trực quan cùng ngôn ngữ GDScript có cú pháp tương tự Python (bên cạnh hỗ trợ C\# và C++).
 
 Mặc dù Godot rất phù hợp cho các trò chơi 2D, trò chơi độc lập gọn nhẹ và mục đích học tập, nhưng hệ sinh thái thư viện mạng trực tuyến sẵn sàng thương mại hóa (như Photon Cloud) và các công cụ huấn luyện học tăng cường chuẩn hóa cho 3D hiện vẫn còn hạn chế hơn so với Unity.
 
@@ -206,7 +206,7 @@ Tuy nhiên, Autodesk Maya là phần mềm thương mại có chi phí thuê bao
 \begin{center}
     \includegraphics[height=1.9cm]{Content/Nghiên cứu tổng quan/images/logo_3dsmax.png}
 \end{center}
-Autodesk 3ds Max là phần mềm thiết kế 3D thương mại lâu đời do Autodesk phát triển, được sử dụng rộng rãi trong dựng hình kiến trúc, đạo cụ, bối cảnh trò chơi và trực quan hóa sản phẩm. Điểm mạnh của 3ds Max nằm ở hệ thống bộ biến đổi không phá hủy (modifier stack) trực quan, bộ công cụ dựng lưới đa giác nhanh và khả năng mở rộng thông qua MaxScript cùng Python.
+Autodesk 3ds Max là phần mềm thiết kế 3D thương mại lâu đời do Autodesk phát triển, được sử dụng rộng rãi trong dựng hình kiến trúc, đạo cụ, bối cảnh trò chơi và trực quan hóa sản phẩm. Điểm mạnh của 3ds Max nằm ở ngăn xếp bộ biến đổi (modifier stack) trực quan cho phép chỉnh sửa mà không làm biến dạng lưới gốc, bộ công cụ dựng lưới đa giác nhanh và khả năng mở rộng thông qua MaxScript cùng Python.
 
 Dù rất hiệu quả cho dựng hình môi trường và vật thể tĩnh, 3ds Max chỉ hỗ trợ hệ điều hành Windows, có dung lượng cài đặt lớn và đòi hỏi chi phí bản quyền thương mại cao tương tự Maya. Do đó, công cụ này không phù hợp với tiêu chí gọn nhẹ, tiết kiệm chi phí bản quyền và tự động hóa trích xuất dữ liệu nhân vật 3D cho bài toán tùy biến khuôn mặt của đề tài.
 
@@ -258,18 +258,18 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
 \end{table}
 
 \subsubsection{Kiến trúc và các mẫu thiết kế nhóm lựa chọn}
-Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc lục giác (đặt lõi luật chơi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
+Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc lục giác (Hexagonal Architecture) (đặt phân hệ logic cốt lõi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
 \begin{itemize}
     \item \textbf{Tách biệt lõi xử lý qua hai cổng giao tiếp chuẩn:} Toàn bộ thực thể bàn cờ và các quy tắc được đặt trong vùng lõi độc lập với đồ họa 3D. Mọi tương tác ra vào ván đấu đều đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, mạng trực tuyến hoặc AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị.
     \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian quản lý riêng và được lắp ráp linh hoạt theo từng chế độ chơi.
-    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi phần lõi luật xử lý xong, hệ thống phát ra một đợt sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
+    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi phân hệ logic cốt lõi xử lý xong, hệ thống phát ra một đợt sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
     \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý tách bạch các trạng thái hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị tiêu diệt,...), giúp logic điều khiển hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân mới.
-    \item \textbf{Mẫu thiết kế khởi tạo theo loại bản tin và bọc bộ điều khiển trong tầng mạng:} Áp dụng cho phân hệ Multiplayer để tự động phân tuyến gói tin nhị phân theo mã định danh và bổ sung tính năng gửi nước đi lên mạng mà không cần sửa đổi bộ điều khiển chuột cục bộ.
+    \item \textbf{Mẫu thiết kế khởi tạo theo loại bản tin và mở rộng bộ điều khiển trong tầng mạng:} Áp dụng cho phân hệ Multiplayer để tự động phân tuyến gói tin nhị phân theo mã định danh và bổ sung tính năng gửi nước đi lên mạng mà không cần sửa đổi bộ điều khiển chuột cục bộ.
 \end{itemize}
 
 \subsection{Cơ sở lý thuyết và đánh giá giải pháp Networking}
 \subsubsection{So sánh các giải pháp Networking cho Unity}
-Trong giai đoạn phác thảo đề cương ban đầu, nhóm từng cân nhắc Unity Netcode for GameObjects (NGO). Tuy nhiên, khi đi vào phân tích kiến trúc cụ thể của \textit{Convergence Chess} (lõi luật tách rời \texttt{GameObject}, lối chơi theo lượt cần độ tin cậy tuyệt đối và không muốn phụ thuộc vào hạ tầng cấu hình Relay/Lobby phức tạp), nhóm đã khảo sát và so sánh ba giải pháp phổ biến trong hệ sinh thái Unity như Bảng \ref{tab:net_solutions}.
+Trong giai đoạn phác thảo đề cương ban đầu, nhóm từng cân nhắc Unity Netcode for GameObjects (NGO). Tuy nhiên, khi đi vào phân tích kiến trúc cụ thể của \textit{Convergence Chess} (logic trò chơi tách rời \texttt{GameObject}, lối chơi theo lượt cần độ tin cậy tuyệt đối và không muốn phụ thuộc vào hạ tầng cấu hình Relay/Lobby phức tạp), nhóm đã khảo sát và so sánh ba giải pháp phổ biến trong hệ sinh thái Unity như Bảng \ref{tab:net_solutions}.
 
 \begin{table}[H]
     \centering
@@ -330,7 +330,7 @@ Thuật toán Minimax tìm nước đi tối ưu trong trò chơi đối kháng 
 \begin{itemize}
     \item \textbf{Cắt tỉa Alpha-Beta kết hợp sắp xếp nước đi ưu tiên:} Hệ thống loại bỏ sớm các nhánh chắc chắn không cải thiện kết quả tốt nhất hiện có. Để việc cắt tỉa phát huy tối đa hiệu quả, các nhánh hứa hẹn được đưa lên duyệt trước bằng cách ghi nhớ nước đi từng gây cắt tỉa tốt và thống kê lịch sử các nước đi hiệu quả.
     \item \textbf{Bảng hoán vị Zobrist và xử lý ngưỡng dừng cho đòn bồi Surge:} Để tránh tính lặp lại những thế cờ xuất hiện theo nhiều thứ tự đi khác nhau, toàn bộ trạng thái bàn cờ (vị trí quân, vật cản, kỹ năng, trạng thái hợp thể, AP hai bên, số lượt bỏ lượt, trạng thái Surge và phe tới lượt) được nén thành một mã băm 64-bit làm khóa tra cứu. Ngoài ra, vì một lượt hợp thể có thể mở ra thêm bước đi bồi Surge ngay sau đó, hệ thống không trừ độ sâu tìm kiếm tại bước kích hoạt Surge nhằm đánh giá trọn vẹn nước bồi trước khi chuyển lượt.
-    \item \textbf{Giảm độ sâu thăm dò đối với các nước đi xếp sau:} Thay vì duyệt mọi nước đi hợp lệ với cùng một độ sâu, sau khi sắp xếp thứ tự ưu tiên, hệ thống giữ nguyên độ sâu đầy đủ cho nước tốt nhất từ bảng tra cứu, các nước ăn quân hoặc hợp thể và nhóm nước đứng đầu danh sách. Những nước đi tĩnh ít tiềm năng nằm ở phần sau được thăm dò nông hơn để tiết kiệm thời gian; nếu phát hiện điểm số bất ngờ vượt ngưỡng kỳ vọng thì hệ thống sẽ kiểm chứng lại nhánh đó ở độ sâu đầy đủ.
+    \item \textbf{Giảm độ sâu thăm dò đối với các nước đi xếp sau:} Thay vì duyệt mọi nước đi hợp lệ với cùng một độ sâu, sau khi sắp xếp thứ tự ưu tiên, hệ thống giữ nguyên độ sâu đầy đủ cho nước tốt nhất từ bảng tra cứu, các nước ăn quân hoặc hợp thể và nhóm nước đứng đầu danh sách. Những nước đi thường (không ăn quân, không hợp thể) ít tiềm năng nằm ở phần sau được thăm dò nông hơn để tiết kiệm thời gian; nếu phát hiện điểm số bất ngờ vượt ngưỡng kỳ vọng thì hệ thống sẽ kiểm chứng lại nhánh đó ở độ sâu đầy đủ.
 \end{itemize}
 
 \subsubsection{Học tăng cường tự đấu và định hình phần thưởng (thành phần huấn luyện Hybrid Bot)}
@@ -349,8 +349,8 @@ Huấn luyện học tăng cường từ con số không trên trò chơi cờ c
     \item \textbf{Vai trò gợi ý thứ tự nước đi trong tìm kiếm:} Khi tích hợp vào Hybrid Bot, phân phối xác suất từ mạng chính sách giúp bộ tìm kiếm Minimax xác định nhóm nước đi triển vọng cần giữ nguyên độ sâu duyệt đầy đủ (cùng với nước tốt nhất từ bảng tra cứu và các nước ăn quân hoặc hợp thể), trong khi các nước tĩnh còn lại được giảm độ sâu thăm dò để tăng tốc độ tìm kiếm.
 \end{itemize}
 
-\subsubsection{Mạng đánh giá nhanh dạng dư (Residual NNUE)}
-Lấy cảm hứng từ kiến trúc \textbf{NNUE} trong máy đánh cờ Stockfish \cite{nnue}, thay vì đưa toàn bộ ảnh bàn cờ qua mạng nơ-ron sâu cồng kềnh tại từng nút lá, nhóm thiết kế một mạng nơ-ron siêu nhẹ ba tầng ($654 \to 128 \to 64 \to 1$) tận dụng tính thưa của bàn cờ $6 \times 6$: phép tính ở tầng đầu chỉ cộng dồn trọng số tại các ô thực sự có quân cờ hoặc vật cản và bỏ qua toàn bộ ô trống. Đặc biệt, nhóm chỉ sử dụng biến thể \textbf{dạng dư (Residual NNUE)}: điểm đánh giá vật chất và kỹ năng viết tay đóng vai trò mốc neo cố định, còn mạng nơ-ron chỉ học phần hiệu chỉnh vị trí và chiến thuật tinh tế trong biên độ giới hạn $[-3.0, +3.0]$. Cách thiết kế này vừa giữ tốc độ suy luận đủ nhanh cho tìm kiếm cây, vừa ngăn mạng đánh giá lệch giá trị quân cờ cơ bản, từ đó sắp xếp thứ tự nhánh chính xác hơn cho cắt tỉa Alpha-Beta.
+\subsubsection{Mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE)}
+Lấy cảm hứng từ kiến trúc \textbf{NNUE} trong máy đánh cờ Stockfish \cite{nnue}, thay vì đưa toàn bộ ảnh bàn cờ qua mạng nơ-ron sâu cồng kềnh tại từng nút lá, nhóm thiết kế một mạng nơ-ron siêu nhẹ ba tầng ($654 \to 128 \to 64 \to 1$) tận dụng tính thưa của bàn cờ $6 \times 6$: phép tính ở tầng đầu chỉ cộng dồn trọng số tại các ô thực sự có quân cờ hoặc vật cản và bỏ qua toàn bộ ô trống. Đặc biệt, nhóm chỉ sử dụng biến thể \textbf{hiệu chỉnh phần dư (Residual NNUE)}: điểm đánh giá vật chất và kỹ năng viết tay đóng vai trò mốc neo cố định, còn mạng nơ-ron chỉ học phần hiệu chỉnh vị trí và chiến thuật tinh tế trong biên độ giới hạn $[-3.0, +3.0]$. Cách thiết kế này vừa giữ tốc độ suy luận đủ nhanh cho tìm kiếm cây, vừa ngăn mạng đánh giá lệch giá trị quân cờ cơ bản, từ đó sắp xếp thứ tự nhánh chính xác hơn cho cắt tỉa Alpha-Beta.
 
 \subsubsection{Tiến hóa hàm đánh giá bằng Mô hình Ngôn ngữ Lớn}
 Song song với hướng học sâu của Hybrid Bot, nhóm nghiên cứu hướng \textbf{LLM Bot} theo phương pháp \textbf{FunSearch} \cite{funsearch} nhằm tạo ra chiến thuật có thể đọc hiểu và kiểm chứng được bằng quy tắc tường minh. Thay vì gọi LLM chọn nước đi ở từng lượt trong trận đấu, hệ thống chỉ sử dụng Gemini API \textbf{một lần ở giai đoạn ngoại tuyến} để sinh và tiến hóa các quy tắc đánh giá ngắn gọn cho 8 tình huống chiến thuật tiêu biểu (luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp thể, tàn cuộc ít quân, tranh chấp khiên, Vua bị đe dọa, đua phong cấp Tốt và dự trữ AP cao). Mỗi quy tắc được sinh ra phải vượt qua 4 bước kiểm định tự động gồm tính hợp lệ, tốc độ thực thi, tính đối xứng hai phe và tỷ lệ thắng đối kháng trước khi đưa vào ngân hàng luật. Toàn bộ các luật đạt chuẩn được biên dịch sẵn vào trò chơi nên khi thi đấu thực tế không phát sinh thêm độ trễ hay chi phí gọi API.
@@ -368,7 +368,7 @@ Bài toán đặt ra là tái tạo một nhân vật 3D có sẵn khung xương
 \subsubsection{Định hướng tự xây dựng sẵn sàng thương mại hóa của nhóm}
 Tham khảo ý tưởng ánh xạ hình thái và chiếu ngược bề mặt từ các nghiên cứu trên, nhóm tự xây dựng quy trình xử lý nội bộ trên bộ khung chuẩn giải phẫu \textbf{MPFB v2} (Blender) \cite{mpfb2} gồm hai bước chính:
 \begin{itemize}
-    \item \textbf{Tái tạo hình học khuôn mặt 3D bằng mạng học sinh hai nhánh:} Trước hết, công cụ \textbf{MediaPipe} \cite{mediapipe} trích xuất 478 điểm mốc giải phẫu trên ảnh chân dung 2D. Sau đó, một mạng nơ-ron hai nhánh kết hợp nhánh thị giác (mạng tích chập ResNet34 \cite{resnet} đọc đặc điểm trực quan từ ảnh đã căn chỉnh) và nhánh hình học (đọc tỷ lệ tọa độ từ các điểm mốc 2D) để dự đoán trực tiếp $60$ thông số biến dạng khuôn mặt của MPFB v2. Trong giai đoạn huấn luyện ngoại tuyến, nhãn mục tiêu được sinh trên tập ảnh chân dung thật FairFace \cite{fairface} bằng phương pháp chưng cất tri thức từ một mô hình giáo viên 3D (HRN); khi đưa vào vận hành thực tế, mạng học sinh chạy độc lập hoàn toàn mà không gọi đến giáo viên.
+    \item \textbf{Tái tạo hình học khuôn mặt 3D bằng mạng học sinh hai nhánh:} Trước hết, công cụ \textbf{MediaPipe} \cite{mediapipe} trích xuất 478 điểm mốc giải phẫu trên ảnh chân dung 2D. Sau đó, một mạng nơ-ron hai nhánh kết hợp nhánh thị giác (mạng tích chập ResNet34 \cite{resnet} đọc đặc điểm trực quan từ ảnh đã căn chỉnh) và nhánh hình học (đọc tỷ lệ tọa độ từ các điểm mốc 2D) để dự đoán trực tiếp $60$ thông số biến dạng khuôn mặt của MPFB v2. Trong giai đoạn huấn luyện ngoại tuyến, nhãn mục tiêu được sinh trên tập ảnh chân dung thật FairFace \cite{fairface} bằng phương pháp chưng cất tri thức theo mô hình thầy -- trò (teacher--student) từ một mô hình giáo viên 3D (HRN); khi đưa vào vận hành thực tế, mạng học sinh chạy độc lập hoàn toàn mà không gọi đến mô hình giáo viên HRN.
     \item \textbf{Tái tạo kết cấu da và khử bóng đối xứng tự cài đặt:} Tham khảo kỹ thuật chiếu tam giác ngược từ \textbf{MeInGame} \cite{meingame}, nhóm tự xây dựng quy trình xử lý bề mặt qua ba bước tuần tự: (1) dùng \textbf{PyTorch3D} \cite{pytorch3d} chiếu ngược màu da từ ảnh 2D sang bản đồ bề mặt 3D của nhân vật; (2) khử bóng lệch theo tính đối xứng hai bên khuôn mặt trong không gian màu Lab nhằm trung hòa vùng tối do ánh sáng nghiêng hoặc tóc mái che một bên nhưng vẫn giữ nguyên lỗ chân lông, lông mày và râu, đồng thời tách riêng vùng hốc mắt và lọc bỏ vệt răng trắng khi ảnh gốc đang cười; (3) hòa trộn biên đa tầng để làm mịn vùng chuyển tiếp giữa gò má và cổ.
 \end{itemize}
 

@@ -32,12 +32,12 @@ Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia 
         \hline
         UC05--UC06: Tạo/Vào phòng Online, phân vai và Sẵn sàng & Người chơi chính, Đối thủ Online, Khán giả; có kết nối Internet. & (1) Chọn Photon Region và nhập Room ID tại \texttt{UIPopupLobby}; (2) Host mở phòng ở chế độ \texttt{GameMode.Shared} và chiếm vị trí Trắng; (3) Client tham gia, gửi tên người chơi (\texttt{MSG\_MAP\_PLAYER\_NAME}) và yêu cầu đồng bộ slot (\texttt{MSG\_REQUEST\_SLOT\_SYNC}); (4) Chọn vị trí Trắng/Đen/Khán giả, chọn Squad và bật Ready; (5) Khi cả Trắng và Đen sẵn sàng, Host sinh \texttt{MatchSeed} + vật cản và phát \texttt{MSG\_MATCH\_INIT} để đồng loạt tải \texttt{PvPOnlScene}. & Nếu phòng đầy 2 người chơi chính, người vào sau tự động xếp vào danh sách Khán giả (\texttt{Spectator}). Nếu mất kết nối Photon Cloud, hiển thị trạng thái lỗi trên \texttt{OnConnectionStatusChanged}. \\
         \hline
-        UC10--UC11: Thực hiện nước đi, hợp thể và đòn bồi Surge & Người chơi đang tới lượt hoặc Tác nhân AI; trận đấu đang ở trạng thái chờ nước đi. & (1) Chọn quân đồng minh, hệ thống tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ; (2) Chọn ô đích để thực hiện hành động; (3) Lõi luật chơi thẩm định tính hợp lệ, cập nhật trạng thái bàn cờ và phát đợt sự kiện cho tầng hiển thị; (4) Nếu vừa hợp thể và còn đủ AP, mở giai đoạn đòn bồi Surge cho phép đi thêm hoặc kết thúc lượt giữ AP; (5) Chuyển lượt. & Không đủ AP, đi xuyên vật cản với quân di chuyển tầm xa, hợp thể hai quân cùng loại hoặc hợp thể quân đã từng hợp thể đều bị từ chối. Hành động bỏ lượt bị chặn khi đã dùng hết lượt cho phép; nếu không còn nước đi hợp lệ nào, phe tới lượt bị xử thua. \\
+        UC10--UC11: Thực hiện nước đi, hợp thể và đòn bồi Surge & Người chơi đang tới lượt hoặc Tác nhân AI; trận đấu đang ở trạng thái chờ nước đi. & (1) Chọn quân đồng minh, hệ thống tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ; (2) Chọn ô đích để thực hiện hành động; (3) Phân hệ logic cốt lõi thẩm định tính hợp lệ, cập nhật trạng thái bàn cờ và phát đợt sự kiện cho tầng hiển thị; (4) Nếu vừa hợp thể và còn đủ AP, mở giai đoạn đòn bồi Surge cho phép đi thêm hoặc kết thúc lượt giữ AP; (5) Chuyển lượt. & Không đủ AP, đi xuyên vật cản với quân di chuyển tầm xa, hợp thể hai quân cùng loại hoặc hợp thể quân đã từng hợp thể đều bị từ chối. Hành động bỏ lượt bị chặn khi đã dùng hết lượt cho phép; nếu không còn nước đi hợp lệ nào, phe tới lượt bị xử thua. \\
 \end{longtable}
 }
 
 \subsection{Lược đồ kiến trúc tổng thể}
-Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác tách biệt giữa lõi xử lý và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối lõi độc lập khỏi đồ họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết nối mạng Photon Fusion, Hybrid Bot và LLM Bot) đều đi qua cùng một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy không đồ họa) đều kết nối qua cùng một cổng sự kiện.
+Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác (Hexagonal Architecture) tách biệt giữa lõi xử lý và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối lõi độc lập khỏi đồ họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết nối mạng Photon Fusion, Hybrid Bot và LLM Bot) đều đi qua cùng một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy không đồ họa) đều kết nối qua cùng một cổng sự kiện.
 
 \begin{figure}[H]
     \centering
@@ -49,13 +49,13 @@ Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác tách biệt 
 \subsection{Lược đồ lớp theo từng phân hệ}
 Để bảo đảm dễ quan sát trên khổ giấy A4, lược đồ lớp toàn hệ thống được chia thành ba phân hệ chính tương ứng với cấu trúc thiết kế của dự án.
 
-\subsubsection{Lược đồ lớp phân hệ lõi luật chơi và các tác nhân AI}
-Hình \ref{fig:class_core_ai} thể hiện mối quan hệ giữa bộ điều phối trận đấu, bộ xử lý sự kiện, trạng thái bàn cờ, quân cờ, bộ thẩm định nước đi hợp lệ (kiểm tra điểm hành động, đường đi, luật hợp thể, khiên hộ mệnh và điều kiện hết nước đi) cùng các thành phần của hệ thống AI (gồm bộ mã hóa trạng thái bàn cờ, bộ tìm kiếm Minimax, bộ đánh giá nhanh Residual NNUE phục vụ Hybrid Bot và bộ đánh giá biểu tượng 4 mô-đun phục vụ LLM Bot).
+\subsubsection{Lược đồ lớp phân hệ logic cốt lõi và các tác nhân AI}
+Hình \ref{fig:class_core_ai} thể hiện mối quan hệ giữa bộ điều phối trận đấu, bộ xử lý sự kiện, trạng thái bàn cờ, quân cờ, bộ thẩm định nước đi hợp lệ (kiểm tra điểm hành động, đường đi, luật hợp thể, khiên hộ mệnh và điều kiện hết nước đi) cùng các thành phần của hệ thống AI (gồm bộ mã hóa trạng thái bàn cờ, bộ tìm kiếm Minimax, bộ đánh giá nhanh Residual NNUE phục vụ Hybrid Bot và bộ đánh giá theo tập luật tường minh 4 mô-đun phục vụ LLM Bot).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/03_class_core_ai.png}
-    \caption{Lược đồ lớp phân hệ lõi luật chơi và hệ thống tác nhân AI}
+    \caption{Lược đồ lớp phân hệ logic cốt lõi và hệ thống tác nhân AI}
     \label{fig:class_core_ai}
 \end{figure}
 
@@ -70,7 +70,7 @@ Hình \ref{fig:class_network} trình bày kiến trúc mạng tách lớp: \text
 \end{figure}
 
 \subsubsection{Lược đồ lớp phân hệ hiển thị và giao diện người dùng}
-Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoàn toàn khỏi lõi luật chơi: hàng đợi trực quan lắng nghe từng đợt sự kiện từ lõi, ghép nối thành chuỗi các bước diễn hoạt độc lập (di chuyển quân, tấn công, rung và phóng cận cảnh góc quay, xoay bàn cờ) tác động lên bàn cờ, ô cờ và quân cờ 3D. Các sự kiện phát sinh từ khung hình hoạt họa được gom về một đầu mối trung chuyển thống nhất, còn hệ thống giao diện quản lý tập trung toàn bộ màn hình và hộp thoại qua một bảng ánh xạ duy nhất.
+Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoàn toàn khỏi logic trò chơi: hàng đợi trực quan lắng nghe từng đợt sự kiện từ lõi, ghép nối thành chuỗi các bước diễn hoạt độc lập (di chuyển quân, tấn công, rung và phóng cận cảnh góc quay, xoay bàn cờ) tác động lên bàn cờ, ô cờ và quân cờ 3D. Các sự kiện phát sinh từ khung hình hoạt họa được gom về một đầu mối trung chuyển thống nhất, còn hệ thống giao diện quản lý tập trung toàn bộ màn hình và hộp thoại qua một bảng ánh xạ duy nhất.
 
 \begin{figure}[H]
     \centering
@@ -111,7 +111,7 @@ Hình \ref{fig:state_machine} tổng hợp hai máy trạng thái quan trọng n
 \end{figure}
 
 \subsection{Sơ đồ quy trình huấn luyện AI và tùy biến nhân vật 3D}
-Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện và đánh giá AI trong dự án, thể hiện vòng lặp đồng huấn luyện giữa học tăng cường PPO và mạng đánh giá nhanh Residual NNUE để xây dựng \textbf{Hybrid Bot}, song song với nhánh tiến hóa tập luật biểu tượng cho \textbf{LLM Bot}.
+Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện và đánh giá AI trong dự án, thể hiện vòng lặp đồng huấn luyện giữa học tăng cường PPO và mạng đánh giá nhanh Residual NNUE để xây dựng \textbf{Hybrid Bot}, song song với nhánh tiến hóa tập luật tường minh cho \textbf{LLM Bot}.
 
 \begin{figure}[H]
     \centering
