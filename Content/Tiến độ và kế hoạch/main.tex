@@ -41,7 +41,7 @@
     \hline
     Tuần 12 & Mở rộng tự đấu AI, kiểm tra ổn định mạng; \textit{thêm tìm trận tự động, đấu hạng, Elo}. & Hoàn thiện \textbf{Residual NNUE ($51\%$ thắng Minimax độ sâu 4), bộ mã hóa $654$ đặc trưng cho Hybrid Bot và ngân hàng luật LLM Bot ($4$ mô-đun)}; chạy đo đạc $10$ lần thăm dò mạng. Hạng mục ghép trận/Elo dời sang DATN. & Mở rộng AI; dời Elo sang DATN \\
     \hline
-    Tuần 13 & Mô phỏng cân bằng đi trước/đi sau, rà soát tình huống biên AP/Hợp thể, hiệu ứng; \textit{bảng xếp hạng, bạn bè}. & Xử lý lỗi xung đột thứ tự giữa hoạt họa tấn công và di chuyển, kiểm thử hàng trăm ván tự đấu AI, hoàn thiện bộ hiệu ứng sấm sét và va chạm. Hạng mục bảng xếp hạng và bạn bè dời sang DATN. & Hoàn thành Lõi/AI; dời tính năng xã hội sang DATN \\
+    Tuần 13 & Mô phỏng cân bằng đi trước/đi sau, rà soát tình huống biên AP/Hợp thể, hiệu ứng; \textit{bảng xếp hạng, bạn bè}. & Xử lý lỗi xung đột thứ tự giữa hoạt họa tấn công và di chuyển, kiểm thử hàng trăm ván tự đấu AI, hoàn thiện bộ hiệu ứng sấm sét và va chạm. Hạng mục bảng xếp hạng và bạn bè dời sang DATN. & Hoàn thành Logic/AI; dời tính năng xã hội sang DATN \\
     \hline
     Tuần 14 & Ghép luồng cài đặt, thử nghiệm lưu dữ liệu, đo hiệu năng khung hình và bộ nhớ. & Hoàn thiện khung hộp thoại cài đặt kèm mục cài đặt chung, lưu dữ liệu cục bộ và kiểm tra tốc độ phản hồi AI ($<70$ mili-giây). Mục âm thanh/đồ họa chuyển sang DATN. & Hoàn thành cơ bản \\
     \hline
@@ -67,7 +67,7 @@ Bảng \ref{tab:member_contrib} tổng kết phạm vi phụ trách và các h�
 \end{table}
 
 \subsection{Đánh giá chung và các hạn chế còn tồn tại}
-Kết thúc Giai đoạn 1 (DACN), nhóm đã chứng minh trọn vẹn tính khả thi kỹ thuật của cả bốn mảng trọng tâm: lõi cờ chiến thuật $6 \times 6$ tách rời hoàn toàn khỏi đồ họa, hướng AI \textbf{Hybrid Bot} (thành phần Residual NNUE kết hợp Minimax thắng $51\%$ trước Minimax độ sâu 4 ở $66$ mili-giây mỗi nước) song song với \textbf{LLM Bot} (thắng $42\%$ ở $13$ mili-giây mỗi nước), giao thức mạng nhị phân 4-byte trên Photon Fusion tiết kiệm $78.1\%$ băng thông và quy trình tái tạo khuôn mặt cùng tóc 3D từ ảnh chân dung chạy thực tế trên máy tính tầm trung.
+Kết thúc Giai đoạn 1 (DACN), nhóm đã chứng minh trọn vẹn tính khả thi kỹ thuật của cả bốn mảng trọng tâm: phần logic cờ chiến thuật $6 \times 6$ tách rời hoàn toàn khỏi đồ họa, hướng AI \textbf{Hybrid Bot} (thành phần Residual NNUE kết hợp Minimax thắng $51\%$ trước Minimax độ sâu 4 ở $66$ mili-giây mỗi nước) song song với \textbf{LLM Bot} (thắng $42\%$ ở $13$ mili-giây mỗi nước), giao thức mạng nhị phân 4-byte trên Photon Fusion tiết kiệm $78.1\%$ băng thông và quy trình tái tạo khuôn mặt cùng tóc 3D từ ảnh chân dung chạy thực tế trên máy tính tầm trung.
 
 Tuy nhiên, do phạm vi DACN tập trung vào khảo sát, kiến trúc và bản thử nghiệm, sản phẩm hiện vẫn còn sáu hạn chế chính cần giải quyết triệt để ở Giai đoạn 2:
 \begin{enumerate}

@@ -37,12 +37,12 @@ Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia 
 }
 
 \subsection{Lược đồ kiến trúc tổng thể}
-Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác (Hexagonal Architecture) tách biệt giữa lõi xử lý và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối lõi độc lập khỏi đồ họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết nối mạng Photon Fusion, Hybrid Bot và LLM Bot) đều đi qua cùng một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy không đồ họa) đều kết nối qua cùng một cổng sự kiện.
+Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác (Hexagonal Architecture) tách biệt giữa phần xử lý logic và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối logic độc lập khỏi đồ họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết nối mạng Photon Fusion, Hybrid Bot và LLM Bot) đều đi qua cùng một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy không đồ họa) đều kết nối qua cùng một cổng sự kiện.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/02_architecture_hexagonal.png}
-    \caption{Sơ đồ kiến trúc tổng thể tách biệt lõi xử lý và các thành phần bên ngoài}
+    \caption{Sơ đồ kiến trúc tổng thể tách biệt phần xử lý logic và các thành phần bên ngoài}
     \label{fig:arch_hexagonal}
 \end{figure}
 
@@ -70,7 +70,7 @@ Hình \ref{fig:class_network} trình bày kiến trúc mạng tách lớp: \text
 \end{figure}
 
 \subsubsection{Lược đồ lớp phân hệ hiển thị và giao diện người dùng}
-Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoàn toàn khỏi logic trò chơi: hàng đợi trực quan lắng nghe từng đợt sự kiện từ lõi, ghép nối thành chuỗi các bước diễn hoạt độc lập (di chuyển quân, tấn công, rung và phóng cận cảnh góc quay, xoay bàn cờ) tác động lên bàn cờ, ô cờ và quân cờ 3D. Các sự kiện phát sinh từ khung hình hoạt họa được gom về một đầu mối trung chuyển thống nhất, còn hệ thống giao diện quản lý tập trung toàn bộ màn hình và hộp thoại qua một bảng ánh xạ duy nhất.
+Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoàn toàn khỏi logic trò chơi: hàng đợi trực quan lắng nghe từng đợt sự kiện từ phần logic, ghép nối thành chuỗi các bước diễn hoạt độc lập (di chuyển quân, tấn công, rung và phóng cận cảnh góc quay, xoay bàn cờ) tác động lên bàn cờ, ô cờ và quân cờ 3D. Các sự kiện phát sinh từ khung hình hoạt họa được gom về một đầu mối trung chuyển thống nhất, còn hệ thống giao diện quản lý tập trung toàn bộ màn hình và hộp thoại qua một bảng ánh xạ duy nhất.
 
 \begin{figure}[H]
     \centering

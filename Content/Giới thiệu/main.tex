@@ -5,7 +5,7 @@ Trong lĩnh vực trò chơi điện tử chiến thuật theo lượt, cờ vua
 
 Ở chiều ngược lại, các biến thể cờ chiến thuật mới nổi thường thiên về yếu tố may rủi hoặc đồ họa bắt mắt mà ít chú trọng đến thiết kế kiến trúc tách biệt giữa luật chơi và phần hiển thị. Điều này gây khó khăn khi vừa cần vận hành mượt mà ở chế độ nhiều người chơi trực tuyến (Online Multiplayer), vừa cần mô phỏng tốc độ cao để huấn luyện Trí tuệ nhân tạo (AI). Bên cạnh đó, nhu cầu cá nhân hóa danh tính người chơi trong không gian 3D (như tạo hình đại diện từ ảnh chân dung thực tế) ngày càng được quan tâm nhưng vẫn còn nhiều thách thức về thời gian xử lý, độ chính xác hình học khuôn mặt 3D và xử lý ánh sáng bề mặt da.
 
-Xuất phát từ các nhận định trên, nhóm thực hiện đề tài \textbf{Phát triển game ``Convergence Chess''} -- một trò chơi cờ chiến thuật 3D trên nền tảng Unity, kết hợp cấu trúc di chuyển của cờ vua với cơ chế tài nguyên điểm hành động tích lũy (Action Point - AP), vật cản sinh ngẫu nhiên và đặc biệt là cơ chế \textbf{hợp thể quân cờ} kèm trạng thái đòn bồi (\textbf{Surge}). Dự án đồng thời xây dựng hai hướng tác nhân AI chính là \textbf{Hybrid Bot} (kết hợp tìm kiếm cây trò chơi với học máy) và \textbf{LLM Bot} (xây dựng luật đánh giá thế cờ bằng Mô hình Ngôn ngữ Lớn), tích hợp chế độ đối kháng trực tuyến qua Photon Fusion 2 cùng phân hệ mở rộng tùy biến nhân vật 3D từ ảnh chân dung (Smart Customization).
+Xuất phát từ các nhận định trên, nhóm thực hiện đề tài \textbf{Phát triển game ``Convergence Chess''} -- một trò chơi cờ chiến thuật 3D trên nền tảng Unity, lấy cảm hứng từ cờ vua truyền thống và ý tưởng kết hợp quân cờ của biến thể \textbf{Fusion Chess}, kết hợp với cơ chế tài nguyên điểm hành động tích lũy (Action Point - AP), vật cản sinh ngẫu nhiên và đặc biệt là cơ chế \textbf{hợp thể quân cờ thức tỉnh kỹ năng} kèm trạng thái đòn bồi (\textbf{Surge}). Dự án đồng thời xây dựng hai hướng tác nhân AI chính là \textbf{Hybrid Bot} (kết hợp tìm kiếm cây trò chơi với học máy) và \textbf{LLM Bot} (xây dựng luật đánh giá thế cờ bằng Mô hình Ngôn ngữ Lớn), tích hợp chế độ đối kháng trực tuyến qua Photon Fusion 2 cùng phân hệ mở rộng tùy biến nhân vật 3D từ ảnh chân dung (Smart Customization).
 
 \subsection{Tổng quan luật chơi và cơ chế cốt lõi của Convergence Chess}
 Khác với bàn cờ $8 \times 8$ truyền thống, \textit{Convergence Chess} được thiết kế tinh gọn trên bàn cờ $6 \times 6$ nhằm đẩy nhanh nhịp độ giao tranh và tăng mật độ tính toán chiến thuật trong từng lượt đi (minh họa không gian chiến thuật và tạo hình quân cờ tại Hình \ref{fig:intro_concept}).
@@ -69,7 +69,7 @@ Thay vì cho phép mọi quân cờ di chuyển miễn phí với cự ly bất 
 \subsection{Mục tiêu và phạm vi thực hiện}
 Từ những bối cảnh và cơ chế cốt lõi nêu trên, đề tài hướng tới các mục tiêu chính sau:
 \begin{itemize}
-    \item \textbf{Kiến trúc phần mềm:} Xây dựng phần lõi xử lý luật chơi tách rời hoàn toàn khỏi đồ họa 3D, cho phép tái sử dụng nguyên vẹn trên cả 3 chế độ chơi (đấu với máy, đấu 2 người trên cùng máy, đấu trực tuyến) và chạy mô phỏng không hiển thị đồ họa ở tốc độ cao để phục vụ huấn luyện AI.
+    \item \textbf{Kiến trúc phần mềm:} Xây dựng phần logic trò chơi tách rời hoàn toàn khỏi đồ họa 3D, cho phép tái sử dụng nguyên vẹn trên cả 3 chế độ chơi (đấu với máy, đấu 2 người trên cùng máy, đấu trực tuyến) và chạy mô phỏng không hiển thị đồ họa ở tốc độ cao để phục vụ huấn luyện AI.
     \item \textbf{Khảo sát và thực nghiệm AI:} Tập trung xây dựng và đánh giá định lượng hai hướng tác nhân AI là \textbf{Hybrid Bot} (kết hợp tìm kiếm cây trò chơi với học máy) và \textbf{LLM Bot} (tiến hóa hàm đánh giá bằng Mô hình Ngôn ngữ Lớn). Hai hướng này được đối chiếu với các mốc truyền thống (mạng tự quyết định nước đi và Minimax thuần).
     \item \textbf{Khảo sát và bản thử nghiệm Multiplayer:} Đánh giá các giải pháp mạng, đo đạc thực nghiệm giữa cơ chế đồng bộ đối tượng (\texttt{Fusion Network Object}) và luồng dữ liệu tin cậy (\texttt{Fusion Reliable Data Stream}), hoàn thiện bản thử nghiệm phòng chơi Lobby trên \texttt{GameMode.Shared} (tạo/vào phòng, chọn region, phân vai Trắng/Đen/Khán giả, đồng bộ đội hình và nước đi 4 bytes).
     \item \textbf{Khảo sát và bản thử nghiệm tùy biến nhân vật 3D (Smart Customization):} Khảo sát các phương pháp tái tạo khuôn mặt 3D từ ảnh chân dung hiện có và tự xây dựng quy trình sẵn sàng thương mại hóa, gồm nhánh tái tạo hình học khuôn mặt bằng mạng hai nhánh dự đoán 60 thông số hình thái (huấn luyện bằng chưng cất từ ảnh chân dung thật) và nhánh xử lý bề mặt da, khử bóng đối xứng, vật liệu mắt cùng 14 kiểu tóc 3D, chạy thử nghiệm trên một màn hình tùy biến riêng trong Unity 6.
@@ -79,7 +79,37 @@ Từ những bối cảnh và cơ chế cốt lõi nêu trên, đề tài hướ
 
 
 \subsection{So sánh với các sản phẩm tương tự và đánh giá ưu, nhược điểm của thiết kế lối chơi}
-Bảng \ref{tab:market_comparison} đối chiếu \textit{Convergence Chess} với ba đại diện tiêu biểu trên thị trường nhằm làm rõ giá trị khác biệt của đề tài.
+Để làm rõ vị trí và giá trị khác biệt của \textit{Convergence Chess}, mục này khảo sát ngắn gọn ba đại diện tiêu biểu thuộc các hướng tiếp cận gần gũi (cờ vua trực tuyến truyền thống, biến thể cờ hiện đại và trò chơi chiến thuật xây dựng đội hình), sau đó đối chiếu trực tiếp qua bảng tổng kết.
+
+\subsubsection{Cờ vua truyền thống (Chess.com / Lichess)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=10cm]{Content/Giới thiệu/images/game_lichess.png}
+    \caption{Giao diện bàn cờ và phân tích ván đấu trên Lichess (nguồn: Wikimedia Commons)}
+    \label{fig:compare_lichess}
+\end{figure}
+Các nền tảng cờ vua trực tuyến như Chess.com và Lichess chuẩn hóa trải nghiệm cờ vua cổ điển trên bàn $8 \times 8$ phẳng với đội hình $16$ quân cố định và quy tắc đi một quân mỗi lượt. Thế mạnh của nhóm này là cộng đồng người chơi đông đảo cùng hệ thống máy đánh cờ mạnh như Stockfish và Leela. Tuy nhiên, cấu trúc khai cuộc và quy tắc di chuyển cố định qua nhiều thế kỷ khiến nhịp độ ván đấu thường kéo dài và không có yếu tố tùy biến đội hình hay tương tác địa hình.
+
+\subsubsection{Fusion Chess}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=10cm]{Content/Giới thiệu/images/game_fusion_chess.png}
+    \caption{Giao diện bàn cờ và mô tả cơ chế hợp thể quân trong Fusion Chess (nguồn: Transformation Chess)}
+    \label{fig:compare_fusion_chess}
+\end{figure}
+\textit{Fusion Chess} (còn được biết đến qua các bản cài đặt trực tuyến như \textit{Transformation Chess} hay biến thể cộng đồng trên PyChess) là biến thể cờ vua cho phép người chơi di chuyển hai quân cờ cùng phe vào cùng một ô để hợp nhất chúng thành một quân lai kế thừa khả năng di chuyển của cả hai quân gốc (ví dụ ghép Xe và Tượng để đi như Hậu, hoặc Xe và Mã để vừa đi thẳng vừa nhảy chữ L). Đây là nguồn cảm hứng trực tiếp cho cơ chế hợp thể của \textit{Convergence Chess}. Tuy nhiên, \textit{Fusion Chess} vẫn vận hành trên bàn cờ $8 \times 8$ phẳng với đội hình 16 quân cố định, không có tài nguyên điểm hành động, chỉ cộng dồn tập nước đi thuần túy và mỗi lần hợp thể tiêu tốn trọn một lượt (dễ làm mất nhịp chiến thuật nếu bị đối phương phản công ngay sau đó).
+
+\subsubsection{Teamfight Tactics}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=10cm]{Content/Giới thiệu/images/game_tft.png}
+    \caption{Giao diện bàn đấu và giao tranh trong Teamfight Tactics (nguồn: Riot Games)}
+    \label{fig:compare_tft}
+\end{figure}
+\textit{Teamfight Tactics} (TFT) là trò chơi chiến thuật đấu trường tự động (auto-battler) cho $8$ người chơi trên bàn lưới lục giác, nổi bật với cơ chế quản lý kinh tế vàng để mua tướng và ghép ba tướng giống nhau nhằm tăng cấp sức mạnh. Điểm tương đồng với \textit{Convergence Chess} nằm ở tư duy xây dựng đội hình và hợp thể quân để nâng cao năng lực chiến đấu; tuy nhiên, TFT vận hành theo cơ chế giao tranh tự động và phụ thuộc nhiều vào yếu tố ngẫu nhiên của cửa hàng, thay vì điều khiển trực tiếp từng nước đi theo lượt như dòng game cờ.
+
+\subsubsection{Bảng tổng kết so sánh và đánh giá lối chơi}
+Bảng \ref{tab:market_comparison} đối chiếu \textit{Convergence Chess} với ba đại diện tiêu biểu trên nhằm làm rõ điểm khác biệt cốt lõi của đề tài.
 
 \begin{table}[H]
     \centering
@@ -87,17 +117,15 @@ Bảng \ref{tab:market_comparison} đối chiếu \textit{Convergence Chess} v�
     \label{tab:market_comparison}
     \begin{tabularx}{\textwidth}{|L{2.8cm}|Y|Y|Y|Y|}
         \hline
-        \textbf{Tiêu chí} & \textbf{Cờ vua truyền thống (Chess.com / Lichess)} & \textbf{Shotgun King / Pawnbarian} & \textbf{Teamfight Tactics} & \textbf{Convergence Chess} \\
+        \textbf{Tiêu chí} & \textbf{Cờ vua truyền thống (Chess.com / Lichess)} & \textbf{Fusion Chess} & \textbf{Teamfight Tactics} & \textbf{Convergence Chess} \\
         \hline
-        Kích thước và địa hình & Bàn $8 \times 8$ phẳng, cố định & Bàn $8 \times 8$ hoặc lưới nhỏ biến đổi theo màn & Bàn lưới lục giác, không vật cản địa hình & Bàn $6 \times 6$ kèm $1$--$2$ ô vật cản sinh ngẫu nhiên ở trung tuyến \\
+        Kích thước và địa hình & Bàn $8 \times 8$ phẳng, cố định & Bàn $8 \times 8$ phẳng, không vật cản & Bàn lưới lục giác, không vật cản địa hình & Bàn $6 \times 6$ có vật cản địa hình sinh ngẫu nhiên ở trung tuyến \\
         \hline
-        Cơ chế tài nguyên & Không có điểm hành động; mỗi lượt đi 1 quân & Tài nguyên đạn hoặc thẻ bài theo lượt & Kinh tế vàng mua tướng & Tài nguyên điểm hành động tích lũy ($+2$/lượt, tối đa $5$), giới hạn số lần bỏ lượt \\
+        Cơ chế tài nguyên & Không có điểm hành động; mỗi lượt đi 1 quân & Không có điểm hành động; hợp thể tốn trọn 1 lượt & Kinh tế vàng mua tướng và tích lũy lãi & Điểm hành động tích lũy theo lượt, đòn bồi Surge sau hợp thể, giới hạn số lần bỏ lượt \\
         \hline
-        Tùy biến đội hình và nâng cấp & Đội hình 16 quân cố định, chỉ phong Tốt & Nâng cấp ngẫu nhiên giữa các màn & Ghép 3 tướng giống nhau tăng cấp & Tự xây dựng đội hình (12 điểm) và hợp thể quân khác loại để thức tỉnh kỹ năng kèm đòn bồi Surge \\
+        Tùy biến đội hình và nâng cấp & Đội hình 16 quân cố định, chỉ phong Tốt & Đội hình 16 quân cố định; hợp thể chỉ cộng dồn cách di chuyển & Ghép 3 tướng giống nhau để tăng cấp & Tự xây dựng đội hình theo ngân sách và hợp thể quân khác loại để mở kỹ năng thức tỉnh \\
         \hline
-        Chế độ chơi và AI & Đấu trực tuyến kèm máy đánh cờ Stockfish/Leela & Chủ yếu chơi đơn với máy & Đấu trực tuyến 8 người & Đấu với máy (Hybrid Bot và LLM Bot), đấu 2 người cùng máy và đấu trực tuyến \\
-        \hline
-        Cá nhân hóa 3D & Bộ cờ 2D/3D có sẵn & Đồ họa pixel 2D & Linh thú bán sẵn & Thử nghiệm tạo nhân vật 3D từ ảnh chân dung (Smart Customization) \\
+        Chế độ chơi và AI & Đấu trực tuyến kèm máy đánh cờ Stockfish/Leela & Đấu trực tuyến hoặc với máy (Fairy-Stockfish) trên nền web 2D & Đấu trực tuyến 8 người & Đấu với máy (Hybrid Bot và LLM Bot), đấu 2 người cùng máy và đấu trực tuyến \\
         \hline
     \end{tabularx}
 \end{table}

@@ -1,6 +1,6 @@
 \subsection{Thiết kế và hiện thực phân hệ logic cốt lõi}
 
-\subsubsection{Tổ chức kiến trúc lõi tách rời và cấu hình cân bằng tập trung}
+\subsubsection{Tổ chức kiến trúc logic tách rời và cấu hình cân bằng tập trung}
 Từ phân tích đánh đổi giữa các hướng triển khai trên Unity ở Mục 3.2, toàn bộ phần xử lý luật chơi của \textit{Convergence Chess} được thiết kế tách rời hoàn toàn khỏi đồ họa 3D và tổ chức quanh ba khối thành phần chính (minh họa tổ chức đối tượng và tài nguyên cấu hình trong Unity tại Hình \ref{fig:unity_core_config}):
 \begin{itemize}
     \item \textbf{Nguồn cấu hình cân bằng tập trung:} Lưu toàn bộ tham số trò chơi (ngân sách $12$ điểm đội hình, chi phí điểm và chi phí AP của từng loại quân, mức hồi $+2$ AP mỗi lượt, trần tích lũy $5$ AP, phụ phí hợp thể hiện đặt bằng $0$, giới hạn $3$ lượt bỏ và $60$ lượt đấu) trong một tệp dữ liệu cấu hình riêng của Unity. Cách tổ chức này giúp nhóm điều chỉnh cân bằng lối chơi nhanh chóng mà không phải sửa trực tiếp logic xử lý.
@@ -27,10 +27,10 @@ Vòng lặp trận đấu vận hành theo cơ chế bất đồng bộ từng l
         \item Khi đang ở giai đoạn đòn bồi Surge, chỉ cho phép quân cờ vừa hợp thể thực hiện hành động hoặc chọn kết thúc lượt để giữ lại AP.
         \item Xử lý tương tác giữa Khiên hộ mệnh với Phá khiên và phong cấp Tốt khi tiến tới hàng cuối sân đối phương. Lưu ý rằng luật chơi không cấm người chơi tự đi vào thế bị chiếu như cờ vua cổ điển vì ván đấu kết thúc khi Vua bị ăn trực tiếp; phép kiểm tra chiếu Vua chỉ được sử dụng cho các bộ đánh giá AI nhằm tính điểm đe dọa lên Vua.
     \end{itemize}
-    \item \textbf{Cập nhật trạng thái và phát đợt sự kiện:} Sau khi nước đi hợp lệ được áp dụng lên trạng thái bàn cờ, lõi xử lý gom toàn bộ các hệ quả phát sinh trong nước đi đó (di chuyển, hợp thể, vỡ khiên, tiêu diệt quân, phong cấp Tốt, kích hoạt Surge, tiêu hao AP, đổi lượt hoặc kết thúc trận) thành một đợt sự kiện tuần tự gửi sang tầng hiển thị. Riêng trong quá trình duyệt cây tìm kiếm của AI, phân hệ logic cốt lõi hỗ trợ đi thử và hoàn tác trực tiếp mà không tạo sự kiện hình ảnh để tối đa hóa tốc độ mô phỏng.
+    \item \textbf{Cập nhật trạng thái và phát đợt sự kiện:} Sau khi nước đi hợp lệ được áp dụng lên trạng thái bàn cờ, bộ xử lý logic gom toàn bộ các hệ quả phát sinh trong nước đi đó (di chuyển, hợp thể, vỡ khiên, tiêu diệt quân, phong cấp Tốt, kích hoạt Surge, tiêu hao AP, đổi lượt hoặc kết thúc trận) thành một đợt sự kiện tuần tự gửi sang tầng hiển thị. Riêng trong quá trình duyệt cây tìm kiếm của AI, phân hệ logic cốt lõi hỗ trợ đi thử và hoàn tác trực tiếp mà không tạo sự kiện hình ảnh để tối đa hóa tốc độ mô phỏng.
 \end{enumerate}
 
-\subsubsection{Đánh giá ưu và nhược điểm của kiến trúc lõi tách rời}
+\subsubsection{Đánh giá ưu và nhược điểm của kiến trúc logic tách rời}
 \begin{itemize}
     \item \textbf{Ưu điểm:} Bảo đảm tính nhất quán tuyệt đối giữa mọi chế độ chơi (đấu máy, đấu hai người cùng máy và đấu trực tuyến); đạt tốc độ mô phỏng hàng trăm ván đấu trong vài chục giây cho huấn luyện AI nhờ chạy không đồ họa và biểu diễn trạng thái gọn nhẹ; thuận lợi khi viết kiểm thử tự động cho các tình huống biên của luật chơi.
     \item \textbf{Nhược điểm và đánh đổi:} Chi phí thiết kế ban đầu cao hơn so với cách viết trực tiếp vào đối tượng 3D của Unity; mỗi khi bổ sung một cơ chế luật mới, nhóm phải đồng bộ thêm loại sự kiện tương ứng ở lớp cầu nối sang tầng hiển thị.
@@ -38,7 +38,7 @@ Vòng lặp trận đấu vận hành theo cơ chế bất đồng bộ từng l
 
 \subsection{Thiết kế và hiện thực hệ thống trí tuệ nhân tạo}
 
-Đóng góp nghiên cứu trọng tâm của Giai đoạn 1 là xây dựng và kiểm chứng hai dòng tác nhân AI chính là \textbf{Hybrid Bot} và \textbf{LLM Bot}, cùng giao tiếp với lõi trò chơi thông qua một giao diện nhận nước đi thống nhất. Để đánh giá khách quan, báo cáo đối chiếu hai dòng này với hai mốc truyền thống là mạng tự quyết định nước đi (không tìm kiếm) và Minimax thuần ở Chương 6.
+Đóng góp nghiên cứu trọng tâm của Giai đoạn 1 là xây dựng và kiểm chứng hai dòng tác nhân AI chính là \textbf{Hybrid Bot} và \textbf{LLM Bot}, cùng giao tiếp với phần logic trò chơi thông qua một giao diện nhận nước đi thống nhất. Để đánh giá khách quan, báo cáo đối chiếu hai dòng này với hai mốc truyền thống là mạng tự quyết định nước đi (không tìm kiếm) và Minimax thuần ở Chương 6.
 
 \subsubsection{Bộ mã hóa trạng thái bàn cờ}
 Toàn bộ hệ thống AI dùng chung một bộ mã hóa trạng thái gồm \textbf{654 đặc trưng số thực} ($36\text{ ô} \times 18\text{ kênh} + 6\text{ biến toàn cục}$), luôn được chuẩn hóa theo góc nhìn của phe đang tới lượt:

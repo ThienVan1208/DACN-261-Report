@@ -108,7 +108,7 @@ Bên cạnh đó, cơ chế phân nhánh (branch) của Git giúp hai thành vi�
 \end{center}
 GitHub là nền tảng lưu trữ và quản lý mã nguồn trực tuyến xây dựng trên hệ thống Git, được sử dụng rộng rãi trong cộng đồng phát triển phần mềm. Trong quá trình thực hiện đề tài, GitHub đóng vai trò kho lưu trữ trung tâm giúp đồng bộ mã nguồn và tài nguyên đồ họa Unity giữa các thành viên.
 
-GitHub hỗ trợ làm việc nhóm hiệu quả thông qua các chức năng như phân nhánh (branch), gộp mã (merge), yêu cầu hợp nhất (pull request) và hệ thống theo dõi lỗi (Issues). Nhờ quy trình tạo yêu cầu hợp nhất trước khi đưa vào nhánh chính, các thay đổi về kiến trúc lõi, giao thức mạng và giao diện đều được rà soát kỹ nhằm hạn chế xung đột trên các tệp cấu hình cảnh 3D của Unity.
+GitHub hỗ trợ làm việc nhóm hiệu quả thông qua các chức năng như phân nhánh (branch), gộp mã (merge), yêu cầu hợp nhất (pull request) và hệ thống theo dõi lỗi (Issues). Nhờ quy trình tạo yêu cầu hợp nhất trước khi đưa vào nhánh chính, các thay đổi về kiến trúc logic, giao thức mạng và giao diện đều được rà soát kỹ nhằm hạn chế xung đột trên các tệp cấu hình cảnh 3D của Unity.
 
 Ngoài ra, GitHub lưu trữ đầy đủ lịch sử các phiên bản phát triển, giúp nhóm dễ dàng đối chiếu tiến độ theo từng Sprint hàng tuần và khôi phục trạng thái ổn định trước đó khi phát sinh sự cố.
 
@@ -236,7 +236,7 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
 
 \subsection{Bài toán kiến trúc phần mềm và các hướng tiếp cận}
 \subsubsection{Bài toán đặt ra và các cách triển khai phổ biến trong cộng đồng Unity}
-Đối với một trò chơi chiến thuật 3D trên Unity tích hợp đồng thời đấu trực tuyến và huấn luyện AI, bài toán kiến trúc cốt lõi là bảo đảm cùng một bộ luật chơi duy nhất có thể vận hành chính xác ở cả hai môi trường trái ngược: chế độ chơi thực tế (có hoạt họa, hiệu ứng 3D, tương tác người dùng và đồng bộ mạng) và chế độ huấn luyện AI (cần chạy song song hàng chục bàn đấu không đồ họa ở tốc độ cao). Trong thực tế phát triển game trên Unity, các dự án thường giải bài toán này theo ba hướng phổ biến dưới đây; Bảng \ref{tab:arch_approaches} đối chiếu ba hướng đó với giải pháp tách lõi mà nhóm lựa chọn:
+Đối với một trò chơi chiến thuật 3D trên Unity tích hợp đồng thời đấu trực tuyến và huấn luyện AI, bài toán kiến trúc cốt lõi là bảo đảm cùng một bộ luật chơi duy nhất có thể vận hành chính xác ở cả hai môi trường trái ngược: chế độ chơi thực tế (có hoạt họa, hiệu ứng 3D, tương tác người dùng và đồng bộ mạng) và chế độ huấn luyện AI (cần chạy song song hàng chục bàn đấu không đồ họa ở tốc độ cao). Trong thực tế phát triển game trên Unity, các dự án thường giải bài toán này theo ba hướng phổ biến dưới đây; Bảng \ref{tab:arch_approaches} đối chiếu ba hướng đó với giải pháp tách logic mà nhóm lựa chọn:
 
 \begin{table}[H]
     \centering
@@ -252,7 +252,7 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
         \hline
         Kiến trúc hướng dữ liệu hiệu năng cao (Unity DOTS/ECS) & Tốc độ mô phỏng cực lớn với hàng nghìn thực thể đồng thời. & Độ phức tạp triển khai cao, khó kết nối trực tiếp với hệ thống giao diện, hoạt họa truyền thống và các gói AI/mạng sẵn có trong khung thời gian đồ án. & Vượt nhu cầu quy mô $36$ ô cờ. \\
         \hline
-        \textbf{Lõi tách rời đồ họa kết hợp cô lập theo từng bàn đấu} & Một nguồn luật duy nhất cho mọi chế độ; tắt hoàn toàn đồ họa khi huấn luyện AI; chạy song song nhiều bàn không xung đột. & Tăng khối lượng thiết kế ban đầu do phải xây dựng cổng giao tiếp nước đi và hàng đợi diễn hoạt tách riêng. & \textbf{Lựa chọn của nhóm}. \\
+        \textbf{Logic tách rời đồ họa kết hợp cô lập theo từng bàn đấu} & Một nguồn luật duy nhất cho mọi chế độ; tắt hoàn toàn đồ họa khi huấn luyện AI; chạy song song nhiều bàn không xung đột. & Tăng khối lượng thiết kế ban đầu do phải xây dựng cổng giao tiếp nước đi và hàng đợi diễn hoạt tách riêng. & \textbf{Lựa chọn của nhóm}. \\
         \hline
     \end{tabularx}
 \end{table}
@@ -260,7 +260,7 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
 \subsubsection{Kiến trúc và các mẫu thiết kế nhóm lựa chọn}
 Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc lục giác (Hexagonal Architecture) (đặt phân hệ logic cốt lõi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
 \begin{itemize}
-    \item \textbf{Tách biệt lõi xử lý qua hai cổng giao tiếp chuẩn:} Toàn bộ thực thể bàn cờ và các quy tắc được đặt trong vùng lõi độc lập với đồ họa 3D. Mọi tương tác ra vào ván đấu đều đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, mạng trực tuyến hoặc AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị.
+    \item \textbf{Tách biệt phần xử lý logic qua hai cổng giao tiếp chuẩn:} Toàn bộ thực thể bàn cờ và các quy tắc được đặt trong phần logic độc lập với đồ họa 3D. Mọi tương tác ra vào ván đấu đều đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, mạng trực tuyến hoặc AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị.
     \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian quản lý riêng và được lắp ráp linh hoạt theo từng chế độ chơi.
     \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi phân hệ logic cốt lõi xử lý xong, hệ thống phát ra một đợt sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
     \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý tách bạch các trạng thái hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị tiêu diệt,...), giúp logic điều khiển hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân mới.
