@@ -1,17 +1,17 @@
 \section{Yêu cầu của đề tài}
 
-\subsection{Đối tượng người dùng và câu chuyện người dùng}
+\subsection{Đối tượng người dùng và User Story}
 Để bảo đảm sản phẩm đáp ứng đúng trải nghiệm thực tế của người dùng cuối, hệ thống xác định hai nhóm đối tượng người dùng chính:
 \begin{itemize}
     \item \textbf{Người chơi:} Đối tượng trực tiếp xây dựng đội hình, trải nghiệm các chế độ đấu với máy, đấu hai người trên cùng máy, đấu trực tuyến và tùy biến nhân vật 3D.
     \item \textbf{Khán giả:} Người tham gia phòng trực tuyến ở vai trò quan sát trực tiếp diễn biến ván đấu của hai người chơi chính mà không can thiệp vào luồng điều khiển.
 \end{itemize}
 
-Bảng \ref{tab:user_stories} tổng hợp các câu chuyện người dùng cốt lõi làm đầu vào cho việc đặc tả yêu cầu chức năng và lược đồ ca sử dụng (Use-case) ở Chương 4.
+Bảng \ref{tab:user_stories} tổng hợp các User Story cốt lõi làm đầu vào cho việc đặc tả yêu cầu chức năng và lược đồ Use-case ở Chương 4.
 
 \begin{table}[H]
     \centering
-    \caption{Danh sách câu chuyện người dùng cốt lõi của hệ thống Convergence Chess}
+    \caption{Danh sách User Story cốt lõi của hệ thống Convergence Chess}
     \label{tab:user_stories}
     \begin{tabularx}{\textwidth}{|C{1.3cm}|L{2.4cm}|Y|C{2.0cm}|}
         \hline
@@ -73,16 +73,16 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 
 \subsection{Yêu cầu phi chức năng}
 \begin{itemize}
-    \item \textbf{Tính tách biệt và khả năng bảo trì:} Phần logic luật chơi và trạng thái bàn cờ phải tách hoàn toàn khỏi đồ họa 3D, chỉ đọc tham số cân bằng từ nguồn cấu hình tập trung, bảo đảm cùng một trạng thái bàn cờ và cùng một nước đi luôn cho ra kết quả giống hệt nhau trên mọi máy người chơi cũng như trong môi trường huấn luyện AI.
-    \item \textbf{Tính sẵn sàng thương mại hóa cho Smart Customization:} Quy trình tạo nhân vật 3D của bản phát hành phải tự chủ về thuật toán khi chạy và không tích hợp các mô hình có giấy phép phi thương mại (như HRN hoặc IC-Light), bảo đảm an toàn pháp lý khi phát hành sản phẩm công khai. Riêng mô hình nghiên cứu HRN chỉ được dùng ngoại tuyến để sinh nhãn huấn luyện ở giai đoạn nghiên cứu và phải được thay bằng nguồn dữ liệu sạch bản quyền trước khi phát hành.
-    \item \textbf{Hiệu năng tính toán:}
+    \item \textbf{NFR-01 (Tính tách biệt và khả năng bảo trì):} Phần logic luật chơi và trạng thái bàn cờ phải tách hoàn toàn khỏi đồ họa 3D, chỉ đọc tham số cân bằng từ nguồn cấu hình tập trung, bảo đảm cùng một trạng thái bàn cờ và cùng một nước đi luôn cho ra kết quả giống hệt nhau trên mọi máy người chơi cũng như trong môi trường huấn luyện AI.
+    \item \textbf{NFR-02 (Tính sẵn sàng thương mại hóa cho Smart Customization):} Quy trình tạo nhân vật 3D của bản phát hành phải tự chủ về thuật toán khi chạy và không tích hợp các mô hình có giấy phép phi thương mại (như HRN hoặc IC-Light), bảo đảm an toàn pháp lý khi phát hành sản phẩm công khai. Riêng mô hình nghiên cứu HRN chỉ được dùng ngoại tuyến để sinh nhãn huấn luyện ở giai đoạn nghiên cứu và phải được thay bằng nguồn dữ liệu sạch bản quyền trước khi phát hành.
+    \item \textbf{NFR-03 (Hiệu năng tính toán):}
     \begin{itemize}
         \item Chế độ chơi thực tế duy trì tốc độ khung hình ổn định từ $60$ khung hình/giây trở lên trên máy tính cá nhân tầm trung.
         \item Thời gian phản hồi trung bình của tác nhân AI trong trận đấu thực tế dưới $3$ giây mỗi nước đi.
         \item Chế độ mô phỏng không hiển thị đồ họa cho phép chạy hàng trăm ván đấu trong vài chục giây mà không gây rò rỉ bộ nhớ.
     \end{itemize}
-    \item \textbf{Hiệu quả băng thông mạng (Network Efficiency):} Tối ưu kích thước gói tin đồng bộ nước đi xuống mức tối thiểu (dưới $100$ bytes cho chuỗi 10 lần thăm dò) để bảo đảm tính ổn định kể cả trên đường truyền mạng thông thường.
-    \item \textbf{Thời gian xử lý tùy biến nhân vật 3D:} Toàn bộ quy trình phân tích ảnh chân dung 2D, tái tạo hình khối khuôn mặt và xử lý kết cấu da trên máy tính cục bộ cần hoàn tất trong vài giây (dưới $10$ giây mỗi ảnh) để người chơi xem trước thuận tiện ngay trong ứng dụng.
+    \item \textbf{NFR-04 (Hiệu quả băng thông mạng -- Network Efficiency):} Tối ưu kích thước gói tin đồng bộ nước đi xuống mức tối thiểu (dưới $100$ bytes cho chuỗi 10 lần thăm dò) để bảo đảm tính ổn định kể cả trên đường truyền mạng thông thường.
+    \item \textbf{NFR-05 (Thời gian xử lý tùy biến nhân vật 3D):} Toàn bộ quy trình phân tích ảnh chân dung 2D, tái tạo hình khối khuôn mặt và xử lý kết cấu da trên máy tính cục bộ cần hoàn tất trong vài giây (dưới $10$ giây mỗi ảnh) để người chơi xem trước thuận tiện ngay trong ứng dụng.
 \end{itemize}
 
 \subsection{Yêu cầu kỹ thuật và trải nghiệm người dùng}

@@ -79,7 +79,7 @@ Từ những bối cảnh và cơ chế cốt lõi nêu trên, đề tài hướ
 
 
 \subsection{So sánh với các sản phẩm tương tự và đánh giá ưu, nhược điểm của thiết kế lối chơi}
-Để làm rõ vị trí và giá trị khác biệt của \textit{Convergence Chess}, mục này khảo sát ngắn gọn ba đại diện tiêu biểu thuộc các hướng tiếp cận gần gũi (cờ vua trực tuyến truyền thống, biến thể cờ hiện đại và trò chơi chiến thuật xây dựng đội hình), sau đó đối chiếu trực tiếp qua bảng tổng kết.
+Để làm rõ vị trí và giá trị khác biệt của \textit{Convergence Chess}, nhóm đã khảo sát ngắn gọn ba đại diện tiêu biểu thuộc các hướng tiếp cận gần gũi (cờ vua trực tuyến truyền thống, biến thể cờ hiện đại và trò chơi chiến thuật xây dựng đội hình), sau đó đối chiếu trực tiếp qua bảng tổng kết.
 
 \subsubsection{Cờ vua truyền thống (Chess.com / Lichess)}
 \begin{figure}[H]
@@ -97,7 +97,7 @@ Các nền tảng cờ vua trực tuyến như Chess.com và Lichess chuẩn hó
     \caption{Giao diện bàn cờ và mô tả cơ chế hợp thể quân trong Fusion Chess (nguồn: Transformation Chess)}
     \label{fig:compare_fusion_chess}
 \end{figure}
-\textit{Fusion Chess} (còn được biết đến qua các bản cài đặt trực tuyến như \textit{Transformation Chess} hay biến thể cộng đồng trên PyChess) là biến thể cờ vua cho phép người chơi di chuyển hai quân cờ cùng phe vào cùng một ô để hợp nhất chúng thành một quân lai kế thừa khả năng di chuyển của cả hai quân gốc (ví dụ ghép Xe và Tượng để đi như Hậu, hoặc Xe và Mã để vừa đi thẳng vừa nhảy chữ L). Đây là nguồn cảm hứng trực tiếp cho cơ chế hợp thể của \textit{Convergence Chess}. Tuy nhiên, \textit{Fusion Chess} vẫn vận hành trên bàn cờ $8 \times 8$ phẳng với đội hình 16 quân cố định, không có tài nguyên điểm hành động, chỉ cộng dồn tập nước đi thuần túy và mỗi lần hợp thể tiêu tốn trọn một lượt (dễ làm mất nhịp chiến thuật nếu bị đối phương phản công ngay sau đó).
+\textit{Fusion Chess} (còn được biết đến qua các bản cài đặt trực tuyến như \textit{Transformation Chess} hay biến thể cộng đồng trên PyChess) là biến thể cờ vua cho phép người chơi di chuyển hai quân cờ cùng phe vào cùng một ô để hợp nhất chúng thành một quân lai kế thừa khả năng di chuyển của cả hai quân gốc (ví dụ ghép Xe và Tượng để đi như Hậu, hoặc Xe và Mã để vừa đi thẳng vừa nhảy chữ L). Tuy nhiên, \textit{Fusion Chess} vẫn vận hành trên bàn cờ $8 \times 8$ phẳng với đội hình 16 quân cố định, không có tài nguyên điểm hành động và mỗi lần hợp thể tiêu tốn trọn một lượt (dễ làm mất nhịp chiến thuật nếu bị đối phương phản công ngay sau đó). Bên cạnh đó, vì cơ chế hợp thể chỉ cộng dồn tập nước đi thuần túy mà không có kỹ năng bổ trợ hay giới hạn chống ghép trùng, việc ghép chồng nhiều quân cùng loại hoặc ghép các quân có tầm di chuyển bị bao hàm nhanh chóng rơi vào trạng thái bão hòa, thu hẹp chiều sâu tổ hợp chiến thuật.
 
 \subsubsection{Teamfight Tactics}
 \begin{figure}[H]
@@ -133,12 +133,11 @@ Bảng \ref{tab:market_comparison} đối chiếu \textit{Convergence Chess} v�
 Bên cạnh giá trị khác biệt, thiết kế lối chơi của \textit{Convergence Chess} cũng đi kèm những ưu điểm và đánh đổi rõ rệt:
 \begin{itemize}
     \item \textbf{Ưu điểm:} Bàn cờ $6 \times 6$ rút ngắn thời gian mỗi ván đấu và đẩy nhanh nhịp độ giao tranh ngay từ các lượt đầu; cơ chế tự chọn đội hình kết hợp hợp thể khác loại và đòn bồi Surge tạo ra không gian chiến thuật linh hoạt ngay từ khâu chuẩn bị trước trận; vật cản sinh ngẫu nhiên ở trung tuyến buộc người chơi thích nghi với bố cục bàn cờ theo từng ván đấu.
-    \item \textbf{Nhược điểm và thách thức:} Nhiều cơ chế mới chồng lên nhau (tài nguyên điểm hành động, $9$ kỹ năng nội tại gồm di chuyển và thức tỉnh, khóa hợp thể, đòn bồi Surge) tạo rào cản tiếp cận ban đầu cao hơn cờ vua truyền thống đối với người chơi mới; không gian $6 \times 6$ hẹp hơn nên dễ xảy ra tình trạng mất cân bằng lợi thế đi trước/đi sau nếu bộ tham số điểm hành động và chi phí đội hình chưa được hiệu chỉnh qua mô phỏng số lượng lớn.
+    \item \textbf{Nhược điểm và thách thức:} Nhiều cơ chế mới chồng lên nhau (tài nguyên điểm hành động, $9$ kỹ năng nội tại gồm di chuyển và thức tỉnh, khóa hợp thể, đòn bồi Surge) tạo rào cản tiếp cận ban đầu cao hơn cờ vua truyền thống đối với người chơi mới.
 \end{itemize}
 
 \subsection{Phân công trách nhiệm trong nhóm thực hiện}
-Dự án được thực hiện bởi 2 thành viên với ranh giới phân hệ rõ ràng, kết nối với nhau qua các giao diện trao đổi dữ liệu thống nhất:
 \begin{itemize}
-    \item \textbf{Thành viên 1 (Chủ trì Logic trò chơi, AI và Smart Customization):} Thiết kế kiến trúc tổng thể tách biệt logic và giao diện; xây dựng toàn bộ logic trò chơi $6 \times 6$ (trạng thái bàn cờ, kiểm định nước đi, điều phối vòng lặp trận đấu và cấu hình cân bằng); xây dựng hai dòng tác nhân AI chính là \textbf{Hybrid Bot} và \textbf{LLM Bot}; phát triển quy trình tạo nhân vật 3D từ ảnh chân dung (Smart Customization) và cơ chế đồng bộ sự kiện hoạt họa quân cờ.
-    \item \textbf{Thành viên 2 -- Đăng (Chủ trì Multiplayer và View Layer):} Khảo sát và hiện thực hệ thống Multiplayer trên nền tảng Photon Fusion (\texttt{OnlineSessionManager}, \texttt{OnlineDataBroadcastNetwork}, \texttt{NetworkController}, \texttt{PvPOnlModeBootstrapper}, đo benchmark mạng), chế độ PvP Offline (\texttt{BoardRotator}), tầng hiển thị bàn cờ và quân cờ 3D, toàn bộ hệ thống giao diện người dùng (màn hình chính, xây dựng đội hình, sảnh chờ trực tuyến, bảng thông số trong trận) và tích hợp hiệu ứng hình ảnh, âm thanh, bối cảnh 3D.
+    \item \textbf{Nguyễn Thiên Văn (phụ trách logic trò chơi, AI và Smart Customization):} Thiết kế kiến trúc tổng thể tách biệt logic và giao diện; xây dựng toàn bộ logic trò chơi $6 \times 6$ (trạng thái bàn cờ, kiểm định nước đi, điều phối vòng lặp trận đấu và cấu hình cân bằng); xây dựng hai dòng tác nhân AI chính là \textbf{Hybrid Bot} và \textbf{LLM Bot}; phát triển quy trình tạo nhân vật 3D từ ảnh chân dung (Smart Customization) và cơ chế đồng bộ sự kiện hoạt họa quân cờ.
+    \item \textbf{Trần Nhật Đăng (phụ trách multiplayer và View Layer):} Khảo sát và hiện thực hệ thống Multiplayer trên nền tảng Photon Fusion (\texttt{OnlineSessionManager}, \texttt{OnlineDataBroadcastNetwork}, \texttt{NetworkController}, \texttt{PvPOnlModeBootstrapper}, đo benchmark mạng), chế độ PvP Offline (\texttt{BoardRotator}), tầng hiển thị bàn cờ và quân cờ 3D, toàn bộ hệ thống giao diện người dùng (màn hình chính, xây dựng đội hình, sảnh chờ trực tuyến, bảng thông số trong trận) và tích hợp hiệu ứng hình ảnh, âm thanh, bối cảnh 3D.
 \end{itemize}

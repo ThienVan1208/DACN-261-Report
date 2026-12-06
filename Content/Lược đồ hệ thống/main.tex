@@ -1,27 +1,27 @@
 \section{Đặc tả chi tiết các lược đồ hệ thống}
 
-Nhằm trực quan hóa đầy đủ thiết kế kiến trúc ngay từ giai đoạn đầu, chương này trình bày hệ thống các lược đồ chuẩn UML và sơ đồ quy trình của \textit{Convergence Chess}, đi từ góc nhìn nghiệp vụ người dùng (lược đồ ca sử dụng) đến kiến trúc tổng thể, cấu trúc thành phần theo từng phân hệ, tương tác tuần tự, vòng đời trạng thái và quy trình xử lý dữ liệu cho AI cùng Smart Customization. Toàn bộ lược đồ nguồn được lưu trữ đồng bộ kèm báo cáo để thuận tiện cập nhật ở Giai đoạn 2 (DATN).
+Nhằm trực quan hóa đầy đủ thiết kế kiến trúc ngay từ giai đoạn đầu, chương này trình bày hệ thống các lược đồ chuẩn UML và sơ đồ quy trình của \textit{Convergence Chess}, đi từ góc nhìn nghiệp vụ người dùng (lược đồ Use-case) đến kiến trúc tổng thể, cấu trúc thành phần theo từng phân hệ, tương tác tuần tự, vòng đời trạng thái và quy trình xử lý dữ liệu cho AI cùng Smart Customization. Toàn bộ lược đồ nguồn được lưu trữ đồng bộ kèm báo cáo để thuận tiện cập nhật ở Giai đoạn 2 (DATN).
 
-\subsection{Lược đồ ca sử dụng tổng thể và đặc tả kịch bản chính}
-Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia hệ thống (Người chơi chính, Đối thủ trực tuyến/cùng máy, Khán giả và Tác nhân AI) cùng 12 ca sử dụng chính trải dài từ khâu chuẩn bị đội hình, quản lý phòng chơi trực tuyến đến vòng lặp thi đấu trên bàn cờ $6 \times 6$; kịch bản chi tiết của các ca sử dụng trọng tâm được đặc tả tại Bảng \ref{tab:usecase_specs}.
+\subsection{Lược đồ Use-case tổng thể và đặc tả kịch bản chính}
+Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia hệ thống (Người chơi chính, Đối thủ trực tuyến/cùng máy, Khán giả và Tác nhân AI) cùng 12 Use-case chính trải dài từ khâu chuẩn bị đội hình, quản lý phòng chơi trực tuyến đến vòng lặp thi đấu trên bàn cờ $6 \times 6$; kịch bản chi tiết của các Use-case trọng tâm được đặc tả tại Bảng \ref{tab:usecase_specs}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.72\textwidth,height=0.72\textheight,keepaspectratio]{Diagrams/images/01_usecase_overview.png}
-    \caption{Lược đồ ca sử dụng tổng thể hệ thống Convergence Chess}
+    \caption{Lược đồ Use-case tổng thể hệ thống Convergence Chess}
     \label{fig:usecase_overview}
 \end{figure}
 
 {\small
 \begin{longtable}{|L{2.5cm}|L{2.4cm}|L{5.3cm}|L{4.7cm}|}
-    \caption{Đặc tả kịch bản cho các ca sử dụng trọng tâm của hệ thống}
+    \caption{Đặc tả kịch bản cho các Use-case trọng tâm của hệ thống}
     \label{tab:usecase_specs} \\
     \hline
-    \textbf{Ca sử dụng} & \textbf{Tác nhân và tiền điều kiện} & \textbf{Luồng sự kiện chính} & \textbf{Luồng ngoại lệ và ràng buộc} \\
+    \textbf{Use-case} & \textbf{Tác nhân và tiền điều kiện} & \textbf{Luồng sự kiện chính} & \textbf{Luồng ngoại lệ và ràng buộc} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Ca sử dụng} & \textbf{Tác nhân và tiền điều kiện} & \textbf{Luồng sự kiện chính} & \textbf{Luồng ngoại lệ và ràng buộc} \\
+    \textbf{Use-case} & \textbf{Tác nhân và tiền điều kiện} & \textbf{Luồng sự kiện chính} & \textbf{Luồng ngoại lệ và ràng buộc} \\
     \hline
     \endhead
     \hline
