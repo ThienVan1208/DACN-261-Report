@@ -37,7 +37,7 @@ Bảng \ref{tab:user_stories} tổng hợp các User Story cốt lõi làm đầ
 \end{table}
 
 \subsection{Yêu cầu chức năng}
-Các yêu cầu chức năng được phân tách thành năm nhóm lớn tương ứng với các phân hệ chính của dự án:
+Các yêu cầu chức năng được phân tách thành năm nhóm lớn tương ứng với các khối chức năng chính của dự án:
 
 \subsubsection{Nhóm chức năng thiết lập đội hình và vòng lặp lối chơi cốt lõi}
 \begin{itemize}
@@ -55,7 +55,7 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 
 \subsubsection{Nhóm chức năng nhiều người chơi (PvP Offline và PvP Online)}
 \begin{itemize}
-    \item \textbf{FR-07 (Chế độ PvP Offline):} Hai người chơi thao tác luân phiên trên cùng thiết bị, hỗ trợ nạp đội hình độc lập cho từng bên và tự động xoay bàn cờ $180^\circ$ sau mỗi lượt bằng \texttt{BoardRotator}.
+    \item \textbf{FR-07 (Chế độ PvP Offline):} Hai người chơi thao tác luân phiên trên cùng thiết bị, hỗ trợ nạp đội hình độc lập cho từng bên và tự động xoay bàn cờ $180^\circ$ sau mỗi lượt.
     \item \textbf{FR-08 (Quản lý phòng Online và phân vai):} Cho phép chọn khu vực máy chủ Photon, nhập mã phòng để tạo hoặc tham gia phiên chơi (\texttt{GameMode.Shared}), đổi vị trí giữa 3 vai trò (Trắng, Đen, Khán giả), đồng bộ tên người chơi, trạng thái sẵn sàng và đội hình hai bên.
     \item \textbf{FR-09 (Đồng bộ trận đấu Online):} Khi trận bắt đầu, máy chủ phòng (Host -- Shared Mode Master Client) phát tán đồng bộ hạt giống vật cản và đội hình (\texttt{MSG\_MATCH\_INIT}); trong trận, mọi lệnh di chuyển và bỏ lượt được truyền tin cậy dưới dạng gói nhị phân cố định 4 bytes (\texttt{MSG\_MOVE}) kèm bộ đếm thời gian lượt đi \texttt{OnlineTurnTimer} (60 giây/lượt; luồng tự động xử lý khi hết giờ \texttt{OnTimerExpired} và nút đầu hàng sẽ nối mạch hoàn chỉnh ở Giai đoạn 2).
 \end{itemize}
@@ -68,7 +68,7 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 
 \subsubsection{Nhóm chức năng tùy biến nhân vật 3D (Smart Customization)}
 \begin{itemize}
-    \item \textbf{FR-12 (Tái tạo khuôn mặt và tùy biến nhân vật 3D từ ảnh chân dung):} Cho phép người chơi tải lên ảnh chân dung 2D và chọn giới tính (Nam/Nữ) để hệ thống tự động tái tạo khuôn mặt 3D (hình khối khuôn mặt, màu da, màu mắt và màu tóc); đồng thời hỗ trợ người chơi tinh chỉnh thủ công từng đặc điểm bằng thanh trượt và chuyển đổi giữa $14$ kiểu tóc 3D cùng chế độ không tóc.
+    \item \textbf{FR-12 (Tái tạo khuôn mặt và tùy biến nhân vật 3D từ ảnh chân dung):} Cho phép người chơi tải lên ảnh chân dung 2D và chọn giới tính (Nam/Nữ) để hệ thống tự động tái tạo khuôn mặt 3D (hình khối khuôn mặt, màu da, màu mắt và màu tóc); đồng thời hỗ trợ người chơi tinh chỉnh thủ công từng đặc điểm bằng thanh trượt và chuyển đổi giữa $14$ kiểu tóc.
 \end{itemize}
 
 \subsection{Yêu cầu phi chức năng}

@@ -1,6 +1,6 @@
 \section{Đặc tả chi tiết các lược đồ hệ thống}
 
-Nhằm trực quan hóa đầy đủ thiết kế kiến trúc ngay từ giai đoạn đầu, chương này trình bày hệ thống các lược đồ chuẩn UML và sơ đồ quy trình của \textit{Convergence Chess}, đi từ góc nhìn nghiệp vụ người dùng (lược đồ Use-case) đến kiến trúc tổng thể, cấu trúc thành phần theo từng phân hệ, tương tác tuần tự, vòng đời trạng thái và quy trình xử lý dữ liệu cho AI cùng Smart Customization. Toàn bộ lược đồ nguồn được lưu trữ đồng bộ kèm báo cáo để thuận tiện cập nhật ở Giai đoạn 2 (DATN).
+Nhằm trực quan hóa đầy đủ thiết kế kiến trúc ngay từ giai đoạn đầu, chương này trình bày hệ thống các lược đồ chuẩn UML và sơ đồ quy trình của \textit{Convergence Chess}, đi từ góc nhìn nghiệp vụ người dùng (lược đồ Use-case) đến kiến trúc tổng thể, cấu trúc thành phần theo từng khối chức năng, tương tác tuần tự, vòng đời trạng thái và quy trình xử lý dữ liệu cho AI cùng Smart Customization. Toàn bộ lược đồ nguồn được lưu trữ đồng bộ kèm báo cáo để thuận tiện cập nhật ở Giai đoạn 2 (DATN).
 
 \subsection{Lược đồ Use-case tổng thể và đặc tả kịch bản chính}
 Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia hệ thống (Người chơi chính, Đối thủ trực tuyến/cùng máy, Khán giả và Tác nhân AI) cùng 12 Use-case chính trải dài từ khâu chuẩn bị đội hình, quản lý phòng chơi trực tuyến đến vòng lặp thi đấu trên bàn cờ $6 \times 6$; kịch bản chi tiết của các Use-case trọng tâm được đặc tả tại Bảng \ref{tab:usecase_specs}.
@@ -32,7 +32,7 @@ Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia 
         \hline
         UC05--UC06: Tạo/Vào phòng Online, phân vai và Sẵn sàng & Người chơi chính, Đối thủ Online, Khán giả; có kết nối Internet. & (1) Chọn Photon Region và nhập Room ID tại \texttt{UIPopupLobby}; (2) Host mở phòng ở chế độ \texttt{GameMode.Shared} và chiếm vị trí Trắng; (3) Client tham gia, gửi tên người chơi (\texttt{MSG\_MAP\_PLAYER\_NAME}) và yêu cầu đồng bộ slot (\texttt{MSG\_REQUEST\_SLOT\_SYNC}); (4) Chọn vị trí Trắng/Đen/Khán giả, chọn Squad và bật Ready; (5) Khi cả Trắng và Đen sẵn sàng, Host sinh \texttt{MatchSeed} + vật cản và phát \texttt{MSG\_MATCH\_INIT} để đồng loạt tải \texttt{PvPOnlScene}. & Nếu phòng đầy 2 người chơi chính, người vào sau tự động xếp vào danh sách Khán giả (\texttt{Spectator}). Nếu mất kết nối Photon Cloud, hiển thị trạng thái lỗi trên \texttt{OnConnectionStatusChanged}. \\
         \hline
-        UC10--UC11: Thực hiện nước đi, hợp thể và đòn bồi Surge & Người chơi đang tới lượt hoặc Tác nhân AI; trận đấu đang ở trạng thái chờ nước đi. & (1) Chọn quân đồng minh, hệ thống tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ; (2) Chọn ô đích để thực hiện hành động; (3) Phân hệ logic cốt lõi thẩm định tính hợp lệ, cập nhật trạng thái bàn cờ và phát đợt sự kiện cho tầng hiển thị; (4) Nếu vừa hợp thể và còn đủ AP, mở giai đoạn đòn bồi Surge cho phép đi thêm hoặc kết thúc lượt giữ AP; (5) Chuyển lượt. & Không đủ AP, đi xuyên vật cản với quân di chuyển tầm xa, hợp thể hai quân cùng loại hoặc hợp thể quân đã từng hợp thể đều bị từ chối. Hành động bỏ lượt bị chặn khi đã dùng hết lượt cho phép; nếu không còn nước đi hợp lệ nào, phe tới lượt bị xử thua. \\
+        UC10--UC11: Thực hiện nước đi, hợp thể và đòn bồi Surge & Người chơi đang tới lượt hoặc Tác nhân AI; trận đấu đang ở trạng thái chờ nước đi. & (1) Chọn quân đồng minh, hệ thống tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ; (2) Chọn ô đích để thực hiện hành động; (3) Khối logic cốt lõi thẩm định tính hợp lệ, cập nhật trạng thái bàn cờ và phát đợt sự kiện cho tầng hiển thị; (4) Nếu vừa hợp thể và còn đủ AP, mở giai đoạn đòn bồi Surge cho phép đi thêm hoặc kết thúc lượt giữ AP; (5) Chuyển lượt. & Không đủ AP, đi xuyên vật cản với quân di chuyển tầm xa, hợp thể hai quân cùng loại hoặc hợp thể quân đã từng hợp thể đều bị từ chối. Hành động bỏ lượt bị chặn khi đã dùng hết lượt cho phép; nếu không còn nước đi hợp lệ nào, phe tới lượt bị xử thua. \\
 \end{longtable}
 }
 
@@ -46,36 +46,36 @@ Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác (Hexagonal Ar
     \label{fig:arch_hexagonal}
 \end{figure}
 
-\subsection{Lược đồ lớp theo từng phân hệ}
-Để bảo đảm dễ quan sát trên khổ giấy A4, lược đồ lớp toàn hệ thống được chia thành ba phân hệ chính tương ứng với cấu trúc thiết kế của dự án.
+\subsection{Lược đồ lớp theo từng thành phần chính}
+Để bảo đảm dễ quan sát trên khổ giấy A4, lược đồ lớp toàn hệ thống được chia thành ba nhóm thành phần chính tương ứng với cấu trúc thiết kế của dự án.
 
-\subsubsection{Lược đồ lớp phân hệ logic cốt lõi và các tác nhân AI}
+\subsubsection{Lược đồ lớp khối logic cốt lõi và các tác nhân AI}
 Hình \ref{fig:class_core_ai} thể hiện mối quan hệ giữa bộ điều phối trận đấu, bộ xử lý sự kiện, trạng thái bàn cờ, quân cờ, bộ thẩm định nước đi hợp lệ (kiểm tra điểm hành động, đường đi, luật hợp thể, khiên hộ mệnh và điều kiện hết nước đi) cùng các thành phần của hệ thống AI (gồm bộ mã hóa trạng thái bàn cờ, bộ tìm kiếm Minimax, bộ đánh giá nhanh Residual NNUE phục vụ Hybrid Bot và bộ đánh giá theo tập luật tường minh 4 mô-đun phục vụ LLM Bot).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/03_class_core_ai.png}
-    \caption{Lược đồ lớp phân hệ logic cốt lõi và hệ thống tác nhân AI}
+    \caption{Lược đồ lớp khối logic cốt lõi và hệ thống tác nhân AI}
     \label{fig:class_core_ai}
 \end{figure}
 
-\subsubsection{Lược đồ lớp phân hệ Multiplayer (Photon Fusion)}
+\subsubsection{Lược đồ lớp hệ thống Multiplayer (Photon Fusion)}
 Hình \ref{fig:class_network} trình bày kiến trúc mạng tách lớp: \texttt{OnlineSessionManager} điều phối phiên Photon Fusion (\texttt{GameMode.Shared}) và ủy quyền toàn bộ mã hóa/giải mã gói tin nhị phân cho \texttt{OnlineDataBroadcastNetwork}. Lớp định tuyến này sử dụng Factory Method khởi tạo đúng lớp xử lý con kế thừa \texttt{BroadcastDataHandler} dựa trên byte định danh \texttt{BroadcastDataIdentifierByte}. Ở biên giao tiếp với Core, \texttt{NetworkController} (nhận nước đi từ xa qua \texttt{UniTaskCompletionSource}) và \texttt{OnlineLocalMoveSender} (bọc \texttt{RaycastController} để phát nước đi lên mạng) cùng cài đặt \texttt{IMoveInputProvider}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/04_class_network.png}
-    \caption{Lược đồ lớp phân hệ Multiplayer sử dụng Photon Fusion Reliable Data}
+    \caption{Lược đồ lớp hệ thống Multiplayer sử dụng Photon Fusion Reliable Data}
     \label{fig:class_network}
 \end{figure}
 
-\subsubsection{Lược đồ lớp phân hệ hiển thị và giao diện người dùng}
+\subsubsection{Lược đồ lớp tầng hiển thị và giao diện người dùng}
 Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoàn toàn khỏi logic trò chơi: hàng đợi trực quan lắng nghe từng đợt sự kiện từ phần logic, ghép nối thành chuỗi các bước diễn hoạt độc lập (di chuyển quân, tấn công, rung và phóng cận cảnh góc quay, xoay bàn cờ) tác động lên bàn cờ, ô cờ và quân cờ 3D. Các sự kiện phát sinh từ khung hình hoạt họa được gom về một đầu mối trung chuyển thống nhất, còn hệ thống giao diện quản lý tập trung toàn bộ màn hình và hộp thoại qua một bảng ánh xạ duy nhất.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/05_class_view_ui.png}
-    \caption{Lược đồ lớp phân hệ hiển thị 3D, hàng đợi diễn hoạt và quản lý giao diện}
+    \caption{Lược đồ lớp tầng hiển thị 3D, hàng đợi diễn hoạt và quản lý giao diện}
     \label{fig:class_view_ui}
 \end{figure}
 
@@ -120,11 +120,11 @@ Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện v
     \label{fig:pipeline_ai}
 \end{figure}
 
-Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong Unity 6 và bộ xử lý ảnh tự xây dựng sạch bản quyền thương mại (loại bỏ hoàn toàn các mô hình phi thương mại như HRN và IC-Light), thực hiện song song hai nhánh: tái tạo hình học khuôn mặt 3D ($60$ thông số hình thái từ mạng học sinh hai nhánh) và chiếu kết cấu bề mặt da kết hợp khử bóng đối xứng, hòa trộn biên cổ cùng tạo bản đồ pháp tuyến sạch.
+Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong Unity 6 và bộ xử lý ảnh tự xây dựng (không phụ thuộc HRN và IC-Light), thực hiện song song hai nhánh: tái tạo hình học khuôn mặt 3D ($60$ thông số hình thái từ mạng học sinh hai nhánh) và chiếu kết cấu bề mặt da kết hợp khử bóng đối xứng, hòa trộn biên cổ cùng tạo bản đồ pháp tuyến sạch.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{Diagrams/images/10_pipeline_smart_customization.png}
-    \caption{Sơ đồ kiến trúc xử lý cục bộ cho phân hệ tùy biến nhân vật 3D (Smart Customization)}
+    \caption{Sơ đồ kiến trúc xử lý cục bộ cho hệ thống tùy biến nhân vật 3D (Smart Customization)}
     \label{fig:pipeline_sc}
 \end{figure}

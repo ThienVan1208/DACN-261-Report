@@ -1,6 +1,6 @@
 \subsection{Thiết kế và hiện thực tầng hiển thị, giao diện và hiệu ứng}
 
-Từ phân tích bài toán kiến trúc tách biệt logic và hiển thị ở Mục 3.2, tầng hiển thị của \textit{Convergence Chess} được xây dựng theo nguyên tắc \textbf{thụ động theo sự kiện}: hoàn toàn không tự tính toán luật di chuyển hay trừ điểm hành động, mà chỉ tiếp nhận từng đợt sự kiện từ phân hệ logic cốt lõi để diễn hoạt hình ảnh 3D, phát âm thanh và cập nhật giao diện người dùng.
+Từ phân tích bài toán kiến trúc tách biệt logic và hiển thị ở Mục 3.2, tầng hiển thị của \textit{Convergence Chess} được xây dựng theo nguyên tắc \textbf{thụ động theo sự kiện}: hoàn toàn không tự tính toán luật di chuyển hay trừ điểm hành động, mà chỉ tiếp nhận từng đợt sự kiện từ khối logic cốt lõi để diễn hoạt hình ảnh 3D, phát âm thanh và cập nhật giao diện người dùng.
 
 \subsubsection{Thiết kế hàng đợi diễn hoạt bất đồng bộ}
 Để chuỗi hệ quả nhiều bước trong một nước đi (như di chuyển, hợp thể, vỡ khiên hộ mệnh, tiêu diệt quân và cập nhật AP) diễn ra đúng trình tự nhân quả mà không làm gián đoạn phần xử lý logic, tầng hiển thị sử dụng cơ chế hàng đợi trực quan gồm hai lớp:

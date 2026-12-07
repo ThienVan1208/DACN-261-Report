@@ -100,7 +100,7 @@ Git là hệ thống quản lý phiên bản phân tán mã nguồn mở, đư�
 
 Một trong những ưu điểm nổi bật của Git là tốc độ xử lý nhanh và tính phân tán hoàn toàn: mỗi thành viên đều sở hữu một bản sao đầy đủ của lịch sử dự án trên máy cục bộ, cho phép kiểm tra thay đổi và làm việc ngoại tuyến trước khi đồng bộ. Ngoài ra, Git sử dụng cơ chế kiểm tra toàn vẹn bằng hàm băm mật mã giúp phát hiện nhanh các thay đổi sai lệch.
 
-Bên cạnh đó, cơ chế phân nhánh (branch) của Git giúp hai thành viên trong nhóm phát triển song song các phân hệ độc lập (Logic trò chơi, AI và tùy biến nhân vật 3D với phân hệ Multiplayer và tầng hiển thị) mà không làm ảnh hưởng trực tiếp đến nhánh chính ổn định của dự án.
+Bên cạnh đó, cơ chế phân nhánh (branch) của Git giúp hai thành viên trong nhóm phát triển song song các thành phần độc lập (Logic trò chơi, AI và tùy biến nhân vật 3D với hệ thống Multiplayer và tầng hiển thị) mà không làm ảnh hưởng trực tiếp đến nhánh chính ổn định của dự án.
 
 \subsubsubsection{GitHub}
 \begin{center}
@@ -232,7 +232,7 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
     \end{tabularx}
 \end{table}
 
-\textbf{Kết luận:} Nhóm lựa chọn \textbf{Blender (phiên bản 4.2)} làm công cụ xử lý 3D phụ trợ nhờ tính miễn phí hoàn toàn (phù hợp định hướng thương mại hóa và quy mô nhóm sinh viên), nhẹ máy, hỗ trợ tự động hóa trích xuất dữ liệu hình thái qua Python và tương thích trực tiếp với bộ khung nhân vật MPFB v2 \cite{mpfb2}.
+\textbf{Kết luận:} Nhóm lựa chọn \textbf{Blender} làm công cụ xử lý 3D phụ trợ nhờ tính miễn phí hoàn toàn (phù hợp định hướng thương mại hóa và quy mô nhóm sinh viên), nhẹ máy, hỗ trợ tự động hóa trích xuất dữ liệu hình thái qua Python và tương thích trực tiếp với bộ khung nhân vật MPFB v2 \cite{mpfb2}.
 
 \subsection{Bài toán kiến trúc phần mềm và các hướng tiếp cận}
 \subsubsection{Bài toán đặt ra và các cách triển khai phổ biến trong cộng đồng Unity}
@@ -258,13 +258,13 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
 \end{table}
 
 \subsubsection{Kiến trúc và các mẫu thiết kế nhóm lựa chọn}
-Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc lục giác (Hexagonal Architecture) (đặt phân hệ logic cốt lõi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
+Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc lục giác (Hexagonal Architecture) (đặt khối logic cốt lõi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
 \begin{itemize}
     \item \textbf{Tách biệt phần xử lý logic qua hai cổng giao tiếp chuẩn:} Toàn bộ thực thể bàn cờ và các quy tắc được đặt trong phần logic độc lập với đồ họa 3D. Mọi tương tác ra vào ván đấu đều đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, mạng trực tuyến hoặc AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị.
     \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian quản lý riêng và được lắp ráp linh hoạt theo từng chế độ chơi.
-    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi phân hệ logic cốt lõi xử lý xong, hệ thống phát ra một đợt sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
+    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi logic cốt lõi xử lý xong, hệ thống phát ra một đợt sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
     \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý tách bạch các trạng thái hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị tiêu diệt,...), giúp logic điều khiển hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân mới.
-    \item \textbf{Mẫu thiết kế khởi tạo theo loại bản tin và mở rộng bộ điều khiển trong tầng mạng:} Áp dụng cho phân hệ Multiplayer để tự động phân tuyến gói tin nhị phân theo mã định danh và bổ sung tính năng gửi nước đi lên mạng mà không cần sửa đổi bộ điều khiển chuột cục bộ.
+    \item \textbf{Mẫu thiết kế khởi tạo theo loại bản tin và mở rộng bộ điều khiển trong tầng mạng:} Áp dụng cho hệ thống Multiplayer để tự động phân tuyến gói tin nhị phân theo mã định danh và bổ sung tính năng gửi nước đi lên mạng mà không cần sửa đổi bộ điều khiển chuột cục bộ.
 \end{itemize}
 
 \subsection{Cơ sở lý thuyết và đánh giá giải pháp Networking}
@@ -357,19 +357,19 @@ Song song với hướng học sâu của Hybrid Bot, nhóm nghiên cứu hướ
 
 \subsection{Bài toán tùy biến nhân vật 3D (Smart Customization) và khảo sát hướng tiếp cận}
 \subsubsection{Bài toán đặt ra và các phương pháp phổ biến hiện nay}
-Bài toán đặt ra là tái tạo một nhân vật 3D có sẵn khung xương để hoạt họa trong Unity 6 từ một bức ảnh chân dung 2D đơn lẻ, vừa giữ được nét nhận dạng khuôn mặt, vừa chạy nhanh trên máy cá nhân và \textbf{đáp ứng điều kiện pháp lý để thương mại hóa sản phẩm}. Qua khảo sát các giải pháp phổ biến ngoài thực tế và trong cộng đồng nghiên cứu, có bốn hướng tiếp cận tiêu biểu:
+Bài toán đặt ra là tái tạo một nhân vật 3D có sẵn khung xương để hoạt họa trong Unity 6 từ một bức ảnh chân dung 2D đơn lẻ, vừa giữ được nét nhận dạng khuôn mặt, vừa chạy nhanh trên máy cá nhân và \textbf{tự chủ hoàn toàn về thuật toán bằng các mô hình mã nguồn mở}. Qua khảo sát các giải pháp phổ biến ngoài thực tế và trong cộng đồng nghiên cứu, có bốn hướng tiếp cận tiêu biểu:
 \begin{itemize}
     \item \textbf{Dịch vụ tạo nhân vật đóng sẵn (như Ready Player Me, Avatar SDK):} Cho phép tích hợp nhanh vào trò chơi và ít tốn công nghiên cứu, nhưng phụ thuộc dịch vụ bên thứ ba, đóng mã nguồn, tốn chi phí bản quyền theo lượt sử dụng và khó đồng bộ phong cách tạo hình cũng như khung xương riêng của trò chơi.
-    \item \textbf{Tái tạo lưới 3D tự do từ ảnh đơn lẻ (như DECA, FLAME, HRN \cite{hrn}):} Cho chi tiết hình học và nếp nhăn khuôn mặt sắc nét, tuy nhiên lưới 3D sinh ra mang cấu trúc khác biệt nên khó gắn trực tiếp vào khung xương hoạt họa chuẩn của game; đặc biệt các mô hình nghiên cứu như \textbf{HRN} có ràng buộc giấy phép phi thương mại.
+    \item \textbf{Tái tạo lưới 3D tự do từ ảnh đơn lẻ (như DECA, FLAME, HRN \cite{hrn}):} Cho chi tiết hình học và nếp nhăn khuôn mặt sắc nét, tuy nhiên lưới 3D sinh ra mang cấu trúc khác biệt nên khó gắn trực tiếp vào khung xương hoạt họa chuẩn của game và còn phụ thuộc vào giấy phép hạn chế mục đích sử dụng.
     \item \textbf{Ánh xạ thông số hình thái trên khung nhân vật sẵn có và chiếu ngược kết cấu (kiểu MeInGame \cite{meingame}):} Thay vì sinh lưới tự do, phương pháp này dự đoán bộ thanh trượt biến dạng khuôn mặt trên mô hình game có sẵn và chiếu ngược màu da từ ảnh chụp sang bản đồ bề mặt 3D. Hướng này giữ nguyên hoàn toàn khả năng hoạt họa, nhưng vẫn cần xử lý bài toán bóng đổ lệch trên ảnh chụp thực tế.
-    \item \textbf{Khử bóng ảnh chân dung bằng mô hình sinh khuếch tán (như IC-Light \cite{iclight}):} Có khả năng cân bằng ánh sáng ấn tượng, nhưng đòi hỏi trọng số lớn, tốn thời gian suy luận, tiềm ẩn nguy cơ làm biến đổi nét khuôn mặt gốc và cũng gặp ràng buộc giấy phép phi thương mại.
+    \item \textbf{Khử bóng ảnh chân dung bằng mô hình sinh khuếch tán (như IC-Light \cite{iclight}):} Có khả năng cân bằng ánh sáng ấn tượng, nhưng đòi hỏi trọng số lớn, tốn thời gian suy luận và tiềm ẩn nguy cơ làm biến đổi nét khuôn mặt gốc.
 \end{itemize}
 
-\subsubsection{Định hướng tự xây dựng sẵn sàng thương mại hóa của nhóm}
+\subsubsection{Định hướng tự xây dựng quy trình cục bộ của nhóm}
 Tham khảo ý tưởng ánh xạ hình thái và chiếu ngược bề mặt từ các nghiên cứu trên, nhóm tự xây dựng quy trình xử lý nội bộ trên bộ khung chuẩn giải phẫu \textbf{MPFB v2} (Blender) \cite{mpfb2} gồm hai bước chính:
 \begin{itemize}
-    \item \textbf{Tái tạo hình học khuôn mặt 3D bằng mạng học sinh hai nhánh:} Trước hết, công cụ \textbf{MediaPipe} \cite{mediapipe} trích xuất 478 điểm mốc giải phẫu trên ảnh chân dung 2D. Sau đó, một mạng nơ-ron hai nhánh kết hợp nhánh thị giác (mạng tích chập ResNet34 \cite{resnet} đọc đặc điểm trực quan từ ảnh đã căn chỉnh) và nhánh hình học (đọc tỷ lệ tọa độ từ các điểm mốc 2D) để dự đoán trực tiếp $60$ thông số biến dạng khuôn mặt của MPFB v2. Trong giai đoạn huấn luyện ngoại tuyến, nhãn mục tiêu được sinh trên tập ảnh chân dung thật FairFace \cite{fairface} bằng phương pháp chưng cất tri thức theo mô hình thầy -- trò từ tổ hợp giáo viên 3D sạch bản quyền gồm mô hình đầu người tham số \textbf{Google GNM Head v3.0} \cite{gnm} (giấy phép Apache-2.0) kết hợp mô hình ước lượng chiều sâu \textbf{Depth Anything V2 Small} \cite{depthanythingv2} (giấy phép Apache-2.0); khi đưa vào vận hành thực tế, mạng học sinh chạy độc lập hoàn toàn mà không cần gọi lại các mô hình giáo viên.
+    \item \textbf{Tái tạo hình học khuôn mặt 3D bằng mạng học sinh hai nhánh:} Trước hết, công cụ \textbf{MediaPipe} \cite{mediapipe} trích xuất 478 điểm mốc giải phẫu trên ảnh chân dung 2D. Sau đó, một mạng nơ-ron hai nhánh kết hợp nhánh thị giác (mạng tích chập ResNet34 \cite{resnet} đọc đặc điểm trực quan từ ảnh đã căn chỉnh) và nhánh hình học (đọc tỷ lệ tọa độ từ các điểm mốc 2D) để dự đoán trực tiếp $60$ thông số biến dạng khuôn mặt của MPFB v2. Trong giai đoạn huấn luyện ngoại tuyến, nhãn mục tiêu được sinh trên tập ảnh chân dung thật FairFace \cite{fairface} bằng phương pháp chưng cất tri thức theo mô hình thầy -- trò từ tổ hợp giáo viên 3D mã nguồn mở gồm mô hình đầu người tham số \textbf{Google GNM Head v3.0} \cite{gnm} (Apache-2.0) kết hợp mô hình ước lượng chiều sâu \textbf{Depth Anything V2 Small} \cite{depthanythingv2} (Apache-2.0); khi đưa vào vận hành thực tế, mạng học sinh chạy độc lập hoàn toàn mà không cần gọi lại các mô hình giáo viên.
     \item \textbf{Tái tạo kết cấu da, khử bóng đối xứng và bản đồ pháp tuyến tự cài đặt:} Tham khảo kỹ thuật chiếu tam giác ngược từ \textbf{MeInGame} \cite{meingame}, nhóm tự xây dựng quy trình xử lý bề mặt qua bốn bước tuần tự: (1) dùng \textbf{PyTorch3D} \cite{pytorch3d} chiếu ngược màu da từ ảnh 2D sang bản đồ bề mặt 3D của nhân vật; (2) khử bóng lệch theo tính đối xứng hai bên khuôn mặt trong không gian màu Lab nhằm trung hòa vùng tối do ánh sáng nghiêng hoặc tóc mái che một bên nhưng vẫn giữ nguyên lỗ chân lông, lông mày và râu, đồng thời tách riêng vùng hốc mắt và lọc bỏ vệt răng trắng khi ảnh gốc đang cười; (3) hòa trộn biên đa tầng để làm mịn vùng chuyển tiếp giữa gò má và cổ; (4) trích xuất bản đồ pháp tuyến không gian tiếp tuyến trực tiếp từ thành phần độ sáng tần số trung của lớp da đã chiếu kết hợp tạo độ nổi vi mô cho lông mày.
 \end{itemize}
 
-\textbf{Đảm bảo tính sạch bản quyền toàn trình:} Toàn bộ các mô hình nghiên cứu có giấy phép phi thương mại (như HRN và IC-Light) chỉ dừng ở bước khảo sát đối chứng và đã được loại bỏ triệt để khỏi cả khâu sinh dữ liệu huấn luyện lẫn khâu chạy thực tế. Nhờ sử dụng chuỗi tài nguyên và mô hình cho phép thương mại hóa (FairFace CC BY 4.0, Google GNM Head v3.0 Apache-2.0, Depth Anything V2 Small Apache-2.0, MediaPipe Apache-2.0, ResNet34 BSD-3, PyTorch3D BSD-3 và MPFB v2 CC0), phân hệ Smart Customization loại trừ hoàn toàn rủi ro pháp lý phái sinh từ dữ liệu huấn luyện ngay từ Giai đoạn 1.
+\textbf{Tự chủ thuật toán và sử dụng chuỗi mô hình mở:} Các mô hình như HRN và IC-Light chỉ dừng ở bước khảo sát đối chứng và đã được loại bỏ khỏi cả khâu sinh dữ liệu huấn luyện lẫn khâu chạy thực tế. Toàn bộ hệ thống Smart Customization vận hành trên chuỗi mô hình và dữ liệu mã nguồn mở (FairFace CC BY 4.0, Google GNM Head v3.0 Apache-2.0, Depth Anything V2 Small Apache-2.0, MediaPipe Apache-2.0, ResNet34 BSD-3, PyTorch3D BSD-3 và MPFB v2 CC0), giúp nhóm kiểm soát hoàn toàn kiến trúc, dễ dàng tái lập kết quả và mở rộng ở Giai đoạn 2.
