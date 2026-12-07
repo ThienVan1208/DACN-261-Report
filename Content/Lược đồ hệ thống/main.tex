@@ -28,7 +28,7 @@ Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia 
     \endfoot
         UC01: Xây dựng và lưu đội hình & Người chơi chính; đang ở màn hình chính. & (1) Mở màn hình xây dựng đội hình; (2) Kéo thả quân cờ vào 12 ô sân nhà (ngoại trừ ô Vua cố định); (3) Hệ thống tự động tính tổng điểm đội hình theo thời gian thực trong hạn mức $12$ điểm; (4) Nhấn Lưu để lưu cấu hình đội hình xuống bộ nhớ máy. & Nếu tổng điểm vượt quá hạn mức $12$, chọn quân đang bị khóa mua trước trận (Hậu) hoặc đặt vào ô đã có quân/Vua, thao tác sẽ bị chặn kèm thông báo rõ ràng. \\
         \hline
-        UC03: Tùy biến nhân vật 3D từ ảnh chân dung (Màn thử nghiệm) & Người chơi chính; đang mở màn hình thử nghiệm tùy biến và bộ xử lý ảnh cục bộ đã sẵn sàng. & (1) Chọn giới tính (Nam/Nữ) và ảnh chân dung 2D trên giao diện thử nghiệm; (2) Hệ thống gọi bộ xử lý cục bộ mặc định (không dùng HRN hay IC-Light) để suy luận 60 thông số hình học khuôn mặt, chiếu ngược kết cấu và khử bóng đối xứng; (3) Nạp dữ liệu hình thái và ảnh da trả về; (4) Tự động áp 60 thông số khuôn mặt, màu mắt, màu tóc và cho phép tinh chỉnh thủ công hoặc đổi giữa 15 lựa chọn kiểu tóc 3D. & Nếu ảnh đầu vào không phát hiện được khuôn mặt hoặc quá trình phân tích gặp sự cố, hệ thống giữ nguyên nhân vật mặc định và hiển thị thông báo lỗi mà không gây treo ứng dụng. (Việc nối từ màn hình chính vào luồng tùy biến sẽ hoàn thiện ở Giai đoạn 2.) \\
+        UC03: Tùy biến nhân vật 3D từ ảnh chân dung (Màn thử nghiệm) & Người chơi chính; đang mở màn hình thử nghiệm tùy biến và bộ xử lý ảnh cục bộ đã sẵn sàng. & (1) Chọn giới tính (Nam/Nữ) và ảnh chân dung 2D trên giao diện thử nghiệm; (2) Hệ thống gọi bộ xử lý cục bộ tự xây dựng để suy luận 60 thông số hình học khuôn mặt, chiếu ngược kết cấu, khử bóng đối xứng và tạo bản đồ pháp tuyến; (3) Nạp dữ liệu hình thái, ảnh da và bản đồ pháp tuyến trả về; (4) Tự động áp 60 thông số khuôn mặt, màu mắt, màu tóc và cho phép tinh chỉnh thủ công hoặc đổi giữa 15 lựa chọn kiểu tóc 3D. & Nếu ảnh đầu vào không phát hiện được khuôn mặt hoặc quá trình phân tích gặp sự cố, hệ thống giữ nguyên nhân vật mặc định và hiển thị thông báo lỗi mà không gây treo ứng dụng. (Việc nối từ màn hình chính vào luồng tùy biến sẽ hoàn thiện ở Giai đoạn 2.) \\
         \hline
         UC05--UC06: Tạo/Vào phòng Online, phân vai và Sẵn sàng & Người chơi chính, Đối thủ Online, Khán giả; có kết nối Internet. & (1) Chọn Photon Region và nhập Room ID tại \texttt{UIPopupLobby}; (2) Host mở phòng ở chế độ \texttt{GameMode.Shared} và chiếm vị trí Trắng; (3) Client tham gia, gửi tên người chơi (\texttt{MSG\_MAP\_PLAYER\_NAME}) và yêu cầu đồng bộ slot (\texttt{MSG\_REQUEST\_SLOT\_SYNC}); (4) Chọn vị trí Trắng/Đen/Khán giả, chọn Squad và bật Ready; (5) Khi cả Trắng và Đen sẵn sàng, Host sinh \texttt{MatchSeed} + vật cản và phát \texttt{MSG\_MATCH\_INIT} để đồng loạt tải \texttt{PvPOnlScene}. & Nếu phòng đầy 2 người chơi chính, người vào sau tự động xếp vào danh sách Khán giả (\texttt{Spectator}). Nếu mất kết nối Photon Cloud, hiển thị trạng thái lỗi trên \texttt{OnConnectionStatusChanged}. \\
         \hline
@@ -41,7 +41,7 @@ Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác (Hexagonal Ar
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{Diagrams/images/02_architecture_hexagonal.png}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{Diagrams/images/02_architecture_hexagonal.png}
     \caption{Sơ đồ kiến trúc tổng thể tách biệt phần xử lý logic và các thành phần bên ngoài}
     \label{fig:arch_hexagonal}
 \end{figure}
@@ -120,11 +120,11 @@ Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện v
     \label{fig:pipeline_ai}
 \end{figure}
 
-Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong Unity 6 và bộ xử lý ảnh tự xây dựng (luồng mặc định không sử dụng các mô hình phi thương mại như HRN và IC-Light để hướng tới sản phẩm thương mại hóa), thực hiện song song hai nhánh: tái tạo hình học khuôn mặt 3D ($60$ thông số hình thái) và chiếu kết cấu bề mặt da kết hợp khử bóng đối xứng cùng hòa trộn biên cổ.
+Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong Unity 6 và bộ xử lý ảnh tự xây dựng sạch bản quyền thương mại (loại bỏ hoàn toàn các mô hình phi thương mại như HRN và IC-Light), thực hiện song song hai nhánh: tái tạo hình học khuôn mặt 3D ($60$ thông số hình thái từ mạng học sinh hai nhánh) và chiếu kết cấu bề mặt da kết hợp khử bóng đối xứng, hòa trộn biên cổ cùng tạo bản đồ pháp tuyến sạch.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Diagrams/images/10_pipeline_smart_customization.png}
+    \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{Diagrams/images/10_pipeline_smart_customization.png}
     \caption{Sơ đồ kiến trúc xử lý cục bộ cho phân hệ tùy biến nhân vật 3D (Smart Customization)}
     \label{fig:pipeline_sc}
 \end{figure}

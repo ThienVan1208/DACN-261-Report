@@ -4,10 +4,13 @@ skinparam dpi 170
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName "DejaVu Sans"
-skinparam defaultFontSize 12
+skinparam defaultFontSize 14
 skinparam roundcorner 8
+skinparam padding 4
+skinparam nodesep 16
+skinparam ranksep 22
 skinparam ArrowColor #334155
-skinparam ArrowThickness 1.3
+skinparam ArrowThickness 1.4
 skinparam PackageBackgroundColor #FFFFFF
 skinparam PackageBorderColor #64748B
 skinparam ComponentBackgroundColor #F8FAFC
@@ -17,39 +20,42 @@ top to bottom direction
 
 actor "Người chơi" as User
 
-package "Ứng dụng Unity 6 (Màn thử nghiệm tùy biến 3D)" #EFF6FF {
-  [Giao diện thử nghiệm tùy biến\n(Chọn ảnh 2D, Nam/Nữ, 14 kiểu tóc 3D, thanh trượt chỉnh tay)] as SCUI
-  [Bộ điều phối tùy biến nhân vật\n(Gọi xử lý cục bộ & nạp kết quả tự động)] as SCCreator
-  [Nhân vật 3D chuẩn MPFB v2\n(Vật liệu mắt phản sáng + 14 kiểu tóc 3D khớp da đầu)] as Mesh3D
+package "Ứng dụng Unity 6 — Đầu vào & điều phối" #EFF6FF {
+  [Giao diện tùy biến\n(Ảnh 2D, Nam/Nữ, 14 kiểu tóc,\nthanh trượt chỉnh tay)] as SCUI
+  [Bộ điều phối tùy biến nhân vật\n(Gọi xử lý cục bộ & nạp kết quả)] as SCCreator
+  SCUI -right-> SCCreator
 }
 
-package "Bộ xử lý cục bộ tự xây dựng (RTX 4050 6 GB — Luồng mặc định không dùng HRN & IC-Light)" #ECFDF5 {
-  package "Nhánh 1: Tái tạo hình học khuôn mặt 3D" #F8FAFC {
+package "Bộ xử lý cục bộ tự xây dựng (RTX 4050 6 GB — Tự chủ thuật toán)" #ECFDF5 {
+  package "Nhánh 1: Hình học khuôn mặt 3D" #F8FAFC {
     [MediaPipe Face Mesh\n(478 điểm mốc 2D)] as MP
-    [Mạng học sinh hai nhánh\n(60 thông số, 5.000 ảnh FairFace)] as ONNX
-    [Kẹp biên độ từng thông số giải phẫu\n& khóa môi ở dáng khép tự nhiên] as BVLS
+    [Mạng học sinh hai nhánh ONNX\n(60 thông số, chưng cất từ\nGNM v3 + DA2 Small)] as ONNX
+    [Kẹp biên độ giải phẫu &\nkhóa môi khép tự nhiên] as BVLS
     MP --> ONNX
     ONNX --> BVLS
   }
-  package "Nhánh 2: Kết cấu da & khử bóng đối xứng" #F8FAFC {
-    [Chiếu ngược tam giác PyTorch3D\n(Tham khảo ý tưởng MeInGame)] as Py3D
-    [Khử bóng đối xứng hai bên (Lab)\n(Không dùng IC-Light)] as Delight
-    [Tách hốc mắt & lọc vệt răng trắng] as Mask
-    [Hòa trộn biên cổ đa tầng (64 px)\n(Tự cài đặt cục bộ)] as Blend
+  package "Nhánh 2: Kết cấu da, khử bóng & pháp tuyến" #F8FAFC {
+    [Chiếu ngược tam giác PyTorch3D\n(Tham khảo MeInGame)] as Py3D
+    [Khử bóng đối xứng Lab\n(Cân bằng sáng trái–phải)] as Delight
+    [Tách hốc mắt &\nlọc vệt răng trắng] as Mask
+    [Hòa trộn biên cổ đa tầng (64 px)\n& tạo bản đồ pháp tuyến sạch] as Blend
     Py3D --> Delight
     Delight --> Mask
     Mask --> Blend
   }
-  [Chuẩn hóa sáng mống mắt (tối thiểu 0.36)\nvà lấy mẫu màu tóc viền trán] as ColorExt
+  [Chuẩn hóa sáng mống mắt (>= 0.36)\n& lấy mẫu màu tóc viền trán] as ColorExt
+  BVLS -[hidden]down-> ColorExt
+}
+
+package "Ứng dụng Unity 6 — Hiển thị thời gian thực" #EFF6FF {
+  [Nhân vật 3D chuẩn MPFB v2\n(Áp dụng 60 thông số hình thái, bản đồ da & pháp tuyến,\nvật liệu mắt phản sáng + 14 kiểu tóc 3D khớp da đầu)] as Mesh3D
 }
 
 User --> SCUI : Tải ảnh chân dung 2D
-SCUI --> SCCreator
-SCCreator --> MP : ảnh chân dung + giới tính
-SCCreator --> Py3D
+SCCreator --> MP : ảnh + giới tính
+SCCreator --> Py3D : ảnh + lưới 3D
 SCCreator --> ColorExt
-BVLS --> SCCreator : 60 thông số hình thái
-Blend --> SCCreator : bản đồ da đã khử bóng (~5 giây)
-ColorExt --> SCCreator : màu mắt & màu tóc
-SCCreator --> Mesh3D : cập nhật nhân vật 3D thời gian thực
+BVLS --> Mesh3D : 60 thông số hình thái
+Blend --> Mesh3D : bản đồ da & pháp tuyến
+ColorExt --> Mesh3D : màu mắt & màu tóc
 @enduml

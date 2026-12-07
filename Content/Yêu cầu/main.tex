@@ -42,7 +42,7 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 \subsubsection{Nhóm chức năng thiết lập đội hình và vòng lặp lối chơi cốt lõi}
 \begin{itemize}
     \item \textbf{FR-01 (Quản lý đội hình):} Cung cấp màn hình xây dựng đội hình cho phép kéo thả hoặc đặt quân cờ vào 12 ô sân nhà (ngoại trừ ô Vua đứng cố định), tự động kiểm tra ràng buộc ngân sách 12 điểm đội hình và danh sách quân cờ được phép sử dụng, đồng thời lưu trữ cấu hình đội hình trên máy để tái sử dụng cho các trận sau.
-    \item \textbf{FR-02 (Khởi tạo bàn cờ và vật cản):} Tự động nạp đội hình hai bên, đặt hai quân Vua tại vị trí cố định và sinh ngẫu nhiên $1$--$2$ ô vật cản tại vùng trung tuyến (hàng 2 và hàng 3) theo hạt giống ngẫu nhiên xác định.
+    \item \textbf{FR-02 (Khởi tạo bàn cờ và vật cản):} Tự động nạp đội hình hai bên, đặt hai quân Vua tại vị trí cố định và sinh ngẫu nhiên $1$--$2$ ô vật cản tại vùng trung tuyến (hàng 2 và hàng 3).
     \item \textbf{FR-03 (Thẩm định và thực thi nước đi):} Kiểm tra chính xác tính hợp lệ của nước di chuyển, tấn công, vượt vật cản, hợp thể (áp dụng khóa cấm hợp thể cùng loại và khóa mỗi quân chỉ hợp thể một lần), phong cấp Tốt, tương tác Khiên hộ mệnh với Phá khiên, cộng trừ điểm hành động và kích hoạt giai đoạn đòn bồi Surge.
     \item \textbf{FR-04 (Điều kiện kết thúc và bỏ lượt):} Hỗ trợ hành động bỏ lượt có giới hạn tối đa $3$ lần mỗi trận; tự động kết thúc trận khi Vua bị tiêu diệt, xử thua khi phe tới lượt không còn hành động hợp lệ nào hoặc xử hòa khi vượt quá giới hạn $60$ lượt đi đơn.
 \end{itemize}
@@ -74,15 +74,14 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 \subsection{Yêu cầu phi chức năng}
 \begin{itemize}
     \item \textbf{NFR-01 (Tính tách biệt và khả năng bảo trì):} Phần logic luật chơi và trạng thái bàn cờ phải tách hoàn toàn khỏi đồ họa 3D, chỉ đọc tham số cân bằng từ nguồn cấu hình tập trung, bảo đảm cùng một trạng thái bàn cờ và cùng một nước đi luôn cho ra kết quả giống hệt nhau trên mọi máy người chơi cũng như trong môi trường huấn luyện AI.
-    \item \textbf{NFR-02 (Tính sẵn sàng thương mại hóa cho Smart Customization):} Quy trình tạo nhân vật 3D của bản phát hành phải tự chủ về thuật toán khi chạy và không tích hợp các mô hình có giấy phép phi thương mại (như HRN hoặc IC-Light), bảo đảm an toàn pháp lý khi phát hành sản phẩm công khai. Riêng mô hình nghiên cứu HRN chỉ được dùng ngoại tuyến để sinh nhãn huấn luyện ở giai đoạn nghiên cứu và phải được thay bằng nguồn dữ liệu sạch bản quyền trước khi phát hành.
-    \item \textbf{NFR-03 (Hiệu năng tính toán):}
+    \item \textbf{NFR-02 (Hiệu năng tính toán):}
     \begin{itemize}
         \item Chế độ chơi thực tế duy trì tốc độ khung hình ổn định từ $60$ khung hình/giây trở lên trên máy tính cá nhân tầm trung.
         \item Thời gian phản hồi trung bình của tác nhân AI trong trận đấu thực tế dưới $3$ giây mỗi nước đi.
         \item Chế độ mô phỏng không hiển thị đồ họa cho phép chạy hàng trăm ván đấu trong vài chục giây mà không gây rò rỉ bộ nhớ.
     \end{itemize}
-    \item \textbf{NFR-04 (Hiệu quả băng thông mạng -- Network Efficiency):} Tối ưu kích thước gói tin đồng bộ nước đi xuống mức tối thiểu (dưới $100$ bytes cho chuỗi 10 lần thăm dò) để bảo đảm tính ổn định kể cả trên đường truyền mạng thông thường.
-    \item \textbf{NFR-05 (Thời gian xử lý tùy biến nhân vật 3D):} Toàn bộ quy trình phân tích ảnh chân dung 2D, tái tạo hình khối khuôn mặt và xử lý kết cấu da trên máy tính cục bộ cần hoàn tất trong vài giây (dưới $10$ giây mỗi ảnh) để người chơi xem trước thuận tiện ngay trong ứng dụng.
+    \item \textbf{NFR-03 (Hiệu quả băng thông mạng -- Network Efficiency):} Tối ưu kích thước gói tin đồng bộ nước đi xuống mức tối thiểu (dưới $100$ bytes cho chuỗi 10 lần thăm dò) để bảo đảm tính ổn định kể cả trên đường truyền mạng thông thường.
+    \item \textbf{NFR-04 (Thời gian xử lý tùy biến nhân vật 3D):} Toàn bộ quy trình phân tích ảnh chân dung 2D, tái tạo hình khối khuôn mặt và xử lý kết cấu da trên máy tính cục bộ cần hoàn tất trong vài giây (dưới $10$ giây mỗi ảnh) để người chơi xem trước thuận tiện ngay trong ứng dụng.
 \end{itemize}
 
 \subsection{Yêu cầu kỹ thuật và trải nghiệm người dùng}

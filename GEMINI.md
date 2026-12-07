@@ -25,7 +25,7 @@
 
 ## Định hướng thương mại hóa cho phân hệ Smart Customization (SC)
 
-- Mục tiêu của dự án là hướng tới sản phẩm có thể thương mại hóa, do đó ở bản phát hành (khi chạy thực tế) phân hệ **Smart Customization** **không sử dụng các mô hình/thành phần phi thương mại**: **IC-Light** bị loại bỏ hoàn toàn; **HRN** không được gọi khi chạy.
-- **HRN** chỉ được dùng ngoại tuyến làm giáo viên sinh nhãn huấn luyện cho mạng học sinh ở giai đoạn nghiên cứu. Báo cáo phải trình bày minh bạch điều này, kèm rủi ro pháp lý (dùng đầu ra của mô hình phi thương mại để huấn luyện) và kế hoạch thay bằng nguồn dữ liệu sạch bản quyền ở Giai đoạn 2; tuyệt đối không viết như thể quy trình không hề phụ thuộc HRN.
-- Luồng sản phẩm chính thức chỉ sử dụng quy trình Smart Customization do nhóm tự xây dựng (mạng học sinh hai nhánh dự đoán 60 thông số hình thái 3D, chiếu ngược kết cấu và khử bóng đối xứng tự cài đặt, vật liệu mắt và hệ thống 14 kiểu tóc 3D dùng chung cho hai giới).
+- Mục tiêu của dự án là hướng tới sản phẩm có thể thương mại hóa, do đó toàn bộ phân hệ **Smart Customization** (từ khâu sinh nhãn huấn luyện ngoại tuyến đến khâu chạy thực tế) **đã loại bỏ hoàn toàn các mô hình/thành phần phi thương mại** (**IC-Light** và **HRN** đã bị gỡ bỏ triệt để).
+- Khâu sinh nhãn huấn luyện ngoại tuyến sử dụng chuỗi công cụ sạch bản quyền thương mại: **FairFace** (`CC BY 4.0`), **Google GNM Head v3.0** (`Apache-2.0`), **Depth Anything V2 Small** (`Apache-2.0`), **MediaPipe** (`Apache-2.0`) và **MPFB v2** (`CC0`).
+- Luồng sản phẩm chính thức chỉ sử dụng quy trình Smart Customization do nhóm tự xây dựng (mạng học sinh hai nhánh ONNX dự đoán 60 thông số hình thái 3D, chiếu ngược kết cấu PyTorch3D, khử bóng đối xứng và tạo bản đồ pháp tuyến sạch tự cài đặt, vật liệu mắt và hệ thống 14 kiểu tóc 3D dùng chung cho hai giới).
 - Các công trình nghiên cứu như **MeInGame**, **HRN**, **IC-Light** chỉ được trình bày ở vai trò **phương pháp tham khảo ngoài thực tế / nghiên cứu liên quan** hoặc các phương án đã khảo sát và loại bỏ vì ràng buộc bản quyền phi thương mại.

@@ -4,10 +4,13 @@ skinparam dpi 170
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName "DejaVu Sans"
-skinparam defaultFontSize 12
+skinparam defaultFontSize 14
 skinparam roundcorner 8
+skinparam padding 4
+skinparam nodesep 12
+skinparam ranksep 20
 skinparam ArrowColor #334155
-skinparam ArrowThickness 1.3
+skinparam ArrowThickness 1.4
 skinparam PackageBackgroundColor #FFFFFF
 skinparam PackageBorderColor #64748B
 skinparam ComponentBackgroundColor #F8FAFC
@@ -18,24 +21,26 @@ skinparam RectangleBorderColor #334155
 top to bottom direction
 
 package "Khởi tạo và cô lập theo từng bàn đấu" #F1F5F9 {
-  [Bộ lắp ráp chế độ chơi\n(Đấu máy, Đấu 2 người, Trực tuyến, Huấn luyện AI)] as Boot
+  [Bộ lắp ráp chế độ chơi\n(Đấu máy, 2 người, Trực tuyến, AI)] as Boot
   [Vùng quản lý dịch vụ độc lập\ncho từng bàn đấu] as Locator
-  Boot --> Locator : lắp ráp dịch vụ
+  Boot -right-> Locator : lắp ráp
 }
 
 package "Nguồn phát sinh nước đi (Driving Adapters)" #EFF6FF {
   [Điều khiển chuột\n(Người chơi cục bộ)] as Raycast
   [Tầng mạng trực tuyến\n(Photon Fusion Shared)] as NetCtrl
-  [Hybrid Bot\n(Minimax + PPO + Residual NNUE)] as HybridBot
+  [Hybrid Bot\n(Minimax + PPO + NNUE)] as HybridBot
   [LLM Bot\n(Ngân hàng luật biểu tượng)] as LLMBot
+  Raycast -[hidden]down-> HybridBot
+  NetCtrl -[hidden]down-> LLMBot
 }
 
 rectangle "Cổng tiếp nhận nước đi thống nhất" as InPort #DBEAFE
 
 package "Khối lõi luật chơi (Tách rời hoàn toàn đồ họa 3D)" #ECFDF5 {
   [Bộ điều phối vòng lặp trận đấu] as MatchMgr
-  [Bộ xử lý sự kiện và cập nhật bàn cờ] as EvtHandler
-  [Trạng thái bàn cờ 6x6\n(Vật cản, Điểm AP, Đòn bồi Surge)] as State
+  [Bộ xử lý sự kiện &\ncập nhật bàn cờ] as EvtHandler
+  [Trạng thái bàn cờ 6x6\n(Vật cản, AP, Đòn bồi Surge)] as State
   [Bộ thẩm định luật chơi\n(Di chuyển, AP, Hợp thể, Khiên)] as Validator
   [Quân cờ & 9 kỹ năng nội tại] as Piece
   [Cấu hình cân bằng tập trung\n(12 điểm đội hình, tối đa 5 AP)] as Config
@@ -50,18 +55,23 @@ package "Khối lõi luật chơi (Tách rời hoàn toàn đồ họa 3D)" #ECF
 rectangle "Cổng phát sự kiện diễn biến ván đấu" as OutPort #FEF3C7
 
 package "Thành phần tiếp nhận sự kiện (Driven Adapters)" #FFFBEB {
-  [Hàng đợi diễn hoạt 3D\n(Bàn cờ, Quân cờ, Giao diện)] as VisualQ
-  [Xoay bàn cờ & Đếm giờ lượt] as AuxList
-  [Định hình phần thưởng AI\n(Hàm thế năng Residual NNUE)] as RewardList
-  [Chế độ chạy không đồ họa\n(Huấn luyện AI song song)] as NullList
-  [Ghi nhận đối kháng tự động] as BenchRec
+  [Hàng đợi diễn hoạt 3D\n(Bàn cờ, Quân cờ, UI)] as VisualQ
+  [Xoay bàn cờ &\nĐếm giờ lượt] as AuxList
+  [Định hình phần thưởng AI\n(Thế năng Residual NNUE)] as RewardList
+  [Chế độ không đồ họa\n(Huấn luyện AI song song)] as NullList
+  [Ghi nhận đối kháng\ntự động] as BenchRec
+  VisualQ -[hidden]down-> NullList
+  AuxList -[hidden]down-> BenchRec
 }
 
-package "Phân hệ mở rộng: Tùy biến nhân vật 3D (Sẵn sàng thương mại hóa)" #F5F3FF {
+package "Phân hệ mở rộng: Tùy biến nhân vật 3D (Tự chủ thuật toán)" #F5F3FF {
   [Màn thử nghiệm tùy biến Unity 6\n(Chọn ảnh 2D, 14 kiểu tóc 3D)] as SCUnity
-  [Bộ xử lý cục bộ tự xây dựng\n(Hình học 60 thông số + Chiếu ngược PyTorch3D\n+ Khử bóng đối xứng Lab, mặc định tắt HRN & IC-Light)] as SCPy
-  SCUnity <--> SCPy : trao đổi thông số & bản đồ da
+  [Bộ xử lý cục bộ tự xây dựng\n(60 thông số ONNX + PyTorch3D\n+ Khử bóng Lab & pháp tuyến sạch)] as SCPy
+  SCUnity <-right-> SCPy : thông số & bản đồ da
 }
+
+Boot -[hidden]down-> Raycast
+Locator -[hidden]down-> NetCtrl
 
 Raycast ..|> InPort
 NetCtrl ..|> InPort
@@ -69,12 +79,21 @@ HybridBot ..|> InPort
 LLMBot ..|> InPort
 
 InPort --> MatchMgr : lệnh nước đi
-Locator ..> MatchMgr : cấp phát cổng giao tiếp
+Locator ..> MatchMgr : cấp phát cổng
+Piece -[hidden]down-> OutPort
+Config -[hidden]down-> OutPort
 MatchMgr --> OutPort : đợt sự kiện tuần tự
 
-VisualQ ..|> OutPort
-AuxList ..|> OutPort
-RewardList ..|> OutPort
-NullList ..|> OutPort
-BenchRec ..|> OutPort
+OutPort <|.. VisualQ
+OutPort <|.. AuxList
+OutPort <|.. RewardList
+OutPort <|.. NullList
+OutPort <|.. BenchRec
+
+VisualQ -[hidden]down-> NullList
+AuxList -[hidden]down-> BenchRec
+RewardList -[hidden]down-> BenchRec
+
+NullList -[hidden]down-> SCUnity
+BenchRec -[hidden]down-> SCPy
 @enduml
