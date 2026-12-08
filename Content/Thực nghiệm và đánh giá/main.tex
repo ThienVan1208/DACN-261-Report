@@ -17,15 +17,15 @@ Cần lưu ý về độ tin cậy: với $100$ trận, khoảng tin cậy $95\%
         \hline
         \textbf{Cấu hình thử nghiệm (P1)} & \textbf{Đối thủ (P2)} & \textbf{Số trận} & \textbf{P1 thắng} & \textbf{Hòa} & \textbf{P2 thắng} & \textbf{Thời gian/nước (P1 vs P2)} \\
         \hline
-        Mạng chính sách thuần, thế hệ 7 (không tìm kiếm) & Minimax độ sâu 3 & 100 & 9.00\% & 9.00\% & 82.00\% & 21 ms vs 11 ms \\
+        Mạng chính sách thuần, thế hệ 7 (không tìm kiếm) & Minimax độ sâu 3 & 100 & 9,00\% & 9,00\% & 82,00\% & 21 ms vs 11 ms \\
         \hline
-        Minimax kết hợp Residual NNUE, thế hệ 7 (độ sâu 4) & Minimax độ sâu 4 & 100 & \textbf{51.00\%} & 28.00\% & 21.00\% & 66 ms vs 4 ms \\
+        Minimax kết hợp Residual NNUE, thế hệ 7 (độ sâu 4) & Minimax độ sâu 4 & 100 & \textbf{51,00\%} & 28,00\% & 21,00\% & 66 ms vs 4 ms \\
         \hline
-        Hybrid Bot, thế hệ 8 (chính sách + Residual NNUE, độ sâu 4) & Minimax độ sâu 4 & 100 & 45.00\% & 27.00\% & 28.00\% & 202 ms vs 11 ms \\
+        Hybrid Bot, thế hệ 8 (chính sách + Residual NNUE, độ sâu 4) & Minimax độ sâu 4 & 100 & 45,00\% & 27,00\% & 28,00\% & 202 ms vs 11 ms \\
         \hline
-        LLM Bot, 4 mô-đun (độ sâu 4) & Minimax độ sâu 4 & 100 & 42.00\% & 34.00\% & 24.00\% & 13 ms vs 10 ms \\
+        LLM Bot, 4 mô-đun (độ sâu 4) & Minimax độ sâu 4 & 100 & 42,00\% & 34,00\% & 24,00\% & 13 ms vs 10 ms \\
         \hline
-        LLM Bot, 4 mô-đun (độ sâu 4) & Minimax + Residual NNUE thế hệ 8 (độ sâu 4) & 100 & 31.00\% & 23.00\% & 46.00\% & 16 ms vs 214 ms \\
+        LLM Bot, 4 mô-đun (độ sâu 4) & Minimax + Residual NNUE thế hệ 8 (độ sâu 4) & 100 & 31,00\% & 23,00\% & 46,00\% & 16 ms vs 214 ms \\
         \hline
     \end{tabularx}
 \end{table}
@@ -50,11 +50,11 @@ Ghi chú: nhóm chưa đo mạng chính sách thuần ở độ sâu 4 và chưa
         \hline
         \textbf{Độ sâu} & \textbf{Số trận} & \textbf{Hybrid Bot thắng} & \textbf{Hòa} & \textbf{Residual NNUE thuần thắng} & \textbf{Thời gian/nước (Hybrid vs thuần)} \\
         \hline
-        4 & 100 & 31.00\% & 26.00\% & 43.00\% & 206 ms vs 204 ms \\
+        4 & 100 & 31,00\% & 26,00\% & 43,00\% & 206 ms vs 204 ms \\
         \hline
-        5 & 20 & 20.00\% & 35.00\% & 45.00\% & 377 ms vs 368 ms \\
+        5 & 20 & 20,00\% & 35,00\% & 45,00\% & 377 ms vs 368 ms \\
         \hline
-        6 & 20 & 15.00\% & 45.00\% & 40.00\% & 1.90 s vs 1.70 s \\
+        6 & 20 & 15,00\% & 45,00\% & 40,00\% & 1,90 s vs 1,70 s \\
         \hline
     \end{tabularx}
 \end{table}
@@ -62,10 +62,10 @@ Ghi chú: nhóm chưa đo mạng chính sách thuần ở độ sâu 4 và chưa
 \subsubsection{Nhận xét}
 Từ Bảng \ref{tab:ai_benchmark_full}, Bảng \ref{tab:ai_depth_compare} và Hình \ref{fig:chart_ai_bench}, nhóm rút ra bốn nhận xét:
 \begin{enumerate}
-    \item \textbf{Mạng tự quyết định nước đi không đủ mạnh khi đứng một mình:} Mạng chính sách thuần chỉ thắng $9.00\%$ và thua $82.00\%$ trước Minimax độ sâu 3 dù phản hồi nhanh (khoảng $21$ mili-giây). Nguyên nhân phù hợp với phân tích ở Chương 3: mạng chỉ nhìn một nước đi nên dễ mắc sai lầm trước các chuỗi ăn quân nhiều bước do luật hợp thể và Surge tạo ra. Kết quả này khẳng định cần có tìm kiếm cây đi kèm.
-    \item \textbf{Đóng góp rõ rệt nhất là Residual NNUE kết hợp tìm kiếm:} Cấu hình Minimax cùng Residual NNUE thế hệ 7 thắng $51.00\%$ và chỉ thua $21.00\%$ trước Minimax độ sâu 4 với khoảng $66$ mili-giây mỗi nước. Ở các đợt đo riêng, Residual NNUE thế hệ 8 thắng thế hệ 7 với tỷ số $43\%$ so với $33\%$ ($100$ trận, độ sâu 4, hòa $24\%$), cho thấy dữ liệu nhiều thế hệ giúp mạng đánh giá tiếp tục cải thiện.
-    \item \textbf{Mạng chính sách trong Hybrid Bot hiện chưa chứng minh được lợi ích:} Hybrid Bot thế hệ 8 thắng $45.00\%$ trước Minimax độ sâu 4 nhưng khi đấu trực tiếp với cấu hình Minimax cùng Residual NNUE thuần ở cùng độ sâu và thời gian suy nghĩ gần bằng nhau, Hybrid Bot thua ở cả độ sâu 4, 5 và 6 (Bảng \ref{tab:ai_depth_compare}; hai độ sâu sau chỉ có $20$ trận nên chưa đủ chắc chắn). Nhóm ghi nhận đây là kết quả thực nghiệm trung thực và là hướng cải thiện trọng tâm của Hybrid Bot ở Giai đoạn 2, ví dụ điều chỉnh cách mạng chính sách giảm độ sâu thăm dò.
-    \item \textbf{LLM Bot đạt hiệu quả cao trên mỗi đơn vị thời gian:} LLM Bot với $4$ mô-đun thắng $42.00\%$ và thua $24.00\%$ trước Minimax độ sâu 4 chỉ với khoảng $13$ mili-giây mỗi nước, trong khi tri thức đánh giá nằm ở dạng luật đọc hiểu được. Khi đấu trực tiếp với cấu hình Minimax kết hợp Residual NNUE thế hệ 8 ở cùng độ sâu 4 ($100$ trận), LLM Bot thắng $31.00\%$, hòa $23.00\%$ và thua $46.00\%$, cho thấy Residual NNUE thế hệ 8 nhỉnh hơn về sức mạnh cờ nhưng đổi lại LLM Bot phản hồi nhanh hơn gấp hơn $13$ lần ($16$ mili-giây so với $214$ mili-giây mỗi nước). Riêng cặp đối đầu trực tiếp giữa LLM Bot và Hybrid Bot đầy đủ (có mạng chính sách) vẫn nằm trong kế hoạch Giai đoạn 2.
+    \item \textbf{Mạng tự quyết định nước đi không đủ mạnh khi đứng một mình:} Mạng chính sách thuần chỉ thắng $9{,}00\%$ và thua $82{,}00\%$ trước Minimax độ sâu 3 dù phản hồi nhanh (khoảng $21$ mili-giây). Nguyên nhân phù hợp với phân tích ở Chương 3: mạng chỉ nhìn một nước đi nên dễ mắc sai lầm trước các chuỗi ăn quân nhiều bước do luật hợp thể và Surge tạo ra. Kết quả này khẳng định cần có tìm kiếm cây đi kèm.
+    \item \textbf{Đóng góp rõ rệt nhất là Residual NNUE kết hợp tìm kiếm:} Cấu hình Minimax cùng Residual NNUE thế hệ 7 thắng $51{,}00\%$ và chỉ thua $21{,}00\%$ trước Minimax độ sâu 4 với khoảng $66$ mili-giây mỗi nước. Ở các đợt đo riêng, Residual NNUE thế hệ 8 thắng thế hệ 7 với tỷ số $43\%$ so với $33\%$ ($100$ trận, độ sâu 4, hòa $24\%$), cho thấy dữ liệu nhiều thế hệ giúp mạng đánh giá tiếp tục cải thiện.
+    \item \textbf{Mạng chính sách trong Hybrid Bot hiện chưa chứng minh được lợi ích:} Hybrid Bot thế hệ 8 thắng $45{,}00\%$ trước Minimax độ sâu 4 nhưng khi đấu trực tiếp với cấu hình Minimax cùng Residual NNUE thuần ở cùng độ sâu và thời gian suy nghĩ gần bằng nhau, Hybrid Bot thua ở cả độ sâu 4, 5 và 6 (Bảng \ref{tab:ai_depth_compare}; hai độ sâu sau chỉ có $20$ trận nên chưa đủ chắc chắn). Nhóm ghi nhận đây là kết quả thực nghiệm trung thực và là hướng cải thiện trọng tâm của Hybrid Bot ở Giai đoạn 2, ví dụ điều chỉnh cách mạng chính sách giảm độ sâu thăm dò.
+    \item \textbf{LLM Bot đạt hiệu quả cao trên mỗi đơn vị thời gian:} LLM Bot với $4$ mô-đun thắng $42{,}00\%$ và thua $24{,}00\%$ trước Minimax độ sâu 4 chỉ với khoảng $13$ mili-giây mỗi nước, trong khi tri thức đánh giá nằm ở dạng luật đọc hiểu được. Khi đấu trực tiếp với cấu hình Minimax kết hợp Residual NNUE thế hệ 8 ở cùng độ sâu 4 ($100$ trận), LLM Bot thắng $31{,}00\%$, hòa $23{,}00\%$ và thua $46{,}00\%$, cho thấy Residual NNUE thế hệ 8 nhỉnh hơn về sức mạnh cờ nhưng đổi lại LLM Bot phản hồi nhanh hơn gấp hơn $13$ lần ($16$ mili-giây so với $214$ mili-giây mỗi nước). Riêng cặp đối đầu trực tiếp giữa LLM Bot và Hybrid Bot đầy đủ (có mạng chính sách) vẫn nằm trong kế hoạch Giai đoạn 2.
 \end{enumerate}
 
 \subsection{Đánh giá thực nghiệm hệ thống Multiplayer (Photon Fusion)}
@@ -82,7 +82,7 @@ Hình \ref{fig:chart_net_bench} trực quan hóa sự đánh đổi giữa băng
 Trên máy trạm có GPU NVIDIA GeForce RTX 4050 Laptop (bộ nhớ đồ họa 6 GB), quy trình tùy biến nhân vật 3D tự xây dựng trên màn hình thử nghiệm trong Unity (chạy độc lập cục bộ) đã đạt được các kết quả kiểm chứng thực tế sau:
 \begin{itemize}
     \item \textbf{Độ chính xác hình học khuôn mặt và hiệu năng mô hình:} Tổ hợp mô hình Teacher (Google GNM Head v3.0 kết hợp Depth Anything V2 Small) sinh $5{,}000$ mẫu nhãn từ ảnh thật FairFace ở tốc độ trung bình $10{,}6$ mẫu/giây (sai số quy đổi sang $60$ thông số MPFB v2 trung bình $1{,}61\text{ mm}$ ở Nam và $1{,}47\text{ mm}$ ở Nữ). Sau bước hiệu chỉnh độ lệch trung bình theo giới tính và huấn luyện $60$ chu kỳ, mạng Student một nhánh thuần điểm mốc ($2{,}28$ triệu tham số) đạt sai số hình học 3D trên tập kiểm định ($250$ ảnh Nam và $250$ ảnh Nữ tách cố định) là \textbf{0,583 mm} ở Nam (nhóm chính diện $< 12^\circ$: $0{,}573\text{ mm}$, góc nghiêng $\ge 25^\circ$: $0{,}599\text{ mm}$) và \textbf{0,518 mm} ở Nữ (nhóm chính diện $< 12^\circ$: $0{,}573\text{ mm}$, góc nghiêng $\ge 25^\circ$: $0{,}470\text{ mm}$) so với nhãn Teacher. Mỗi tệp ONNX xuất ra chỉ nặng \textbf{8,71 MB} và thời gian suy luận trên CPU chỉ khoảng \textbf{0,18 -- 0,19 mili-giây}.
-    \item \textbf{Chất lượng bề mặt da, bản đồ pháp tuyến và thời gian xử lý:} Kết hợp chiếu ngược tam giác tự cài đặt trên PyTorch3D (tham khảo ý tưởng MeInGame \cite{meingame}), khử bóng đối xứng hai bên đa tỷ lệ trong không gian màu Lab (tầng thô $61 \times 61$ cân bằng ánh sáng diện rộng trên gò má kết hợp tầng tinh $15 \times 15$ và $5 \times 5$ để triệt tiêu bóng cứng cục bộ một bên ở cánh mũi mà vẫn giữ nguyên hai lỗ mũi đối xứng và vùng trang điểm), tách vùng hốc mắt, lọc bỏ vệt răng trắng, hòa trộn biên cổ trên dải chuyển tiếp $64$ điểm ảnh và tạo bản đồ pháp tuyến (normal map) từ thành phần độ sáng tần số trung giúp da mặt tự nhiên, không bị viền ghép và không bị sần vỏ cam. Tuy nhiên, các bóng tự che khuất đối xứng cả hai bên (như bóng chiếu thẳng từ trên xuống dưới đáy mũi hoặc hốc mắt sâu) vẫn là giới hạn cố hữu của cách tiếp cận đối xứng nhẹ và là hướng tối ưu ở Giai đoạn 2. Tổng thời gian xử lý toàn trình cho một ảnh chân dung đạt khoảng \textbf{3,1 -- 6,7 giây} trên máy tính cục bộ (đáp ứng yêu cầu dưới $10$ giây của NFR-04).
+    \item \textbf{Chất lượng bề mặt da, bản đồ pháp tuyến và thời gian xử lý:} Kết hợp chiếu ngược tam giác tự cài đặt trên PyTorch3D (tham khảo ý tưởng MeInGame \cite{meingame}), khử bóng đối xứng hai bên đa tỷ lệ trong không gian màu Lab (tầng thô cân bằng ánh sáng diện rộng trên gò má kết hợp các tầng tinh triệt tiêu bóng cứng cục bộ một bên ở cánh mũi mà vẫn giữ nguyên hai lỗ mũi đối xứng và vùng trang điểm), tách vùng hốc mắt, lọc bỏ vệt răng trắng, hòa trộn biên cổ trên dải chuyển tiếp $64$ điểm ảnh và tạo bản đồ pháp tuyến (normal map) từ thành phần độ sáng tần số trung giúp da mặt tự nhiên, không bị viền ghép và không bị sần vỏ cam. Tuy nhiên, các bóng tự che khuất đối xứng cả hai bên (như bóng chiếu thẳng từ trên xuống dưới đáy mũi hoặc hốc mắt sâu) vẫn là giới hạn cố hữu của cách tiếp cận đối xứng nhẹ và là hướng tối ưu ở Giai đoạn 2. Tổng thời gian xử lý toàn trình cho một ảnh chân dung đạt khoảng \textbf{3,1 -- 6,7 giây} trên máy tính cục bộ (đáp ứng yêu cầu dưới $10$ giây của NFR-04).
     \item \textbf{Hiệu quả hiển thị 3D trong Unity 6:} Hệ thống $14$ kiểu tóc 3D cùng chế độ không tóc và vật liệu mắt tạo đốm sáng tự nhiên trên giác mạc hiển thị ổn định trong trò chơi; kết quả đối chiếu định tính giữa ảnh chân dung đầu vào với mô hình tái tạo 3D ở hai góc nhìn chính diện và nghiêng $3/4$ trên 8 mẫu đa dạng (4 Nam, 4 Nữ) được minh họa tại Hình \ref{fig:sc_results} và Hình \ref{fig:sc_results_female}.
 \end{itemize}
 
@@ -103,7 +103,7 @@ Trên máy trạm có GPU NVIDIA GeForce RTX 4050 Laptop (bộ nhớ đồ họa
 \begin{notebox}{Các hướng tiếp cận đã khảo sát và loại bỏ khỏi luồng sản phẩm}
 Một giá trị thực nghiệm quan trọng của giai đoạn Đồ án chuyên ngành là sớm phát hiện và loại bỏ các phương án kém hiệu quả hoặc không phù hợp định hướng kỹ thuật để tránh lãng phí nguồn lực ở Giai đoạn 2:
 \begin{enumerate}
-    \item \textbf{Dùng trực tiếp chiều sâu ước lượng từ MediaPipe:} Gây sai số bình phương trung bình tới $0.1415$ theo khoảng cách hai mắt (gấp $2.5$ lần sai số chiều ngang), nên không dùng chiều sâu này làm đầu vào hình học.
+    \item \textbf{Dùng trực tiếp chiều sâu ước lượng từ MediaPipe:} Gây sai số bình phương trung bình tới $0{,}1415$ theo khoảng cách hai mắt (gấp $2{,}5$ lần sai số chiều ngang), nên không dùng chiều sâu này làm đầu vào hình học.
     \item \textbf{Mạng hình học thế hệ đầu ($25$ thông số, huấn luyện từ ảnh tổng hợp):} Đã được thay bằng mạng một nhánh thuần điểm mốc huấn luyện trên nhãn 3D sinh từ ảnh chân dung thật để mở rộng lên $60$ thông số 3D và bám sát phân bố khuôn mặt thực.
     \item \textbf{Huấn luyện mạng sinh kết cấu da trên dữ liệu tổng hợp:} Gây hiện tượng loang màu hồng nhân tạo quanh miệng và làm bề mặt da bệt mờ như tượng sáp; đã loại bỏ khỏi quy trình chính.
     \item \textbf{Gắn trực tiếp mô hình tóc rời bằng khung xương mặc định hoặc dịch tọa độ thủ công:} Gây lệch tư thế gốc khiến tóc bị rơi xuống thấp hoặc chìm vào trong hộp sọ; đã chuẩn hóa bằng cách gắn tóc theo từng giới tính trực tiếp vào đầu nhân vật.
@@ -144,6 +144,6 @@ Bên cạnh các kết quả định lượng về AI, mạng và Smart Customiz
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_ingame_6x6.png}
-    \caption{Giao diện bàn cờ 3D 6x6 và bảng thông số chiến thuật trong trận đấu}
+    \caption{Giao diện bàn cờ 3D $6 \times 6$ và bảng thông số chiến thuật trong trận đấu}
     \label{fig:ui_ingame_placeholder}
 \end{figure}

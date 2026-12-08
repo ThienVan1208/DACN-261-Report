@@ -2,6 +2,7 @@
 
 - Workspace này là dự án báo cáo cho dự án Convergence Chess của ConvergenceChess.
 - Mọi nội dung trao đổi, phân tích, biên soạn và chỉnh sửa trong phạm vi workspace này phải tuân theo ngữ cảnh đây là báo cáo của dự án Convergence Chess thuộc ConvergenceChess.
+- **Bắt buộc đọc đồng thời cả quy tắc dự án và quy tắc báo cáo:** Trước mọi thao tác rà soát, soạn mẫu, chỉnh sửa văn bản hoặc cập nhật sơ đồ, Agent BẮT BUỘC đọc đầy đủ cả tệp này (`E:\School\4thYear\Semester 1\DACN\Report\GEMINI.md`) lẫn quy tắc và bộ nhớ của workspace mã nguồn (`d:\Unity\Projects\ConvergenceChess\GEMINI.md`, `d:\Unity\Projects\ConvergenceChess\MEMORY.md`), đồng thời đối chiếu thuật ngữ đang dùng thực tế trong các chương báo cáo để tránh sai lệch.
 
 ## Phân biệt báo cáo đồ án và tài liệu mã nguồn (codebase document)
 
@@ -10,6 +11,17 @@
   - Không ghi đường dẫn thư mục, tên tệp mã nguồn/cấu hình, tên lớp, tên hàm, tên biến, tên khóa/cờ cấu hình hay mã checkpoint nội bộ.
   - Không dùng tiếng lóng phát triển phần mềm (ví dụ: codebase, repo, HEAD, fallback, race condition, comment đóng băng, Inspector...).
   - Không nhồi nhét thuật ngữ kỹ thuật tiếng Anh dày đặc; mọi khái niệm kiến trúc, thuật toán và xử lý phải được trình bày bằng văn phong báo cáo tiếng Việt mạch lạc, dễ hiểu. Chỉ giữ tên riêng công nghệ hoặc tên ngắn gọn của phương pháp khoa học cần trích dẫn, kèm diễn giải tiếng Việt rõ nghĩa.
+  - **Không dịch word-by-word, không viết đao to búa lớn, viết cho con người đọc:** Tuyệt đối không dịch gượng ép từng chữ từ tiếng Anh hay chép nguyên câu chữ từ mã nguồn; không dùng văn phong khoa trương, hàn lâm giả tạo hoặc dồn quá nhiều ý kỹ thuật vào một câu dài khó thở. Ưu tiên câu ngắn rõ chủ ngữ, giải thích thẳng lý do thiết kế và cách hoạt động để người đọc bình thường nắm được ngay.
+
+## Quy trình phản biện bắt buộc bằng subagent giảng viên Khoa học máy tính
+
+- Mỗi khi chuẩn bị đề xuất một đoạn viết mới hoặc đoạn chỉnh sửa cho báo cáo, Agent BẮT BUỘC tạo một subagent (dùng `invoke_subagent`, ví dụ vai trò `CS Lecturer Reviewer`) đóng giả **một giảng viên Khoa học máy tính không biết gì trước về dự án**, chỉ đưa cho subagent đúng đoạn chỉnh sửa kèm ngữ cảnh liên quan trong báo cáo (không mớm thông tin mã nguồn bên ngoài).
+- Subagent có nhiệm vụ đọc để tự hiểu đồ án và phản biện thẳng thắn theo 4 tiêu chí:
+  1. **Độ dễ hiểu:** Người ngoài dự án đọc có hiểu luồng và bản chất không? Chỗ nào bị nhảy bước, thiếu ngữ cảnh hoặc mơ hồ?
+  2. **Văn phong:** Có chỗ nào bị dịch word-by-word gượng gạo, viết đao to búa lớn hoặc nặng mùi tài liệu mã nguồn không?
+  3. **Tính nhất quán:** Có mâu thuẫn nào về số liệu, thuật ngữ hoặc lập luận với các phần khác của báo cáo không?
+  4. **Câu hỏi phản biện hội đồng:** Nếu giữ nguyên cách viết này, giảng viên phản biện có thể hỏi xoáy điểm nào?
+- Agent chính chỉ được trình bày bản đề xuất cuối (hoặc cập nhật vào báo cáo sau khi người dùng duyệt) khi đã rà soát và khắc phục các điểm yếu mà subagent giảng viên chỉ ra.
 
 ## Phạm vi tác nhân AI (Agent bot) trong báo cáo
 
@@ -25,8 +37,8 @@
 
 ## Định hướng thương mại hóa cho phân hệ Smart Customization (SC)
 
-- Mục tiêu của dự án là hướng tới sản phẩm có thể thương mại hóa, do đó toàn bộ phân hệ **Smart Customization** (từ khâu sinh nhãn huấn luyện ngoại tuyến đến khâu chạy thực tế) **đã loại bỏ hoàn toàn các mô hình/thành phần phi thương mại** (**IC-Light** và **HRN** đã bị gỡ bỏ triệt để).
-- Khâu sinh nhãn huấn luyện ngoại tuyến sử dụng chuỗi công cụ sạch bản quyền thương mại: **FairFace** (`CC BY 4.0`), **Google GNM Head v3.0** (`Apache-2.0`), **Depth Anything V2 Small** (`Apache-2.0`), **MediaPipe** (`Apache-2.0`) và **MPFB v2** (`CC0`).
+- Mục tiêu của dự án là hướng tới sản phẩm có thể thương mại hóa, do đó toàn bộ phân hệ **Smart Customization** (từ khâu sinh nhãn trong giai đoạn huấn luyện đến khâu vận hành thực tế) **đã loại bỏ hoàn toàn các mô hình/thành phần phi thương mại** (**IC-Light** và **HRN** đã bị gỡ bỏ triệt để).
+- Khâu sinh nhãn trong giai đoạn huấn luyện sử dụng chuỗi công cụ sạch bản quyền thương mại: **FairFace** (`CC BY 4.0`), **Google GNM Head v3.0** (`Apache-2.0`), **Depth Anything V2 Small** (`Apache-2.0`), **MediaPipe** (`Apache-2.0`) và **MPFB v2** (`CC0`).
 - Luồng sản phẩm chính thức chỉ sử dụng quy trình Smart Customization do nhóm tự xây dựng (mạng học sinh một nhánh ONNX thuần điểm mốc dự đoán 60 thông số hình thái 3D, chiếu ngược kết cấu PyTorch3D, khử bóng đối xứng và tạo bản đồ pháp tuyến sạch tự cài đặt, vật liệu mắt và hệ thống 14 kiểu tóc 3D dùng chung cho hai giới).
 - Các công trình nghiên cứu như **MeInGame**, **HRN**, **IC-Light** chỉ được trình bày ở vai trò **phương pháp tham khảo ngoài thực tế / nghiên cứu liên quan** hoặc các phương án đã khảo sát và loại bỏ vì ràng buộc bản quyền phi thương mại.
 

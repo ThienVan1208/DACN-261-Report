@@ -1116,8 +1116,8 @@ khóa môi khép tự nhiên" style="rounded=1;whiteSpace=wrap;html=1;fillColor=
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="colorext" value="Chuẩn hóa sáng mống mắt
-(&gt;= 0.36) &amp; lấy mẫu
-màu tóc viền trán" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.3;fontSize=12;" vertex="1" parent="1">
+&amp; lấy mẫu màu tóc
+vùng viền trán" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.3;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="434" y="434" width="286" height="90" as="geometry"/>
         </mxCell>
         <mxCell id="pkg_b2" value="Nhánh 2: Kết cấu da, khử bóng &amp; pháp tuyến" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=28;fillColor=#F8FAFC;strokeColor=#64748B;fontStyle=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">

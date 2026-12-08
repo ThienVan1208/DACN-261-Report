@@ -88,7 +88,7 @@ Từ những bối cảnh và cơ chế cốt lõi nêu trên, đề tài hướ
     \caption{Giao diện bàn cờ và phân tích ván đấu trên Lichess (nguồn: Wikimedia Commons)}
     \label{fig:compare_lichess}
 \end{figure}
-Các nền tảng cờ vua trực tuyến như Chess.com và Lichess chuẩn hóa trải nghiệm cờ vua cổ điển trên bàn $8 \times 8$ phẳng với đội hình $16$ quân cố định và quy tắc đi một quân mỗi lượt. Thế mạnh của nhóm này là cộng đồng người chơi đông đảo cùng hệ thống máy đánh cờ mạnh như Stockfish và Leela. Tuy nhiên, cấu trúc khai cuộc và quy tắc di chuyển cố định qua nhiều thế kỷ khiến nhịp độ ván đấu thường kéo dài và không có yếu tố tùy biến đội hình hay tương tác địa hình.
+Các nền tảng cờ vua trực tuyến như Chess.com và Lichess chuẩn hóa trải nghiệm cờ vua cổ điển trên bàn $8 \times 8$ phẳng với đội hình $16$ quân cố định và quy tắc đi một quân mỗi lượt (Hình \ref{fig:compare_lichess}). Thế mạnh của nhóm này là cộng đồng người chơi đông đảo cùng hệ thống máy đánh cờ mạnh như Stockfish và Leela. Tuy nhiên, cấu trúc khai cuộc và quy tắc di chuyển cố định qua nhiều thế kỷ khiến nhịp độ ván đấu thường kéo dài và không có yếu tố tùy biến đội hình hay tương tác địa hình.
 
 \subsubsection{Fusion Chess}
 \begin{figure}[H]
@@ -97,7 +97,7 @@ Các nền tảng cờ vua trực tuyến như Chess.com và Lichess chuẩn hó
     \caption{Giao diện bàn cờ và mô tả cơ chế hợp thể quân trong Fusion Chess (nguồn: Transformation Chess)}
     \label{fig:compare_fusion_chess}
 \end{figure}
-\textit{Fusion Chess} (còn được biết đến qua các bản cài đặt trực tuyến như \textit{Transformation Chess} hay biến thể cộng đồng trên PyChess) là biến thể cờ vua cho phép người chơi di chuyển hai quân cờ cùng phe vào cùng một ô để hợp nhất chúng thành một quân lai kế thừa khả năng di chuyển của cả hai quân gốc (ví dụ ghép Xe và Tượng để đi như Hậu, hoặc Xe và Mã để vừa đi thẳng vừa nhảy chữ L). Tuy nhiên, \textit{Fusion Chess} vẫn vận hành trên bàn cờ $8 \times 8$ phẳng với đội hình 16 quân cố định, không có tài nguyên điểm hành động và mỗi lần hợp thể tiêu tốn trọn một lượt (dễ làm mất nhịp chiến thuật nếu bị đối phương phản công ngay sau đó). Bên cạnh đó, vì cơ chế hợp thể chỉ cộng dồn tập nước đi thuần túy mà không có kỹ năng bổ trợ hay giới hạn chống ghép trùng, việc ghép chồng nhiều quân cùng loại hoặc ghép các quân có tầm di chuyển bị bao hàm nhanh chóng rơi vào trạng thái bão hòa, thu hẹp chiều sâu tổ hợp chiến thuật.
+\textit{Fusion Chess} (còn được biết đến qua các bản cài đặt trực tuyến như \textit{Transformation Chess} hay biến thể cộng đồng trên PyChess, minh họa tại Hình \ref{fig:compare_fusion_chess}) là biến thể cờ vua cho phép người chơi di chuyển hai quân cờ cùng phe vào cùng một ô để hợp nhất chúng thành một quân lai kế thừa khả năng di chuyển của cả hai quân gốc (ví dụ ghép Xe và Tượng để đi như Hậu, hoặc Xe và Mã để vừa đi thẳng vừa nhảy chữ L). Tuy nhiên, \textit{Fusion Chess} vẫn vận hành trên bàn cờ $8 \times 8$ phẳng với đội hình 16 quân cố định, không có tài nguyên điểm hành động và mỗi lần hợp thể tiêu tốn trọn một lượt (dễ làm mất nhịp chiến thuật nếu bị đối phương phản công ngay sau đó). Bên cạnh đó, vì cơ chế hợp thể chỉ cộng dồn tập nước đi thuần túy mà không có kỹ năng bổ trợ hay giới hạn chống ghép trùng, việc ghép chồng nhiều quân cùng loại hoặc ghép các quân có tầm di chuyển bị bao hàm nhanh chóng rơi vào trạng thái bão hòa, thu hẹp chiều sâu tổ hợp chiến thuật.
 
 \subsubsection{Teamfight Tactics}
 \begin{figure}[H]
@@ -106,7 +106,7 @@ Các nền tảng cờ vua trực tuyến như Chess.com và Lichess chuẩn hó
     \caption{Giao diện bàn đấu và giao tranh trong Teamfight Tactics (nguồn: Riot Games)}
     \label{fig:compare_tft}
 \end{figure}
-\textit{Teamfight Tactics} (TFT) là trò chơi chiến thuật đấu trường tự động (auto-battler) cho $8$ người chơi trên bàn lưới lục giác, nổi bật với cơ chế quản lý kinh tế vàng để mua tướng và ghép ba tướng giống nhau nhằm tăng cấp sức mạnh. Điểm tương đồng với \textit{Convergence Chess} nằm ở tư duy xây dựng đội hình và hợp thể quân để nâng cao năng lực chiến đấu; tuy nhiên, TFT vận hành theo cơ chế giao tranh tự động và phụ thuộc nhiều vào yếu tố ngẫu nhiên của cửa hàng, thay vì điều khiển trực tiếp từng nước đi theo lượt như dòng game cờ.
+\textit{Teamfight Tactics} (TFT, minh họa tại Hình \ref{fig:compare_tft}) là trò chơi chiến thuật đấu trường tự động (auto-battler) cho $8$ người chơi trên bàn lưới lục giác, nổi bật với cơ chế quản lý kinh tế vàng để mua tướng và ghép ba tướng giống nhau nhằm tăng cấp sức mạnh. Điểm tương đồng với \textit{Convergence Chess} nằm ở tư duy xây dựng đội hình và hợp thể quân để nâng cao năng lực chiến đấu; tuy nhiên, TFT vận hành theo cơ chế giao tranh tự động và phụ thuộc nhiều vào yếu tố ngẫu nhiên của cửa hàng, thay vì điều khiển trực tiếp từng nước đi theo lượt như dòng game cờ.
 
 \subsubsection{Bảng tổng kết so sánh và đánh giá lối chơi}
 Bảng \ref{tab:market_comparison} đối chiếu \textit{Convergence Chess} với ba đại diện tiêu biểu trên nhằm làm rõ điểm khác biệt cốt lõi của đề tài.
@@ -139,5 +139,5 @@ Bên cạnh giá trị khác biệt, thiết kế lối chơi của \textit{Conv
 \subsection{Phân công trách nhiệm trong nhóm thực hiện}
 \begin{itemize}
     \item \textbf{Nguyễn Thiên Văn (phụ trách logic trò chơi, AI và Smart Customization):} Thiết kế kiến trúc tổng thể tách biệt logic và giao diện; xây dựng toàn bộ logic trò chơi $6 \times 6$ (trạng thái bàn cờ, kiểm định nước đi, điều phối vòng lặp trận đấu và cấu hình cân bằng); xây dựng hai dòng tác nhân AI chính là \textbf{Hybrid Bot} và \textbf{LLM Bot}; phát triển quy trình tạo nhân vật 3D từ ảnh chân dung (Smart Customization) và cơ chế đồng bộ sự kiện hoạt họa quân cờ.
-    \item \textbf{Trần Nhật Đăng (phụ trách multiplayer và View Layer):} Khảo sát và hiện thực hệ thống Multiplayer trên nền tảng Photon Fusion (\texttt{OnlineSessionManager}, \texttt{OnlineDataBroadcastNetwork}, \texttt{NetworkController}, \texttt{PvPOnlModeBootstrapper}, đo benchmark mạng), chế độ PvP Offline (\texttt{BoardRotator}), tầng hiển thị bàn cờ và quân cờ 3D, toàn bộ hệ thống giao diện người dùng (màn hình chính, xây dựng đội hình, sảnh chờ trực tuyến, bảng thông số trong trận) và tích hợp hiệu ứng hình ảnh, âm thanh, bối cảnh 3D.
+    \item \textbf{Trần Nhật Đăng (phụ trách multiplayer và View Layer):} Khảo sát và hiện thực hệ thống Multiplayer trên nền tảng Photon Fusion (\texttt{OnlineSessionManager}, \texttt{OnlineDataBroadcastNetwork}, \texttt{NetworkController}, \texttt{PvPOnlModeBootstrapper}, đo benchmark mạng), chế độ đấu hai người cùng máy tự động xoay bàn cờ, tầng hiển thị bàn cờ và quân cờ 3D, toàn bộ hệ thống giao diện người dùng (màn hình chính, xây dựng đội hình, sảnh chờ trực tuyến, bảng thông số trong trận) và tích hợp hiệu ứng hình ảnh, âm thanh, bối cảnh 3D.
 \end{itemize}
