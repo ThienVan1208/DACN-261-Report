@@ -29,7 +29,7 @@ package "Ứng dụng Unity 6 — Đầu vào & điều phối" #EFF6FF {
 package "Bộ xử lý cục bộ tự xây dựng (RTX 4050 6 GB — Tự chủ thuật toán)" #ECFDF5 {
   package "Nhánh 1: Hình học khuôn mặt 3D" #F8FAFC {
     [MediaPipe Face Mesh\n(478 điểm mốc 2D)] as MP
-    [Mạng học sinh hai nhánh ONNX\n(60 thông số, chưng cất từ\nGNM v3 + DA2 Small)] as ONNX
+    [Mạng học sinh một nhánh ONNX\n(MLP phần dư, 60 thông số,\nhọc từ nhãn GNM v3 + DA2 Small)] as ONNX
     [Kẹp biên độ giải phẫu &\nkhóa môi khép tự nhiên] as BVLS
     MP --> ONNX
     ONNX --> BVLS
