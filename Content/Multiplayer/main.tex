@@ -83,7 +83,7 @@ Mỗi gói tin đều mang một byte định danh đầu tiên (\texttt{Broadca
     \end{tabularx}
 \end{table}
 
-Kết quả đo đạc thực nghiệm qua 10 lần thăm dò (Hình \ref{fig:bench_netobj}, Hình \ref{fig:bench_reliable} và tổng hợp tại Bảng \ref{tab:fusion_bench}) cho thấy \texttt{Fusion Reliable Data} chỉ tiêu tốn \textbf{70 bytes} tổng dung lượng so với \textbf{320 bytes} của \texttt{Fusion Network Object} (giảm \textbf{78.1\%} băng thông). Dù độ trễ vòng lặp trung bình (Average RTT) của \texttt{Reliable Data} đạt $728.8\text{ ms}$ cao hơn mức $194.6\text{ ms}$ của \texttt{Network Object}, trong bối cảnh một tựa game cờ chiến thuật theo lượt nơi mỗi lượt suy nghĩ kéo dài từ vài giây đến vài chục giây, độ trễ dưới $0.8$ giây hoàn toàn không ảnh hưởng đến trải nghiệm người chơi, trong khi lợi ích tiết kiệm băng thông và giữ sạch kiến trúc Hexagonal là vượt trội.
+Kết quả đo đạc thực nghiệm qua 10 lần thăm dò (Hình \ref{fig:bench_netobj}, Hình \ref{fig:bench_reliable} và tổng hợp tại Bảng \ref{tab:fusion_bench}) cho thấy \texttt{Fusion Reliable Data} chỉ tiêu tốn \textbf{70 bytes} tổng dung lượng so với \textbf{320 bytes} của \texttt{Fusion Network Object} (giảm \textbf{78.1\%} băng thông). Dù độ trễ khứ hồi trung bình (Average RTT) của \texttt{Reliable Data} đạt $728.8\text{ ms}$ cao hơn mức $194.6\text{ ms}$ của \texttt{Network Object}, trong bối cảnh một tựa game cờ chiến thuật theo lượt nơi mỗi lượt suy nghĩ kéo dài từ vài giây đến vài chục giây, độ trễ dưới $0.8$ giây hoàn toàn không ảnh hưởng đến trải nghiệm người chơi, trong khi lợi ích tiết kiệm băng thông và giữ sạch kiến trúc Hexagonal là vượt trội.
 
 \begin{table}[H]
     \centering

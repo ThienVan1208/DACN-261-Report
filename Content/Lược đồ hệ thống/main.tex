@@ -1,7 +1,5 @@
 \section{Đặc tả chi tiết các lược đồ hệ thống}
 
-Nhằm trực quan hóa đầy đủ thiết kế kiến trúc ngay từ giai đoạn đầu, chương này trình bày hệ thống các lược đồ chuẩn UML và sơ đồ quy trình của \textit{Convergence Chess}, đi từ góc nhìn nghiệp vụ người dùng (lược đồ Use-case) đến kiến trúc tổng thể, cấu trúc thành phần theo từng khối chức năng, tương tác tuần tự, vòng đời trạng thái và quy trình xử lý dữ liệu cho AI cùng Smart Customization. Toàn bộ lược đồ nguồn được lưu trữ đồng bộ kèm báo cáo để thuận tiện cập nhật ở Giai đoạn 2 (DATN).
-
 \subsection{Lược đồ Use-case tổng thể và đặc tả kịch bản chính}
 Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia hệ thống (Người chơi chính, Đối thủ trực tuyến/cùng máy, Khán giả và Tác nhân AI) cùng 12 Use-case chính trải dài từ khâu chuẩn bị đội hình, quản lý phòng chơi trực tuyến đến vòng lặp thi đấu trên bàn cờ $6 \times 6$; kịch bản chi tiết của các Use-case trọng tâm được đặc tả tại Bảng \ref{tab:usecase_specs}.
 
@@ -37,7 +35,7 @@ Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia 
 }
 
 \subsection{Lược đồ kiến trúc tổng thể}
-Hình \ref{fig:arch_hexagonal} minh họa kiến trúc lục giác (Hexagonal Architecture) tách biệt giữa phần xử lý logic và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối logic độc lập khỏi đồ họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết nối mạng Photon Fusion, Hybrid Bot và LLM Bot) đều đi qua cùng một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy không đồ họa) đều kết nối qua cùng một cổng sự kiện.
+Hình \ref{fig:arch_hexagonal} minh họa kiến trúc Hexagonal (Ports and Adapters) tách biệt giữa phần xử lý logic và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối logic độc lập khỏi đồ họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết nối mạng Photon Fusion, Hybrid Bot và LLM Bot) đều đi qua cùng một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy không đồ họa) đều kết nối qua cùng một cổng sự kiện.
 
 \begin{figure}[H]
     \centering
@@ -120,7 +118,7 @@ Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện v
     \label{fig:pipeline_ai}
 \end{figure}
 
-Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong Unity 6 và bộ xử lý ảnh tự xây dựng (không phụ thuộc HRN và IC-Light), thực hiện song song hai nhánh: tái tạo hình học khuôn mặt 3D ($60$ thông số hình thái từ mạng học sinh hai nhánh) và chiếu kết cấu bề mặt da kết hợp khử bóng đối xứng, hòa trộn biên cổ cùng tạo bản đồ pháp tuyến sạch.
+Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong Unity 6 và bộ xử lý ảnh, thực hiện song song hai nhánh: tái tạo hình học khuôn mặt 3D ($60$ thông số hình thái từ mạng Student một nhánh thuần điểm mốc) và chiếu kết cấu bề mặt da kết hợp khử bóng đối xứng, hòa trộn biên cổ cùng tạo bản đồ pháp tuyến sạch.
 
 \begin{figure}[H]
     \centering
