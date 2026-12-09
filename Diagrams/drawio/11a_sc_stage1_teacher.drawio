@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d11a_sc_stage1_teacher" name="11a. SC Giai đoạn 1 - Teacher">
+    <mxGraphModel dx="1480" dy="476" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z_teacher" value="Giai đoạn 1: Tạo tập dữ liệu nhãn 3D bằng mô hình Teacher (chỉ chạy lúc huấn luyện)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=38;fillColor=#FFFBEB;strokeColor=#D97706;fontStyle=1;fontSize=19;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1220" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cal" value="&lt;b&gt;Hiệu chuẩn 2 lưới mẫu (1 lần)&lt;/b&gt;&lt;br/&gt;GNM Head v3.0 &amp;lt;-&amp;gt; MPFB v2" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="394" y="62" width="268" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ff" value="&lt;b&gt;5.000 ảnh thật&lt;/b&gt;&lt;br/&gt;FairFace&lt;br/&gt;(2.500 nam,&lt;br/&gt;2.500 nữ,&lt;br/&gt;7 sắc tộc)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="22" y="194" width="156" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="n_depth" value="&lt;b&gt;Depth Anything V2&lt;/b&gt;&lt;br/&gt;Độ sâu cục bộ&lt;br/&gt;(khử nghiêng)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="202" y="144" width="170" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="n_mp" value="&lt;b&gt;MediaPipe Mesh&lt;/b&gt;&lt;br/&gt;468 điểm mặt&lt;br/&gt;+ 10 mống mắt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="202" y="274" width="170" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gnm" value="&lt;b&gt;Tối ưu 2 pha trên GNM&lt;/b&gt;&lt;br/&gt;Pha 1: căn góc đầu&lt;br/&gt;Pha 2: xương mặt, biểu cảm&lt;br/&gt;-&amp;gt; Thu lưới thẳng, trung tính" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="394" y="190" width="268" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="n_mpfb" value="&lt;b&gt;Quy đổi 60&lt;br/&gt;thông số&lt;/b&gt;&lt;br/&gt;Truyền sang&lt;br/&gt;MPFB v2&lt;br/&gt;Giải hệ 60 x 60" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="682" y="190" width="164" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="n_debias" value="&lt;b&gt;Khử lệch&lt;br/&gt;trung bình&lt;/b&gt;&lt;br/&gt;Trừ độ lệch gốc&lt;br/&gt;GNM theo&lt;br/&gt;từng giới tính" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="864" y="190" width="166" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dataset" value="&lt;b&gt;Tập huấn luyện&lt;/b&gt;&lt;br/&gt;5.000 mẫu:&lt;br/&gt;968 đặc trưng 2D&lt;br/&gt;+ nhãn Teacher&lt;br/&gt;(60 + 3 thông số)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.3;fontSize=17.5;" vertex="1" parent="1">
+          <mxGeometry x="1048" y="180" width="166" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_ff" target="n_depth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="240" />
+              <mxPoint x="190" y="197" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_ff" target="n_mp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="294" />
+              <mxPoint x="190" y="327" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_depth" target="n_gnm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="383" y="197" />
+              <mxPoint x="383" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_mp" target="n_gnm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="383" y="320" />
+              <mxPoint x="383" y="294" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_cal" target="n_gnm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_gnm" target="n_mpfb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_mpfb" target="n_debias">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_debias" target="n_dataset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_9" value="trích 968 đặc trưng điểm mốc 2D (từ 478 điểm mốc)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=16;" edge="1" parent="1" source="n_mp" target="n_dataset">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="287" y="444" />
+              <mxPoint x="1131" y="444" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

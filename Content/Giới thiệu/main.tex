@@ -5,7 +5,7 @@ Trong lĩnh vực trò chơi điện tử chiến thuật theo lượt, cờ vua
 
 Ở chiều ngược lại, các biến thể cờ chiến thuật mới nổi thường thiên về yếu tố may rủi hoặc đồ họa bắt mắt mà ít chú trọng đến thiết kế kiến trúc tách biệt giữa luật chơi và phần hiển thị. Điều này gây khó khăn khi vừa cần vận hành mượt mà ở chế độ nhiều người chơi trực tuyến (Online Multiplayer), vừa cần mô phỏng tốc độ cao để huấn luyện Trí tuệ nhân tạo (AI). Bên cạnh đó, nhu cầu cá nhân hóa danh tính người chơi trong không gian 3D (như tạo hình đại diện từ ảnh chân dung thực tế) ngày càng được quan tâm nhưng vẫn còn nhiều thách thức về thời gian xử lý, độ chính xác hình học khuôn mặt 3D và xử lý ánh sáng bề mặt da.
 
-Xuất phát từ các nhận định trên, nhóm thực hiện đề tài \textbf{Phát triển game ``Convergence Chess''} -- một trò chơi cờ chiến thuật 3D trên nền tảng Unity, lấy cảm hứng từ cờ vua truyền thống và ý tưởng kết hợp quân cờ của biến thể Fusion Chess, kết hợp với cơ chế tài nguyên điểm hành động tích lũy (Action Point - AP), vật cản sinh ngẫu nhiên và đặc biệt là cơ chế hợp thể quân cờ thức tỉnh kỹ năng kèm trạng thái đòn bồi (\textbf{Surge}). Dự án đồng thời xây dựng hai hướng tác nhân AI chính là \textbf{Hybrid Bot} (kết hợp tìm kiếm cây trò chơi với học máy) và \textbf{LLM Bot} (xây dựng luật đánh giá thế cờ bằng Mô hình Ngôn ngữ Lớn), tích hợp chế độ đối kháng trực tuyến qua Photon Fusion 2 cùng mô-đun mở rộng tùy biến nhân vật 3D từ ảnh chân dung (Smart Customization).
+Xuất phát từ các nhận định trên, nhóm thực hiện đề tài \textbf{Phát triển game ``Convergence Chess''} -- một trò chơi cờ chiến thuật 3D trên nền tảng Unity lấy cảm hứng từ cờ vua truyền thống và cơ chế ghép quân của Fusion Chess. Điểm nhấn của trò chơi là hệ thống điểm hành động tích lũy (Action Point -- AP), vật cản sinh ngẫu nhiên ở trung tuyến và cơ chế hợp thể hai quân khác loại để mở kỹ năng mới kèm trạng thái đòn bồi (\textbf{Surge}). Về mặt kỹ thuật, dự án tập trung vào ba mảng chính: xây dựng hai hướng tác nhân AI là \textbf{Hybrid Bot} (kết hợp tìm kiếm cây trò chơi với học máy) và \textbf{LLM Bot} (tiến hóa tập luật đánh giá thế cờ bằng Mô hình Ngôn ngữ Lớn), tích hợp đối kháng trực tuyến qua Photon Fusion 2, và xây dựng mô-đun mở rộng tùy biến nhân vật 3D từ ảnh chân dung (Smart Customization).
 
 \subsection{Tổng quan luật chơi và cơ chế cốt lõi của Convergence Chess}
 Khác với bàn cờ $8 \times 8$ truyền thống, \textit{Convergence Chess} được thiết kế tinh gọn trên bàn cờ $6 \times 6$ nhằm đẩy nhanh nhịp độ giao tranh và tăng mật độ tính toán chiến thuật trong từng lượt đi (minh họa không gian chiến thuật và tạo hình quân cờ tại Hình \ref{fig:intro_concept}).
@@ -34,15 +34,15 @@ Bàn cờ gồm $36$ ô được đánh chỉ số từ $0$ đến $35$ theo cô
         \hline
         \textbf{Quân cờ} & \textbf{Chi phí (điểm)} & \textbf{Chi phí AP di chuyển} & \textbf{Kỹ năng di chuyển gốc} & \textbf{Kỹ năng thức tỉnh khi làm quân nguồn hợp thể} \\
         \hline
-        Tốt & 1 & 1 AP mỗi bước tiến hoặc ăn chéo & Không có & Cộng thêm AP: tự động hồi thêm $+1$ AP ở đầu mỗi lượt chơi. \\
+        Tốt & 1 & 1 AP mỗi bước tiến hoặc ăn chéo & Không có & Cộng thêm AP: tự động hồi thêm $1$ AP ở đầu mỗi lượt chơi. \\
         \hline
         Mã & 3 & 2 AP cố định mỗi nước nhảy & Nhảy chữ L vượt vật cản và quân chắn & Phá khiên: xuyên thủng và phá hủy trực tiếp lớp khiên hộ mệnh. \\
         \hline
-        Tượng & 4 & 1 AP mỗi ô di chuyển chéo & Đi tự do theo 4 đường chéo & Hút năng lượng chiến đấu: hoàn trả $+1$ AP ngay khi tiêu diệt 1 quân địch. \\
+        Tượng & 4 & 1 AP mỗi ô di chuyển chéo & Đi tự do theo 4 đường chéo & Hút năng lượng chiến đấu: hoàn trả $1$ AP ngay khi tiêu diệt 1 quân địch. \\
         \hline
         Xe & 5 & 1 AP mỗi ô di chuyển ngang/dọc & Đi tự do theo hàng ngang và cột dọc & Khiên hộ mệnh: tạo 1 lớp khiên chặn đòn tiêu diệt đầu tiên và đẩy lùi kẻ tấn công. \\
         \hline
-        Hậu & khóa mua trước trận & 1 AP mỗi ô di chuyển 8 hướng & Đi tự do theo cả 8 hướng & Rút điểm hành động: trừ $-1$ AP của đối thủ khi tiêu diệt 1 quân địch. Hiện chỉ đạt được thông qua phong cấp Tốt trong trận. \\
+        Hậu & khóa mua trước trận & 1 AP mỗi ô di chuyển 8 hướng & Đi tự do theo cả 8 hướng & Rút điểm hành động: trừ $1$ AP của đối thủ khi tiêu diệt 1 quân địch (Tốt sau khi phong Hậu cũng tự động nhận kỹ năng này). Hiện chỉ đạt được thông qua phong cấp Tốt trong trận. \\
         \hline
         Vua & Cố định & 1 AP (di chuyển 1 ô theo 8 hướng) & Không có & Không được phép tham gia hợp thể; mất Vua là thua trận. \\
         \hline
@@ -53,7 +53,7 @@ Bàn cờ gồm $36$ ô được đánh chỉ số từ $0$ đến $35$ theo cô
 Thay vì cho phép mọi quân cờ di chuyển miễn phí với cự ly bất kỳ như cờ vua cổ điển, mỗi hành động trong \textit{Convergence Chess} đều tiêu hao Điểm hành động (AP) theo quy tắc cân bằng linh hoạt:
 \begin{itemize}
     \item Hai bên khởi đầu với lượng AP bằng nhau ($3$ AP). Ở đầu mỗi lượt, người chơi được hồi $+2$ AP (cộng thêm $+1$ AP cho mỗi quân đang sở hữu kỹ năng cộng thêm AP), tích lũy tối đa đến ngưỡng \textbf{5 AP} và không bao giờ giảm xuống dưới $0$.
-    \item Người chơi có quyền chủ động bỏ lượt để tích lũy AP cho các nước đi tầm xa hoặc hợp thể ở lượt sau, nhưng bị giới hạn tối đa $3$ lần bỏ lượt mỗi trận nhằm ngăn chặn hành vi câu giờ. Nếu tới lượt một phe không còn bất kỳ hành động hợp lệ nào (đã hết lượt bỏ lượt và không có nước đi đủ AP), hệ thống sẽ xử thua cho phe đó.
+    \item Người chơi có quyền chủ động bỏ lượt để tích lũy AP cho các nước đi tầm xa hoặc hợp thể ở lượt sau, nhưng bị giới hạn tối đa $3$ lần bỏ lượt mỗi trận nhằm ngăn chặn hành vi câu giờ. Nếu tới lượt một phe không còn bất kỳ hành động hợp lệ nào (đã hết lượt bỏ lượt và không còn nước đi hợp lệ nào trên bàn cờ), hệ thống sẽ xử thua cho phe đó.
     \item Toàn bộ ván đấu bị giới hạn tối đa $60$ lượt đi đơn (mỗi lần một bên đi tính là $1$ lượt); nếu đạt đến giới hạn này mà chưa có bên nào tiêu diệt được Vua đối phương, ván đấu được xử hòa.
 \end{itemize}
 
@@ -72,7 +72,7 @@ Từ những bối cảnh và cơ chế cốt lõi nêu trên, đề tài hướ
     \item \textbf{Kiến trúc phần mềm:} Xây dựng phần logic trò chơi tách rời hoàn toàn khỏi đồ họa 3D, cho phép tái sử dụng nguyên vẹn trên cả 3 chế độ chơi (đấu với máy, đấu 2 người trên cùng máy, đấu trực tuyến) và chạy mô phỏng không hiển thị đồ họa ở tốc độ cao để phục vụ huấn luyện AI.
     \item \textbf{Khảo sát và thực nghiệm AI:} Tập trung xây dựng và đánh giá định lượng hai hướng tác nhân AI là \textbf{Hybrid Bot} (kết hợp tìm kiếm cây trò chơi với học máy) và \textbf{LLM Bot} (tiến hóa hàm đánh giá bằng Mô hình Ngôn ngữ Lớn). Hai hướng này được đối chiếu với các mốc truyền thống (mạng tự quyết định nước đi và Minimax thuần).
     \item \textbf{Khảo sát và bản thử nghiệm Multiplayer:} Đánh giá các giải pháp mạng, đo đạc thực nghiệm giữa cơ chế đồng bộ đối tượng (\texttt{Fusion Network Object}) và luồng dữ liệu tin cậy (\texttt{Fusion Reliable Data Stream}), hoàn thiện bản thử nghiệm phòng chơi Lobby trên \texttt{GameMode.Shared} (tạo/vào phòng, chọn region, phân vai Trắng/Đen/Khán giả, đồng bộ đội hình và nước đi 4 bytes).
-    \item \textbf{Khảo sát và bản thử nghiệm tùy biến nhân vật 3D (Smart Customization):} Khảo sát các phương pháp tái tạo khuôn mặt 3D từ ảnh chân dung hiện có và tự xây dựng quy trình cục bộ độc lập, gồm nhánh tái tạo hình học khuôn mặt bằng mạng một nhánh thuần điểm mốc dự đoán 60 thông số hình thái (huấn luyện trên nhãn 3D sinh từ ảnh chân dung thật) và nhánh xử lý bề mặt da, khử bóng đối xứng, vật liệu mắt cùng 14 kiểu tóc 3D, chạy thử nghiệm trên một màn hình tùy biến riêng trong Unity 6.
+    \item \textbf{Khảo sát và bản thử nghiệm tùy biến nhân vật 3D (Smart Customization):} Khảo sát các phương pháp tái tạo khuôn mặt 3D từ ảnh chân dung hiện có và tự xây dựng quy trình xử lý cục bộ gồm hai nhánh chính: tái tạo hình khối từ các điểm mốc 2D bằng mạng nơ-ron gọn nhẹ, và xử lý bề mặt da (chiếu màu da, khử bóng đổ lệch theo tính đối xứng); kết hợp vật liệu mắt cùng $14$ kiểu tóc 3D để chạy thử nghiệm trên một màn hình riêng trong Unity 6.
     \item \textbf{Hoàn thiện bản chơi thử:} Kết nối toàn bộ luồng trải nghiệm từ màn hình chính, màn hình xây dựng đội hình, chọn chế độ chơi đến bàn cờ 3D $6 \times 6$ với bộ quân cờ phong cách Trung cổ, hoạt họa, hiệu ứng hình ảnh và âm thanh cơ bản.
 \end{itemize}
 

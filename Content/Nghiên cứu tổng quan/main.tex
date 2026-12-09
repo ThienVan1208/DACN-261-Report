@@ -190,7 +190,7 @@ Bên cạnh Game Engine chính, quá trình phát triển trò chơi 3D đòi h�
 \begin{center}
     \includegraphics[height=1.9cm]{Content/Nghiên cứu tổng quan/images/logo_blender.png}
 \end{center}
-Blender là bộ phần mềm đồ họa 3D mã nguồn mở hoàn toàn miễn phí, hỗ trợ trọn vẹn chu trình từ dựng hình (modeling), điêu khắc (sculpting), trải bản đồ bề mặt (UV unwrapping), gắn khung xương (rigging), tạo hoạt họa (animation) đến kết xuất hình ảnh. Dù có dung lượng gọn nhẹ hơn nhiều phần mềm thương mại cùng phân khúc, Blender vẫn cung cấp đầy đủ công cụ đạt chuẩn sản xuất game độc lập.
+Blender là bộ phần mềm đồ họa 3D mã nguồn mở hoàn toàn miễn phí, hỗ trợ trọn vẹn chu trình từ dựng hình (modeling), điêu khắc (sculpting), trải UV (UV unwrapping), gắn khung xương (rigging), tạo hoạt họa (animation) đến kết xuất hình ảnh. Dù có dung lượng gọn nhẹ hơn nhiều phần mềm thương mại cùng phân khúc, Blender vẫn cung cấp đầy đủ công cụ đạt chuẩn sản xuất game độc lập.
 
 Điểm mạnh nổi bật của Blender trong đề tài này là khả năng tự động hóa quy trình thông qua bộ công cụ lập trình Python tích hợp sẵn cùng kho tiện ích mở rộng (plugin) cộng đồng phong phú. Nhờ đó, nhóm có thể tận dụng trực tiếp bộ khung nhân vật chuẩn giải phẫu MPFB v2 \cite{mpfb2}, tự động trích xuất các thông số tinh chỉnh khuôn mặt (BlendShapes), bộ $14$ kiểu tóc 3D và xuất mô hình chuẩn hóa sang Unity 6 mà không phát sinh chi phí bản quyền.
 
@@ -206,7 +206,7 @@ Tuy nhiên, Autodesk Maya là phần mềm thương mại có chi phí thuê bao
 \begin{center}
     \includegraphics[height=1.9cm]{Content/Nghiên cứu tổng quan/images/logo_3dsmax.png}
 \end{center}
-Autodesk 3ds Max là phần mềm thiết kế 3D thương mại lâu đời do Autodesk phát triển, được sử dụng rộng rãi trong dựng hình kiến trúc, đạo cụ, bối cảnh trò chơi và trực quan hóa sản phẩm. Điểm mạnh của 3ds Max nằm ở hệ thống bộ biến đổi dạng ngăn xếp (modifier stack) trực quan cho phép chỉnh sửa mà không làm biến dạng lưới gốc, bộ công cụ dựng lưới đa giác nhanh và khả năng mở rộng thông qua MaxScript cùng Python.
+Autodesk 3ds Max là phần mềm thiết kế 3D thương mại lâu đời do Autodesk phát triển, được sử dụng rộng rãi trong dựng hình kiến trúc, đạo cụ, bối cảnh trò chơi và trực quan hóa sản phẩm. Điểm mạnh của 3ds Max nằm ở hệ thống chuỗi bộ biến đổi (modifier stack) trực quan cho phép chỉnh sửa mà không làm biến dạng lưới gốc, bộ công cụ dựng lưới đa giác nhanh và khả năng mở rộng thông qua MaxScript cùng Python.
 
 Dù rất hiệu quả cho dựng hình môi trường và vật thể tĩnh, 3ds Max chỉ hỗ trợ hệ điều hành Windows, có dung lượng cài đặt lớn và đòi hỏi chi phí bản quyền thương mại cao tương tự Maya. Do đó, công cụ này không phù hợp với tiêu chí gọn nhẹ, tiết kiệm chi phí bản quyền và tự động hóa trích xuất dữ liệu nhân vật 3D cho bài toán tùy biến khuôn mặt của đề tài.
 
@@ -261,8 +261,8 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
 Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc Hexagonal (Ports and Adapters) (đặt khối logic cốt lõi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
 \begin{itemize}
     \item \textbf{Tách biệt phần xử lý logic qua hai cổng giao tiếp chuẩn:} Toàn bộ thực thể bàn cờ và các quy tắc được đặt trong phần logic độc lập với đồ họa 3D. Mọi tương tác ra vào ván đấu đều đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, mạng trực tuyến hoặc AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị.
-    \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian quản lý riêng và được lắp ráp linh hoạt theo từng chế độ chơi.
-    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi logic cốt lõi xử lý xong, hệ thống phát ra một đợt sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
+    \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian quản lý riêng và được khởi tạo, cấu hình linh hoạt theo từng chế độ chơi.
+    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi logic cốt lõi xử lý xong, hệ thống phát ra một chuỗi sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
     \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý tách bạch các trạng thái hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị tiêu diệt,...), giúp logic điều khiển hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân mới.
     \item \textbf{Mẫu thiết kế Factory Method và Decorator trong tầng mạng:} Áp dụng cho hệ thống Multiplayer để tự động phân tuyến gói tin nhị phân theo mã định danh và bổ sung tính năng gửi nước đi lên mạng mà không cần sửa đổi bộ điều khiển chuột cục bộ.
 \end{itemize}
@@ -330,7 +330,7 @@ Thuật toán Minimax tìm nước đi tối ưu trong trò chơi đối kháng 
 \begin{itemize}
     \item \textbf{Cắt tỉa Alpha-Beta và sắp xếp thứ tự nước đi:} Duy trì hai cận đánh giá để loại bỏ sớm các nhánh chắc chắn không cải thiện kết quả tốt nhất hiện có \cite{russell2020}. Vì tốc độ cắt tỉa phụ thuộc mạnh vào việc thử nước đi mạnh trước, bộ tìm kiếm luôn ưu tiên các nước ăn quân hoặc biến đổi lớn trên bàn cờ, đồng thời tận dụng hai mẹo xếp hạng cho các nước đi thường: ghi nhớ các nước từng gây cắt tỉa ở cùng tầng độ sâu (\textit{killer moves} \cite{akl1977}) để ưu tiên thử lại trên các nhánh lân cận, và cộng điểm tích lũy cho các nước thường xuyên gây cắt tỉa xuyên suốt quá trình tìm kiếm (\textit{history heuristic} \cite{schaeffer1983}).
     \item \textbf{Bảng hoán vị Zobrist và mở rộng độ sâu tìm kiếm:} Để tránh tính lặp lại những thế cờ xuất hiện theo nhiều thứ tự nước đi khác nhau, trạng thái bàn cờ được nén thành mã băm 64-bit bằng phép XOR các khóa ngẫu nhiên (\textit{Zobrist hashing} \cite{zobrist1970}) làm khóa tra cứu trong bảng hoán vị (\textit{transposition table}). Ngoài ra, khi gặp các tình huống hành động còn dở dang ngay sát giới hạn độ sâu (ví dụ một chuỗi ăn quân hoặc lượt đi liên tiếp chưa kết thúc), bộ tìm kiếm tạm thời không trừ độ sâu để nhìn trọn hậu quả ngay sau đó, tránh tình trạng đánh giá sai do dừng tìm kiếm quá sớm \cite{berliner1973}.
-    \item \textbf{Giảm độ sâu nước đi muộn (Late Move Reduction -- LMR):} Sau khi đã sắp xếp danh sách nước đi theo độ ưu tiên, chỉ nhóm nước hứa hẹn nhất và các nước chiến thuật được duyệt ở độ sâu đầy đủ; các nước đi tĩnh xếp sau được thăm dò nông hơn để tiết kiệm thời gian và chỉ kiểm chứng lại ở độ sâu đầy đủ khi điểm số vượt ngưỡng kỳ vọng.
+    \item \textbf{Giảm độ sâu thăm dò cho các nước đi xếp sau (Late Move Reduction -- LMR):} Sau khi đã sắp xếp danh sách nước đi theo độ ưu tiên, chỉ nhóm nước hứa hẹn nhất và các nước chiến thuật được duyệt ở độ sâu đầy đủ; các nước đi tĩnh xếp sau được thăm dò nông hơn để tiết kiệm thời gian và chỉ kiểm chứng lại ở độ sâu đầy đủ khi điểm số vượt ngưỡng kỳ vọng.
 \end{itemize}
 
 \subsubsection{Học tăng cường và định hình phần thưởng}
@@ -345,15 +345,15 @@ Huấn luyện học tăng cường từ con số không trên các trò chơi c
     \begin{equation}
         F(s_t, s_{t+1}) = \gamma \Phi(s_{t+1}) - \Phi(s_t)
     \end{equation}
-    (với $\gamma$ là hệ số chiết khấu) giúp cung cấp tín hiệu dẫn hướng dày đặc ngay trong từng bước đi mà vẫn bảo toàn tập chính sách tối ưu của bài toán gốc.
+    (với $\gamma$ là hệ số chiết khấu) giúp cung cấp tín hiệu thưởng tức thời ở từng bước đi mà vẫn bảo toàn tập chính sách tối ưu của bài toán gốc.
 \end{itemize}
 Trong các hệ thống tìm kiếm lai, mạng chính sách sau huấn luyện không chỉ có thể tự chọn nước đi mà còn đóng vai trò cung cấp phân phối xác suất ưu tiên để dẫn hướng thứ tự duyệt và cắt giảm nhánh cho cây tìm kiếm. Cách áp dụng cụ thể trên \textit{Convergence Chess} được trình bày tại Mục 5.2.
 
 \subsubsection{Mạng đánh giá nhanh theo kiến trúc NNUE}
-Kiến trúc \textbf{NNUE} (Efficiently Updatable Neural Network) \cite{nnue}, xuất phát từ cờ Shogi và được phổ biến rộng rãi trong máy đánh cờ Stockfish, giải quyết bài toán đánh giá nút lá tốc độ cao ngay trên CPU. Thay vì dùng mạng tích chập sâu cồng kềnh, NNUE sử dụng một mạng nơ-ron nông với đầu vào biểu diễn thưa: tầng đầu chỉ cộng dồn trọng số tương ứng với các đặc trưng đang hoạt động (các ô có quân cờ) và bỏ qua toàn bộ ô trống. Khi kết hợp thêm nguyên lý \textbf{học hiệu chỉnh phần dư (residual evaluation)}, hàm đánh giá kinh nghiệm viết tay đóng vai trò mốc neo vật chất cơ bản, còn mạng nơ-ron chỉ học phần hiệu chỉnh vị trí và chiến thuật trong biên độ giới hạn; cách tiếp cận này giúp tránh sai lệch nghiêm trọng về giá trị quân cờ và nâng cao độ chính xác sắp xếp nhánh cho cắt tỉa Alpha-Beta.
+Kiến trúc \textbf{NNUE} (Efficiently Updatable Neural Network) \cite{nnue}, xuất phát từ cờ Shogi và được phổ biến rộng rãi trong máy đánh cờ Stockfish, giải quyết bài toán đánh giá nút lá tốc độ cao ngay trên CPU. Thay vì dùng mạng tích chập sâu cồng kềnh, NNUE sử dụng một mạng nơ-ron nông với đầu vào biểu diễn thưa: tầng đầu chỉ cộng dồn trọng số tương ứng với các đặc trưng đang hoạt động (các ô có quân cờ) và bỏ qua toàn bộ ô trống. Khi kết hợp thêm nguyên lý \textbf{học hiệu chỉnh phần dư (residual evaluation)}, hàm đánh giá kinh nghiệm viết tay đóng vai trò điểm nền (baseline), còn mạng nơ-ron chỉ học phần hiệu chỉnh vị trí và chiến thuật trong biên độ giới hạn; cách tiếp cận này giúp tránh sai lệch nghiêm trọng về giá trị quân cờ và nâng cao độ chính xác sắp xếp nhánh cho cắt tỉa Alpha-Beta.
 
 \subsubsection{Tiến hóa hàm đánh giá bằng Mô hình Ngôn ngữ Lớn}
-Phương pháp \textbf{FunSearch} \cite{funsearch} mở ra hướng khai thác Mô hình Ngôn ngữ Lớn (LLM) để khám phá tri thức thuật toán ở dạng mã nguồn tường minh thay vì suy luận trực tiếp từng bước. Trong cơ chế này, LLM được đặt bên trong một vòng lặp tiến hóa trong giai đoạn phát triển: mô hình liên tục sinh và cải tiến các đoạn chương trình đánh giá ngắn gọn, sau đó mỗi ứng viên được sàng lọc tự động bằng bộ kiểm thử định lượng trước khi đưa vào ngân hàng lời giải. Khi áp dụng cho trò chơi chiến thuật, toàn bộ tập luật đạt chuẩn được biên dịch sẵn vào chương trình thực thi, nhờ đó không phát sinh độ trễ hay chi phí gọi API trong lúc thi đấu và vẫn giữ được tính giải thích rõ ràng.
+Phương pháp \textbf{FunSearch} \cite{funsearch} mở ra hướng khai thác Mô hình Ngôn ngữ Lớn (LLM) để khám phá tri thức thuật toán ở dạng mã nguồn tường minh thay vì suy luận trực tiếp từng bước. Trong cơ chế này, LLM được đặt bên trong một vòng lặp tiến hóa trong giai đoạn phát triển: mô hình liên tục sinh và cải tiến các đoạn chương trình đánh giá ngắn gọn, sau đó mỗi ứng viên được sàng lọc tự động bằng bộ kiểm thử định lượng trước khi đưa vào kho lời giải. Khi áp dụng cho trò chơi chiến thuật, toàn bộ tập luật đạt chuẩn được biên dịch sẵn vào chương trình thực thi, nhờ đó không phát sinh độ trễ hay chi phí gọi API trong lúc thi đấu và vẫn giữ được tính giải thích rõ ràng.
 
 \subsection{Bài toán tùy biến nhân vật 3D (Smart Customization) và khảo sát hướng tiếp cận}
 \subsubsection{Bài toán đặt ra và các phương pháp phổ biến hiện nay}
@@ -369,7 +369,7 @@ Bài toán đặt ra là tái tạo một nhân vật 3D có sẵn khung xương
 Từ đánh giá đánh đổi của bốn hướng tiếp cận trên, nhóm chọn kết hợp hướng \textbf{ánh xạ thông số hình thái trên khung nhân vật chuẩn giải phẫu sẵn có} (\textbf{MPFB v2} \cite{mpfb2}) với \textbf{chiếu ngược kết cấu và khử bóng thuần thuật toán}, bảo đảm chạy hoàn toàn cục bộ và tự chủ trên chuỗi mô hình mã nguồn mở:
 \begin{itemize}
     \item \textbf{Nhánh hình học theo mô hình Teacher--Student:} Trong giai đoạn huấn luyện, nhóm dùng tổ hợp mô hình 3D mã nguồn mở gồm mô hình đầu 3D tham số hóa \textbf{Google GNM Head v3.0} \cite{gnm} và mô hình ước lượng chiều sâu \textbf{Depth Anything V2 Small} \cite{depthanythingv2} để sinh nhãn hình thái 3D từ tập ảnh chân dung thật \textbf{FairFace} \cite{fairface}. Khi vận hành thực tế, một mạng Student gọn nhẹ chỉ đọc đặc trưng trích từ điểm mốc 2D của \textbf{MediaPipe} \cite{mediapipe} sẽ dự đoán trực tiếp các thông số biến dạng của MPFB v2 mà không cần gọi lại mô hình Teacher.
-    \item \textbf{Nhánh bề mặt da:} Kế thừa ý tưởng chiếu tam giác ngược từ \textbf{MeInGame} \cite{meingame} trên nền \textbf{PyTorch3D} \cite{pytorch3d}, nhóm xây dựng quy trình xử lý bề mặt, khử bóng đối xứng và tạo bản đồ pháp tuyến bằng thuật toán xử lý ảnh trực tiếp.
+    \item \textbf{Nhánh bề mặt da:} Kế thừa ý tưởng chiếu ngược màu ảnh 2D lên lưới 3D từ \textbf{MeInGame} \cite{meingame} trên nền \textbf{PyTorch3D} \cite{pytorch3d}, nhóm xây dựng quy trình xử lý bề mặt, khử bóng lệch theo đối xứng khuôn mặt và tạo bản đồ pháp tuyến mịn bằng thuật toán xử lý ảnh trực tiếp.
 \end{itemize}
 
 

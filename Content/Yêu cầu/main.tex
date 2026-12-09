@@ -57,12 +57,12 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 \begin{itemize}
     \item \textbf{FR-07 (Chế độ PvP Offline):} Hai người chơi thao tác luân phiên trên cùng thiết bị, hỗ trợ nạp đội hình độc lập cho từng bên và tự động xoay bàn cờ $180^\circ$ sau mỗi lượt.
     \item \textbf{FR-08 (Quản lý phòng Online và phân vai):} Cho phép chọn khu vực máy chủ Photon, nhập mã phòng để tạo hoặc tham gia phiên chơi (\texttt{GameMode.Shared}), đổi vị trí giữa 3 vai trò (Trắng, Đen, Khán giả), đồng bộ tên người chơi, trạng thái sẵn sàng và đội hình hai bên.
-    \item \textbf{FR-09 (Đồng bộ trận đấu Online):} Khi trận bắt đầu, máy chủ phòng (Host -- Shared Mode Master Client) phát tán đồng bộ hạt giống vật cản và đội hình (\texttt{MSG\_MATCH\_INIT}); trong trận, mọi lệnh di chuyển và bỏ lượt được truyền tin cậy dưới dạng gói nhị phân cố định 4 bytes (\texttt{MSG\_MOVE}) kèm bộ đếm thời gian lượt đi \texttt{OnlineTurnTimer} (60 giây/lượt; luồng tự động xử lý khi hết giờ \texttt{OnTimerExpired} và nút đầu hàng sẽ nối mạch hoàn chỉnh ở Giai đoạn 2).
+    \item \textbf{FR-09 (Đồng bộ trận đấu Online):} Khi trận bắt đầu, máy chủ phòng (Host -- Shared Mode Master Client) phát tán đồng bộ giá trị khởi tạo ngẫu nhiên (seed) cho vật cản và đội hình (\texttt{MSG\_MATCH\_INIT}); trong trận, mọi lệnh di chuyển và bỏ lượt được truyền tin cậy dưới dạng gói nhị phân cố định 4 bytes (\texttt{MSG\_MOVE}) kèm bộ đếm thời gian lượt đi \texttt{OnlineTurnTimer} (60 giây/lượt; luồng tự động xử lý khi hết giờ \texttt{OnTimerExpired} và nút đầu hàng sẽ tích hợp hoàn chỉnh ở Giai đoạn 2).
 \end{itemize}
 
 \subsubsection{Nhóm chức năng tầng hiển thị, giao diện và âm thanh}
 \begin{itemize}
-    \item \textbf{FR-10 (Diễn hoạt và phản hồi trực quan):} Thể hiện mượt mà các hoạt họa 3D khi quân cờ di chuyển, tấn công, kích hoạt khiên hoặc hợp thể, kết hợp hiệu ứng góc quay, hiệu ứng va chạm và âm thanh đồng bộ mà không làm gián đoạn luồng luật chơi.
+    \item \textbf{FR-10 (Diễn hoạt và phản hồi trực quan):} Thể hiện mượt mà các hoạt họa 3D khi quân cờ di chuyển, tấn công, kích hoạt khiên hoặc hợp thể, kết hợp hiệu ứng camera, hiệu ứng va chạm và âm thanh đồng bộ mà không làm gián đoạn luồng luật chơi.
     \item \textbf{FR-11 (Bảng thông số trong trận và cài đặt):} Hiển thị rõ ràng lượng điểm hành động hiện có, lượng điểm dự kiến hồi ở lượt sau, số lượt bỏ lượt còn lại, lượt đi hiện tại và thẻ xem nhanh kỹ năng của từng quân cờ; cung cấp hộp thoại cài đặt cho phép người chơi thiết lập thông tin cơ bản và các tùy chọn hiển thị, âm thanh.
 \end{itemize}
 

@@ -1,93 +1,113 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" type="device">
-  <diagram id="d05_class_view_ui" name="05. Lớp tầng hiển thị &amp; UI">
-    <mxGraphModel dx="1300" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="780" math="0" shadow="0">
+  <diagram id="d05_class_view_ui" name="05. Lớp tầng hiển thị và UI">
+    <mxGraphModel dx="1400" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="960" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="z_ui" value="Hệ thống quản lý giao diện người dùng (UI Layer)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=28;fillColor=#EFF6FF;strokeColor=#3B82F6;fontStyle=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
-          <mxGeometry x="24" y="20" width="1172" height="178" as="geometry"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z_ui" value="UI Layer (Unity UGUI Management)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=38;fillColor=#EFF6FF;strokeColor=#3B82F6;fontStyle=1;fontSize=19.5;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="14" y="14" width="1232" height="248" as="geometry" />
         </mxCell>
-        <mxCell id="uimapper" value="&lt;b&gt;Bảng ánh xạ giao diện&lt;/b&gt;&lt;hr/&gt;+ Tra cứu tập trung tài nguyên màn hình()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="46" y="74" width="290" height="74" as="geometry"/>
+        <mxCell id="uimapper" value="&lt;i&gt;«ScriptableObject»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;UIMapper&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ Initialize()&lt;br/&gt;+ GetUIView(name) : UIBase&lt;br/&gt;+ GetUIView&amp;lt;T&amp;gt;() : T" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="28" y="72" width="294" height="156" as="geometry" />
         </mxCell>
-        <mxCell id="uimgr" value="&lt;b&gt;Quản lý giao diện tập trung&lt;/b&gt;&lt;hr/&gt;+ Điều phối màn hình chính &amp;amp; xếp chồng hộp thoại()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="392" y="74" width="342" height="74" as="geometry"/>
+        <mxCell id="uimgr" value="&lt;i&gt;«MonoBehaviour»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;UIManager&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;- _spawnedViews : Dictionary&amp;lt;Type, UIBase&amp;gt;&lt;br/&gt;- _popupStack : Stack&amp;lt;UIPopupBase&amp;gt;&lt;hr/&gt;+ ShowViewAsync&amp;lt;T&amp;gt;(args, ct) : UniTask&amp;lt;T&amp;gt;&lt;br/&gt;+ ShowPopupAsync&amp;lt;T&amp;gt;(args, ct) : UniTask&amp;lt;T&amp;gt;&lt;br/&gt;+ CloseTopPopupAsync(ct) : UniTask" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="346" y="64" width="416" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="screens" value="&lt;b&gt;Các màn hình chính&lt;/b&gt;&lt;hr/&gt;+ Màn hình chính &amp;amp; xây dựng đội hình (12 điểm)&lt;br/&gt;+ Sảnh chờ trực tuyến (UIPopupLobby)&lt;br/&gt;+ Bảng thông số trong trận &amp;amp; Cài đặt" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="790" y="62" width="384" height="118" as="geometry"/>
+        <mxCell id="screens" value="&lt;i&gt;«abstract MonoBehaviour»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;UIViewBase / UIPopupBase&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ Concrete: UIInGameHUD, UIPopupSquadBuilder&lt;br/&gt;+ Concrete: UIPopupLobby, UIPopupSettings&lt;hr/&gt;+ ShowAsync(args: UIArgs, ct) : UniTask&lt;br/&gt;+ HideAsync(ct: CancellationToken) : UniTask" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="790" y="64" width="442" height="180" as="geometry" />
         </mxCell>
         <mxCell id="e_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=open;endFill=0;fontSize=10;" edge="1" parent="1" source="uimgr" target="uimapper">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=open;endFill=0;fontSize=10;" edge="1" parent="1" source="uimgr" target="screens">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="z_view" value="Tầng hiển thị 3D &amp; hàng đợi diễn hoạt (View Layer)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=28;fillColor=#ECFDF5;strokeColor=#059669;fontStyle=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
-          <mxGeometry x="24" y="240" width="1172" height="520" as="geometry"/>
+        <mxCell id="z_view" value="View Layer and Visual Queue (3D Presentation)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=38;fillColor=#ECFDF5;strokeColor=#059669;fontStyle=1;fontSize=19.5;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="14" y="308" width="1232" height="638" as="geometry" />
         </mxCell>
-        <mxCell id="outport" value="&lt;i&gt;«interface»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;Cổng lắng nghe sự kiện&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ Tiếp nhận đợt sự kiện tuần tự()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="46" y="298" width="250" height="78" as="geometry"/>
+        <mxCell id="outport" value="&lt;i&gt;«interface»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;IGameEventListener&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ OnEventsDispatchedAsync(&lt;br/&gt;  batch: GameEventBatch)&lt;br/&gt;  : UniTask" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="28" y="384" width="258" height="144" as="geometry" />
         </mxCell>
-        <mxCell id="visualq" value="&lt;b&gt;Hàng đợi diễn hoạt bất đồng bộ&lt;/b&gt;&lt;hr/&gt;+ Phát lần lượt 10 loại sự kiện&lt;br/&gt;+ Phát tín hiệu cập nhật bảng thông số&lt;hr/&gt;+ Tự hủy an toàn khi chuyển màn chơi()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="362" y="286" width="306" height="114" as="geometry"/>
+        <mxCell id="visualq" value="&lt;i&gt;«MonoBehaviour»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;VisualQueueManager&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ OnApUpdated : event Action&amp;lt;PlayerId, int&amp;gt;&lt;br/&gt;+ OnTurnChanged : event Action&amp;lt;PlayerId, int, int&amp;gt;&lt;br/&gt;+ OnGameOver : event Action&amp;lt;PlayerId, string&amp;gt;&lt;hr/&gt;+ OnEventsDispatchedAsync(batch) : UniTask&lt;br/&gt;+ PlayBatchAsync(batch) : UniTask" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="326" y="362" width="422" height="188" as="geometry" />
         </mxCell>
-        <mxCell id="boardview" value="&lt;b&gt;Bàn cờ 3D&lt;/b&gt;&lt;hr/&gt;+ Dựng lưới 36 ô và vật cản trung tuyến&lt;hr/&gt;+ Tô sáng 3 loại nước đi hợp lệ()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="760" y="286" width="336" height="98" as="geometry"/>
+        <mxCell id="boardview" value="&lt;i&gt;«MonoBehaviour»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;BoardView&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;- _spawnedObstacles : List&amp;lt;GameObject&amp;gt;&lt;hr/&gt;+ InitBoard(state: GameState)&lt;br/&gt;+ ShowMoveAffordances(tile, state)&lt;br/&gt;+ MovePieceView(fromTile, toTile)&lt;br/&gt;+ SpawnPieceView(tileIndex, piece) : PieceView" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="790" y="362" width="442" height="188" as="geometry" />
         </mxCell>
-        <mxCell id="seqbuilder" value="&lt;b&gt;Trình ghép chuỗi diễn hoạt&lt;/b&gt;&lt;hr/&gt;+ Ghép nối tuần tự / song song các bước()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="46" y="468" width="304" height="78" as="geometry"/>
+        <mxCell id="seqbuilder" value="&lt;b&gt;VisualSequenceBuilder&lt;/b&gt;&lt;hr/&gt;- _steps : List&amp;lt;Func&amp;lt;CancellationToken, UniTask&amp;gt;&amp;gt;&lt;hr/&gt;+ Then(node: IVisualNode) : VisualSequenceBuilder&lt;br/&gt;+ ThenParallel(params nodes: IVisualNode[])&lt;br/&gt;+ PlayAsync(ct: CancellationToken) : UniTask" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="28" y="584" width="424" height="162" as="geometry" />
         </mxCell>
-        <mxCell id="nodes" value="&lt;b&gt;Các bước diễn hoạt 3D&lt;/b&gt;&lt;hr/&gt;+ Di chuyển kèm vệt bóng mờ&lt;br/&gt;+ Tấn công, rung &amp;amp; phóng cận góc quay&lt;hr/&gt;+ Xoay bàn cờ 180 độ (PvP Offline)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="46" y="608" width="304" height="126" as="geometry"/>
+        <mxCell id="nodes" value="&lt;i&gt;«interface»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;IVisualNode&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ Impl: PieceMoveVisualNode, PieceAttackVisualNode&lt;br/&gt;+ Impl: ZoomCamVisualNode, CamShakedVisualNode&lt;br/&gt;+ Impl: BoardRotatedVisualNode&lt;hr/&gt;+ ExecuteAsync(ct: CancellationToken) : UniTask" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="28" y="768" width="424" height="162" as="geometry" />
         </mxCell>
-        <mxCell id="tileview" value="&lt;b&gt;Ô cờ 3D (36 ô)&lt;/b&gt;&lt;hr/&gt;+ Hiển thị vùng chọn, di chuyển,&lt;br/&gt;  tấn công, hợp thể()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="424" y="468" width="334" height="86" as="geometry"/>
+        <mxCell id="tileview" value="&lt;i&gt;«MonoBehaviour»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;TileView&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ GridCoord : Vector2Int&lt;hr/&gt;+ Initialize(idx, isLight, mat)&lt;br/&gt;+ SetHighlight(type)&lt;br/&gt;+ ClearHighlight()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="468" y="604" width="304" height="162" as="geometry" />
         </mxCell>
-        <mxCell id="pieceview" value="&lt;b&gt;Quân cờ 3D (6 mẫu Trung cổ)&lt;/b&gt;&lt;hr/&gt;+ Máy trạng thái hoạt họa 5 pha&lt;hr/&gt;+ Biểu tượng phe &amp;amp; loại quân nổi 3D()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="826" y="468" width="344" height="100" as="geometry"/>
+        <mxCell id="pieceview" value="&lt;i&gt;«MonoBehaviour»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;PieceView&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ OnAttackHitEvent : event Action&amp;lt;int&amp;gt;&lt;br/&gt;+ OnVFXTriggerEvent : event Action&amp;lt;string&amp;gt;&lt;hr/&gt;+ PlayMoveAnimation(targetPos, ct) : UniTask&lt;br/&gt;+ PlayAttackAnimation(target, ct) : UniTask&lt;br/&gt;+ PlayHitAnimation(ct) / PlayDeathAnimation(ct)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="790" y="596" width="442" height="186" as="geometry" />
         </mxCell>
-        <mxCell id="relay" value="&lt;b&gt;Đầu mối trung chuyển hoạt họa&lt;/b&gt;&lt;hr/&gt;+ Đồng bộ mốc khung hình tới VFX&lt;br/&gt;  và âm thanh()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="826" y="634" width="344" height="84" as="geometry"/>
+        <mxCell id="relay" value="&lt;i&gt;«MonoBehaviour»&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;PieceAnimationRelay&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;+ Initialize(pieceView: PieceView)&lt;br/&gt;+ PlayVFX(vfxName) / StopVFX(vfxName)&lt;br/&gt;+ OnAttackSwing() / OnAttackHit(hitIndex)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.3;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="790" y="800" width="442" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="e_3" value="nhận cập nhật thông số" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;dashed=1;endArrow=open;endFill=0;fontSize=10;" edge="1" parent="1" source="screens" target="visualq">
+        <mxCell id="e_3" value="subscribes OnApUpdated / OnTurnChanged" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;dashed=1;endArrow=open;endFill=0;fontSize=16.5;" edge="1" parent="1" source="screens" target="visualq">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="982" y="218"/>
-              <mxPoint x="515" y="218"/>
+              <mxPoint x="1011" y="286" />
+              <mxPoint x="537" y="286" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=1.4;dashed=1;endArrow=block;endFill=0;endSize=10;fontSize=10;" edge="1" parent="1" source="visualq" target="outport">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=open;endFill=0;fontSize=10;" edge="1" parent="1" source="visualq" target="boardview">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=open;endFill=0;fontSize=10;" edge="1" parent="1" source="visualq" target="seqbuilder">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="440" y="434"/>
-              <mxPoint x="198" y="434"/>
+              <mxPoint x="430" y="568" />
+              <mxPoint x="240" y="568" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=open;endFill=0;fontSize=10;" edge="1" parent="1" source="seqbuilder" target="nodes">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=none;startArrow=diamondThin;startFill=1;startSize=10;fontSize=10;" edge="1" parent="1" source="boardview" target="tileview">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="856" y="426"/>
-              <mxPoint x="591" y="426"/>
+              <mxPoint x="900" y="576" />
+              <mxPoint x="620" y="576" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=none;startArrow=diamondThin;startFill=1;startSize=10;fontSize=10;" edge="1" parent="1" source="boardview" target="pieceview">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=none;startArrow=diamondThin;startFill=1;startSize=10;fontSize=10;" edge="1" parent="1" source="pieceview" target="relay">
-          <mxGeometry relative="1" as="geometry"/>
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_e8_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=16;fontStyle=1;" vertex="1" connectable="0" parent="e_8">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint x="-14" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_e8_n" value="36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=16;fontStyle=1;" vertex="1" connectable="0" parent="e_8">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="18" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_e9_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=16;fontStyle=1;" vertex="1" connectable="0" parent="e_9">
+          <mxGeometry x="-0.6" relative="1" as="geometry">
+            <mxPoint x="16" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_e9_n" value="0..36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=16;fontStyle=1;" vertex="1" connectable="0" parent="e_9">
+          <mxGeometry x="0.6" relative="1" as="geometry">
+            <mxPoint x="26" y="0" as="offset" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

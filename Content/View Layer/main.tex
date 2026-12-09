@@ -1,20 +1,20 @@
 \subsection{Thiết kế và hiện thực tầng hiển thị, giao diện và hiệu ứng}
 
-Từ phân tích bài toán kiến trúc tách biệt logic và hiển thị ở Mục 3.2, tầng hiển thị của \textit{Convergence Chess} được xây dựng theo nguyên tắc \textbf{thụ động theo sự kiện}: hoàn toàn không tự tính toán luật di chuyển hay trừ điểm hành động, mà chỉ tiếp nhận từng đợt sự kiện từ khối logic cốt lõi để diễn hoạt hình ảnh 3D, phát âm thanh và cập nhật giao diện người dùng.
+Từ phân tích bài toán kiến trúc tách biệt logic và hiển thị ở Mục 3.2, tầng hiển thị của \textit{Convergence Chess} được xây dựng theo nguyên tắc \textbf{thụ động theo sự kiện}: hoàn toàn không tự tính toán luật di chuyển hay trừ điểm hành động, mà chỉ tiếp nhận từng chuỗi sự kiện từ khối logic cốt lõi để diễn hoạt hình ảnh 3D, phát âm thanh và cập nhật giao diện người dùng.
 
 \subsubsection{Thiết kế hàng đợi diễn hoạt bất đồng bộ}
-Để chuỗi hệ quả nhiều bước trong một nước đi (như di chuyển, hợp thể, vỡ khiên hộ mệnh, tiêu diệt quân và cập nhật AP) diễn ra đúng trình tự nhân quả mà không làm gián đoạn phần xử lý logic, tầng hiển thị sử dụng cơ chế hàng đợi trực quan gồm hai lớp:
+Để chuỗi hệ quả nhiều bước trong một nước đi (như di chuyển, hợp thể, vỡ khiên hộ mệnh, tiêu diệt quân và cập nhật AP) diễn ra đúng trình tự nhân quả mà không làm gián đoạn phần xử lý logic, tầng hiển thị sử dụng cơ chế hàng đợi diễn hoạt gồm hai lớp:
 \begin{itemize}
-    \item \textbf{Bộ điều phối hàng đợi sự kiện:} Tiếp nhận từng đợt sự kiện từ phần logic trò chơi và cho phát tuần tự theo cơ chế bất đồng bộ (kèm cơ chế tự hủy an toàn khi người chơi thoát trận hoặc chuyển màn chơi). Giai đoạn 1 đã hoàn thiện diễn hoạt cho $10$ loại sự kiện gồm: khởi tạo trận đấu, di chuyển quân, vỡ khiên hộ mệnh, tiêu diệt quân, hợp thể quân, bỏ lượt, phong cấp Tốt (kèm hiệu ứng riêng), tiêu hao AP, chuyển lượt và kết thúc trận đấu; riêng sự kiện kích hoạt đòn bồi Surge chưa có hiệu ứng riêng và được quy hoạch bổ sung ở Giai đoạn 2.
-    \item \textbf{Chuỗi bước diễn hoạt độc lập:} Cho phép ghép nối tuần tự hoặc chạy song song từng đơn vị hiệu ứng riêng lẻ như di chuyển quân kèm vệt bóng mờ, lao vào tấn công tạo phản hồi va chạm, phóng cận cảnh góc quay khi tiêu diệt quân, rung góc quay và xoay bàn cờ $180^\circ$ trong chế độ đấu hai người trên cùng máy.
+    \item \textbf{Bộ điều phối hàng đợi sự kiện:} Tiếp nhận từng chuỗi sự kiện từ phần logic trò chơi và cho phát tuần tự theo cơ chế bất đồng bộ (kèm cơ chế tự hủy an toàn khi người chơi thoát trận hoặc chuyển màn chơi). Giai đoạn 1 đã hoàn thiện diễn hoạt cho $10$ loại sự kiện gồm: khởi tạo trận đấu, di chuyển quân, vỡ khiên hộ mệnh, tiêu diệt quân, hợp thể quân, bỏ lượt, phong cấp Tốt (kèm hiệu ứng riêng), tiêu hao AP, chuyển lượt và kết thúc trận đấu; riêng sự kiện kích hoạt đòn bồi Surge chưa có hiệu ứng riêng và được quy hoạch bổ sung ở Giai đoạn 2.
+    \item \textbf{Chuỗi bước diễn hoạt độc lập:} Cho phép ghép nối tuần tự hoặc chạy song song từng đơn vị hiệu ứng riêng lẻ như di chuyển quân kèm vệt chuyển động (motion trail), lao vào tấn công tạo phản hồi va chạm, phóng cận camera khi tiêu diệt quân, rung camera và xoay bàn cờ $180^\circ$ trong chế độ đấu hai người trên cùng máy.
 \end{itemize}
 
 \subsubsection{Thiết kế bàn cờ 3D, bộ quân cờ Trung cổ và điều phối hoạt họa}
-Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ chức theo cấu trúc mẫu vật thể tái sử dụng (minh họa tại Hình \ref{fig:unity_view_prefabs}):
+Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ chức theo cấu trúc mẫu đối tượng tái sử dụng (Prefab, minh họa tại Hình \ref{fig:unity_view_prefabs}):
 \begin{itemize}
     \item \textbf{Hiển thị bàn cờ và ô cờ 3D:} Tự động dựng lưới $36$ ô cờ 3D và các mô hình vật cản vùng trung tuyến khớp dữ liệu từ phần logic trò chơi; phản hồi trực tiếp thao tác di chuột và tô sáng phân biệt rõ ba nhóm nước đi: ô di chuyển thông thường, ô tấn công quân địch và ô hợp thể với quân đồng minh.
     \item \textbf{Bộ 6 quân cờ 3D phong cách Trung cổ:} Toàn bộ khối hình học tạm ở giai đoạn dựng khung đã được thay thế bằng $6$ mẫu nhân vật 3D đặc trưng: Nhà vua (Vua), Pháp sư Hắc ám (Hậu), Hiệp sĩ Đại kiếm (Mã), Hiệp sĩ Khiên kiếm (Xe), Pháp sư Tập sự (Tốt) và Ma cà rồng (Tượng). Mỗi quân cờ vận hành bằng máy trạng thái $5$ pha (đứng chờ, di chuyển, tấn công, bị đánh trúng và bị tiêu diệt) kèm biểu tượng nhận diện phe và loại quân nổi trong không gian 3D.
-    \item \textbf{Đầu mối trung chuyển sự kiện hoạt họa cho hiệu ứng và âm thanh:} Toàn bộ mốc sự kiện trên dòng thời gian hoạt họa (thời điểm vung vũ khí, thời điểm trúng đòn) được gom về một bộ trung chuyển thống nhất để bật hiệu ứng chém, sấm sét, vỡ khiên và phát âm thanh tương ứng (hỗ trợ phát biến thể ngẫu nhiên để tránh nhàm chán), đảm bảo đồng bộ khung hình giữa nhiều mẫu quân cờ khác nhau.
+    \item \textbf{Bộ chuyển tiếp sự kiện hoạt họa cho hiệu ứng và âm thanh:} Toàn bộ mốc sự kiện trên dòng thời gian hoạt họa (thời điểm vung vũ khí, thời điểm trúng đòn) được gom về một bộ chuyển tiếp thống nhất để bật hiệu ứng chém, sấm sét, vỡ khiên và phát âm thanh tương ứng (hỗ trợ phát biến thể ngẫu nhiên để tránh nhàm chán), đảm bảo đồng bộ khung hình giữa nhiều mẫu quân cờ khác nhau.
 \end{itemize}
 
 \begin{figure}[H]
