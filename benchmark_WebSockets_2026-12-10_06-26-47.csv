@@ -1,0 +1,23 @@
+# Service: WebSockets
+# TotalProbesRequested: 10
+# ValidProbesReceived: 10
+# MinRttMs: 72
+# AvgRttMs: 75.80
+# MaxRttMs: 85
+# P50RttMs: 74
+# P90RttMs: 81
+# P99RttMs: 85
+# JitterMs: 4.78
+# TotalBytesTransferred: 1472
+
+ProbeIndex,RttMs
+1,85
+2,73
+3,81
+4,73
+5,75
+6,74
+7,74
+8,73
+9,78
+10,72

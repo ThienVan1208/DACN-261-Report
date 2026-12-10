@@ -131,7 +131,7 @@ Game Engine là phần mềm chuyên dụng đóng vai trò lớp trung gian k�
 \end{center}
 Unity là một trong những nền tảng phát triển trò chơi phổ biến nhất hiện nay nhờ tính linh hoạt cao, dễ tiếp cận và khả năng xuất bản đa nền tảng như Windows, macOS, Linux, di động và trình duyệt web. Unity hỗ trợ phát triển tốt cả trò chơi 2D lẫn 3D với ngôn ngữ lập trình chính là C\#, tạo điều kiện thuận lợi cho việc thiết kế phần logic trò chơi hướng đối tượng tách biệt hoàn toàn khỏi đồ họa 3D.
 
-Bên cạnh các hệ thống kết xuất hiện đại như Universal Render Pipeline (URP) và High Definition Render Pipeline (HDRP) giúp cân bằng chất lượng hình ảnh với hiệu năng trên phần cứng tầm trung, Unity còn sở hữu kho tài nguyên Asset Store phong phú và cộng đồng phát triển rất lớn. Đặc biệt đối với đề tài \textit{Convergence Chess}, Unity cung cấp sẵn gói chính chủ \textbf{Unity ML-Agents} \cite{mlagents} phục vụ huấn luyện học tăng cường song song nhiều bàn cờ và hệ sinh thái tích hợp mượt mà với \textbf{Photon Fusion 2} \cite{photon_fusion}.
+Bên cạnh các hệ thống kết xuất hiện đại như Universal Render Pipeline (URP) và High Definition Render Pipeline (HDRP) giúp cân bằng chất lượng hình ảnh với hiệu năng trên phần cứng tầm trung, Unity còn sở hữu kho tài nguyên Asset Store phong phú và cộng đồng phát triển rất lớn. Đặc biệt đối với đề tài \textit{Convergence Chess}, Unity cung cấp sẵn gói chính chủ \textbf{Unity ML-Agents} \cite{mlagents} phục vụ huấn luyện học tăng cường song song nhiều bàn cờ, đồng thời dùng chung ngôn ngữ C\# giúp tái sử dụng trực tiếp khối logic trò chơi lên máy chủ chuyên dụng viết bằng \textbf{ASP.NET Core} \cite{aspnet_websockets}.
 
 \subsubsubsection{Unreal Engine}
 \begin{center}
@@ -147,7 +147,7 @@ Unreal Engine do Epic Games phát triển, nổi tiếng là một trong những
 \end{center}
 Godot là Game Engine mã nguồn mở hoàn toàn miễn phí, không ràng buộc phí bản quyền thương mại và cho phép tùy biến sâu mã nguồn khi cần thiết. Godot có dung lượng cài đặt rất nhẹ, kiến trúc tổ chức đối tượng theo cây phân cấp cảnh (Scene và Node) trực quan cùng ngôn ngữ GDScript có cú pháp tương tự Python (bên cạnh hỗ trợ C\# và C++).
 
-Mặc dù Godot rất phù hợp cho các trò chơi 2D, trò chơi độc lập gọn nhẹ và mục đích học tập, nhưng hệ sinh thái thư viện mạng trực tuyến sẵn sàng thương mại hóa (như Photon Cloud) và các công cụ huấn luyện học tăng cường chuẩn hóa cho 3D hiện vẫn còn hạn chế hơn so với Unity.
+Mặc dù Godot rất phù hợp cho các trò chơi 2D, trò chơi độc lập gọn nhẹ và mục đích học tập, nhưng hệ sinh thái chia sẻ lõi C\# với các dịch vụ mạng hiện đại và các công cụ huấn luyện học tăng cường chuẩn hóa cho 3D hiện vẫn còn hạn chế hơn so với Unity.
 
 \subsubsubsection{So sánh các Game Engine}
 Bảng \ref{tab:engine_compare} tổng hợp các tiêu chí so sánh giữa ba Game Engine nhằm làm rõ cơ sở lựa chọn cho đề tài.
@@ -172,7 +172,7 @@ Bảng \ref{tab:engine_compare} tổng hợp các tiêu chí so sánh giữa ba 
         \hline
         Phần cứng & Trung bình (phù hợp bộ nhớ đồ họa 6 GB) & Cao & Thấp \\
         \hline
-        Mạng và AI & Mạnh (Photon Fusion, Unity ML-Agents) & Tích hợp mạng tốt; ít công cụ RL tích hợp sẵn & Mức cơ bản; ít thư viện thương mại sẵn có \\
+        Mạng và AI & Mạnh (Unity ML-Agents; dễ chia sẻ mã C\# sang máy chủ ASP.NET Core và hỗ trợ tốt thư viện mạng) & Tích hợp mạng tốt; ít công cụ RL tích hợp sẵn & Mức cơ bản; ít thư viện thương mại sẵn có \\
         \hline
         Chi phí & Miễn phí gói cơ bản & Có phí bản quyền theo ngưỡng doanh thu & Miễn phí 100\% mã nguồn mở \\
         \hline
@@ -264,33 +264,36 @@ Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọ
     \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian quản lý riêng và được khởi tạo, cấu hình linh hoạt theo từng chế độ chơi.
     \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi logic cốt lõi xử lý xong, hệ thống phát ra một chuỗi sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
     \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý tách bạch các trạng thái hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị tiêu diệt,...), giúp logic điều khiển hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân mới.
-    \item \textbf{Mẫu thiết kế Factory Method và Decorator trong tầng mạng:} Áp dụng cho hệ thống Multiplayer để tự động phân tuyến gói tin nhị phân theo mã định danh và bổ sung tính năng gửi nước đi lên mạng mà không cần sửa đổi bộ điều khiển chuột cục bộ.
+    \item \textbf{Tái sử dụng lõi logic và hàng đợi tuần tự trên máy chủ trực tuyến:} Toàn bộ khối logic trò chơi C\# thuần được dùng lại trực tiếp trên máy chủ chuyên dụng. Mỗi phòng đấu xử lý các yêu cầu từ người chơi qua một hàng đợi tuần tự kết hợp bộ định tuyến bản tin JSON, giúp loại bỏ xung đột khi hai bên thao tác đồng thời và bảo đảm kết quả bàn cờ hoàn toàn thống nhất.
 \end{itemize}
 
-\subsection{Cơ sở lý thuyết và đánh giá giải pháp Networking}
-\subsubsection{So sánh các giải pháp Networking cho Unity}
-Trong giai đoạn phác thảo đề cương ban đầu, nhóm từng cân nhắc Unity Netcode for GameObjects (NGO). Tuy nhiên, khi đi vào phân tích kiến trúc cụ thể của \textit{Convergence Chess} (logic trò chơi tách rời \texttt{GameObject}, lối chơi theo lượt cần độ tin cậy tuyệt đối và không muốn phụ thuộc vào hạ tầng cấu hình Relay/Lobby phức tạp), nhóm đã khảo sát và so sánh ba giải pháp phổ biến trong hệ sinh thái Unity như Bảng \ref{tab:net_solutions}.
+\subsection{Cơ sở lý thuyết và đánh giá giải pháp mạng trực tuyến}
+\subsubsection{So sánh các giải pháp mạng cho trò chơi chiến thuật theo lượt}
+Trong quá trình khảo sát, nhóm đã xem xét bốn hướng tiếp cận chính để triển khai chế độ đối kháng trực tuyến cho \textit{Convergence Chess}: ba thư viện mạng phổ biến trong hệ sinh thái Unity (Unity Netcode for GameObjects -- NGO, Mirror Networking và Photon Fusion 2 \cite{photon_fusion}) và hướng tự xây dựng máy chủ chuyên dụng bằng ASP.NET Core giao tiếp qua giao thức WebSockets chuẩn \cite{aspnet_websockets, rfc6455} kết hợp dịch vụ hạ tầng Supabase \cite{supabase} và Render \cite{render}. Bảng \ref{tab:net_solutions} đối chiếu bốn phương án theo các tiêu chí kiến trúc, khả năng chống gian lận, mức độ phù hợp với lõi logic tách rời đồ họa và khả năng tích hợp hệ sinh thái tài khoản.
 
 \begin{table}[H]
     \centering
-    \caption{So sánh các giải pháp Networking cho game chiến thuật theo lượt trên Unity}
+    \footnotesize
+    \caption{So sánh các giải pháp mạng trực tuyến cho game chiến thuật theo lượt trên Unity}
     \label{tab:net_solutions}
-    \begin{tabularx}{\textwidth}{|L{2.5cm}|Y|Y|Y|}
+    \begin{tabularx}{\textwidth}{|L{2.2cm}|Y|Y|Y|Y|}
         \hline
-        \textbf{Tiêu chí} & \textbf{Unity NGO} & \textbf{Mirror Networking} & \textbf{Photon Fusion 2} \\
+        \textbf{Tiêu chí} & \textbf{Unity NGO} & \textbf{Mirror Networking} & \textbf{Photon Fusion 2} & \textbf{Máy chủ chuyên dụng (ASP.NET Core + WebSockets)} \\
         \hline
-        Hạ tầng kết nối & Cần tích hợp thêm Unity Lobby và Unity Relay để vượt NAT & Tự quản lý máy chủ hoặc dùng Transport trung gian (KCP/Telepathy) & Tích hợp sẵn Photon Cloud toàn cầu, chọn Region trực tiếp, không cần dựng server riêng \\
+        Hạ tầng và triển khai & Cần kết hợp thêm dịch vụ sảnh chờ và chuyển tiếp trung gian của Unity để vượt tường lửa & Tự quản lý máy chủ hoặc dùng giao thức truyền tải trung gian & Tích hợp sẵn cụm máy chủ đám mây toàn cầu; chế độ máy chủ riêng vẫn cần đóng gói bản chạy Unity không giao diện & Đóng gói gọn nhẹ bằng Docker, triển khai trên Render hoặc bất kỳ máy chủ đám mây nào; không bị khóa vào nền tảng đóng \\
         \hline
-        Mức độ phụ thuộc GameObject & Mạnh (yêu cầu gắn \texttt{NetworkObject} và \texttt{NetworkBehaviour}) & Mạnh (yêu cầu \texttt{NetworkIdentity} trên các đối tượng đồng bộ) & Hỗ trợ cả \texttt{NetworkObject} lẫn truyền luồng byte thuần qua \texttt{SendReliableDataToPlayer} \\
+        Tương thích lõi C\# tách đồ họa & Gắn chặt với hệ thống đối tượng 3D của Unity & Gắn chặt với các thành phần đối tượng mạng của Unity & Hỗ trợ cả đồng bộ đối tượng mạng lẫn truyền luồng dữ liệu tin cậy, nhưng chế độ chia sẻ phòng vẫn chạy luật ở máy khách & Tái sử dụng trực tiếp toàn bộ khối logic C\# thuần không phụ thuộc Unity ngay trên máy chủ ASP.NET Core \\
         \hline
-        Phù hợp với Core tách đồ họa & Khó tách rời nếu dùng đồng bộ đối tượng & Cần tự xây lớp cầu nối & Rất cao nhờ cơ chế \texttt{ReliableData} gửi trực tiếp struct/byte payload \\
+        Thẩm quyền và chống gian lận & Phụ thuộc mô hình máy chủ chủ phòng hoặc bản chạy Unity riêng & Tốt nếu tự vận hành máy chủ Unity không giao diện & Chế độ chia sẻ phòng khó chống gian lận; chế độ máy chủ riêng tốn tài nguyên cho bản Unity không giao diện & Giữ toàn quyền kiểm định đội hình, nước đi, đồng hồ lượt, kết quả ván và tính điểm Elo ngay trên máy chủ \\
         \hline
-        Chi phí giai đoạn phát triển & Miễn phí theo hạn mức Unity Gaming Services & Mã nguồn mở miễn phí (tự tốn chi phí thuê VPS/Server) & Miễn phí gói phát triển lên đến 20 CCU trên Photon Cloud \\
+        Tài khoản, CSDL và mở rộng & Cần tự tích hợp thêm dịch vụ lưu trữ bên ngoài & Cần tự xây dựng toàn bộ hệ thống tài khoản và cơ sở dữ liệu & Không tích hợp sẵn xác thực tài khoản, cơ sở dữ liệu hay ghép trận theo Elo; giới hạn $20$ người dùng đồng thời ở gói miễn phí & Kết hợp trực tiếp với Supabase (đăng nhập OAuth 2.0, PostgreSQL lưu hồ sơ và trận đấu, lưu ảnh đại diện) \\
         \hline
     \end{tabularx}
 \end{table}
 
-\textbf{Kết luận lựa chọn giai đoạn 1:} Nhóm quyết định chuyển từ Unity NGO sang \textbf{Photon Fusion 2} \cite{photon_fusion} (chạy thống nhất ở mô hình \texttt{GameMode.Shared} trên Photon Cloud, trong đó máy chủ phòng là Shared Mode Master Client) và đặc biệt chọn cơ chế truyền luồng dữ liệu tin cậy \textbf{Fusion Reliable Data Stream} thay cho đồng bộ trạng thái quân cờ bằng \texttt{Fusion Network Object}. Lựa chọn này giải quyết đồng thời hai yêu cầu sống còn: (i) cho phép triển khai nhanh chế độ PvP Online đa khu vực mà không phải vận hành máy chủ riêng ở giai đoạn DACN; và (ii) bảo toàn kiến trúc Decoupled Core vì các quân cờ trên bàn không bị biến thành \texttt{NetworkObject}. Số liệu đo đạc thực nghiệm so sánh trực tiếp giữa \texttt{Fusion Network Object} và \texttt{Fusion Reliable Data} sẽ được trình bày chi tiết tại Chương 5 và Chương 6.
+\textbf{Lộ trình khảo sát và quyết định lựa chọn kiến trúc:} Ở chặng đầu của Giai đoạn 1, nhóm từng triển khai bản thử nghiệm đối chứng trên \textbf{Photon Fusion 2} \cite{photon_fusion} ở chế độ chia sẻ phòng nhằm đo đạc hai cơ chế là đồng bộ đối tượng mạng và truyền luồng dữ liệu tin cậy. Thực nghiệm cho thấy mỗi cơ chế trên Photon đều có đánh đổi lớn: đồng bộ đối tượng mạng đạt độ trễ và độ ổn định khá tốt (trung bình $194{,}60$ mili-giây, biến động $5{,}89$ mili-giây) nhưng buộc gắn thành phần mạng lên đối tượng đồ họa và vẫn vượt ngưỡng phản hồi dưới $150$ mili-giây; trong khi đó luồng dữ liệu tin cậy rất tiết kiệm dung lượng ($70$ bytes cho $10$ lần thăm dò) nhưng độ trễ và biến động lại quá lớn (trung bình $728{,}80$ mili-giây, biến động $271{,}11$ mili-giây). Quan trọng hơn, mô hình chia sẻ phòng để máy khách tự chạy luật chơi nên khó chống gian lận, còn nếu chuyển sang chế độ máy chủ chuyên dụng của Photon thì vẫn phải đóng gói và vận hành bản chạy Unity không giao diện (Unity Headless) nặng nề kèm giới hạn $20$ người dùng đồng thời ở gói miễn phí, đồng thời vẫn thiếu hệ thống tài khoản, cơ sở dữ liệu và kết nối lại trọn vẹn.
+
+Từ đánh giá đó, nhóm tận dụng trực tiếp ưu thế lớn nhất của kiến trúc tách rời đồ họa: vì toàn bộ khối logic trò chơi đã viết bằng C\# thuần không phụ thuộc Unity, nhóm chuyển sang kiến trúc \textbf{máy chủ chuyên dụng giữ toàn quyền xử lý (authoritative server)} viết bằng \textbf{ASP.NET Core (.NET 10)} \cite{aspnet_websockets}, giao tiếp thời gian thực qua \textbf{WebSockets thuần} \cite{rfc6455}, triển khai bằng container Docker trên \textbf{Render} \cite{render} và tích hợp trọn gói xác thực, cơ sở dữ liệu, lưu trữ ảnh đại diện trên \textbf{Supabase} \cite{supabase}. Chi tiết thiết kế và bảng số liệu đo đối chiếu giữa cả ba phương án sẽ được trình bày ở Chương 5 và Chương 6.
 
 \subsection{Cơ sở lý thuyết và khảo sát các hướng tiếp cận trí tuệ nhân tạo}
 Mặc dù bàn cờ $6 \times 6$ của \textit{Convergence Chess} nhỏ hơn bàn cờ vua $8 \times 8$, độ phức tạp rẽ nhánh lại rất lớn do sự kết hợp của 9 kỹ năng nội tại trên mỗi quân cờ, điểm hành động AP (chi phí tiêu hao thay đổi theo khoảng cách di chuyển), cơ chế hợp thể (ghép hai quân thành một quân mới mạnh hơn) và chuỗi đòn bồi Surge (tấn công liên tiếp trong cùng một lượt).

@@ -68,13 +68,18 @@ Từ Bảng \ref{tab:ai_benchmark_full}, Bảng \ref{tab:ai_depth_compare} và H
     \item \textbf{LLM Bot đạt hiệu quả cao trên mỗi đơn vị thời gian:} LLM Bot với $4$ mô-đun thắng $42{,}00\%$ và thua $24{,}00\%$ trước Minimax độ sâu 4 chỉ với khoảng $13$ mili-giây mỗi nước, trong khi tri thức đánh giá nằm ở dạng luật đọc hiểu được. Khi đấu trực tiếp với cấu hình Minimax kết hợp Residual NNUE thế hệ 8 ở cùng độ sâu 4 ($100$ trận), LLM Bot thắng $31{,}00\%$, hòa $23{,}00\%$ và thua $46{,}00\%$, cho thấy Residual NNUE thế hệ 8 nhỉnh hơn về sức mạnh cờ nhưng đổi lại LLM Bot phản hồi nhanh hơn gấp hơn $13$ lần ($16$ mili-giây so với $214$ mili-giây mỗi nước). Riêng cặp đối đầu trực tiếp giữa LLM Bot và Hybrid Bot đầy đủ (có mạng chính sách) vẫn nằm trong kế hoạch Giai đoạn 2.
 \end{enumerate}
 
-\subsection{Đánh giá thực nghiệm hệ thống Multiplayer (Photon Fusion)}
-Hình \ref{fig:chart_net_bench} trực quan hóa sự đánh đổi giữa băng thông và độ trễ từ phép đo 10 lần thăm dò trên Photon Fusion. Giao thức nhị phân tùy biến \texttt{OnlineDataBroadcastNetwork} trên kênh \texttt{Fusion Reliable Data} cắt giảm \textbf{78.1\%} tổng lưu lượng truyền tải (chỉ $70$ bytes so với $320$ bytes của \texttt{NetworkObject}) trong khi giữ tách biệt hoàn toàn với Core Domain. Các kịch bản kiểm thử đồng bộ giữa 2 máy khách và Khán giả (Spectator) đã xác nhận đồng bộ chính xác tên người chơi, danh sách slot, đội hình (\texttt{SquadData}), trạng thái sẵn sàng, hạt giống vật cản trung tuyến và luồng nước đi 4 bytes.
+\subsection{Đánh giá thực nghiệm hệ thống nhiều người chơi trực tuyến}
+Hình \ref{fig:chart_net_bench} trực quan hóa kết quả đối chiếu giữa ba phương án mạng đã thử nghiệm (dựa trên dữ liệu tại Bảng \ref{tab:network_bench_summary}, đo qua $10$ lần gửi gói thăm dò phản hồi khi máy chủ đã sẵn sàng hoạt động). Từ số liệu thực nghiệm và quá trình kiểm thử chức năng, nhóm rút ra ba nhận xét chính:
+\begin{enumerate}
+    \item \textbf{Độ trễ và độ ổn định vượt trội của máy chủ chuyên dụng WebSockets:} Phương án máy chủ ASP.NET Core trên Render đạt độ trễ khứ hồi trung bình \textbf{$75{,}80$ mili-giây} và biến động độ trễ chỉ \textbf{$4{,}78$ mili-giây}, phản hồi nhanh gấp \textbf{$2{,}57$ lần} so với đồng bộ đối tượng trên Photon Fusion ($194{,}60$ mili-giây; biến động $5{,}89$ mili-giây) và nhanh gấp \textbf{$9{,}61$ lần} so với luồng dữ liệu tin cậy trên Photon Fusion ($728{,}80$ mili-giây; biến động $271{,}11$ mili-giây), đáp ứng tốt yêu cầu dưới $150$ mili-giây của NFR-03.
+    \item \textbf{Đánh đổi hợp lý về dung lượng bản tin JSON:} Tổng dung lượng cho $10$ lần thăm dò trên WebSockets đạt $1{.}472$ bytes (trung bình khoảng $147$ bytes/lần), lớn hơn mức $320$ bytes và $70$ bytes của hai cơ chế Photon do sử dụng khung văn bản JSON có tên trường tường minh giúp dễ mở rộng và gỡ lỗi. Với trò chơi cờ chiến thuật theo lượt có tần suất gửi lệnh thấp, chi phí vài kilobyte mỗi ván đấu là rất nhỏ so với lợi ích giữ toàn quyền kiểm định luật chơi phía máy chủ và tích hợp trọn gói tài khoản, ghép trận Elo, lưu trữ kết quả trên Supabase.
+    \item \textbf{Kiểm chứng luồng chức năng và ghi nhận giới hạn thực nghiệm:} Các kịch bản kiểm thử giữa hai máy khách và khán giả đã xác nhận hoạt động ổn định cho đăng nhập OAuth 2.0, tạo/vào phòng mã $6$ ký tự, ghép trận tự động theo điểm Elo, kiểm định đội hình $12$ điểm và thực thi nước đi trên máy chủ thẩm quyền, khán giả vào giữa trận, xử lý hết giờ $60$ giây, đầu hàng, kết nối lại trong $60$ giây và trò chuyện tách riêng kênh khán giả. Hai hạn chế thực nghiệm được ghi nhận trung thực là độ trễ khởi động nguội $30$--$60$ giây sau $15$ phút nhàn rỗi trên gói miễn phí Render, và kích thước mẫu đo mạng hiện mới dừng ở mức thăm dò sơ bộ ($n = 10$ gói phản hồi nhẹ) nên cần mở rộng đo trên nước đi thực tế với số mẫu lớn hơn cùng kịch bản mô phỏng rớt gói $5\%$--$10\%$ ở Giai đoạn 2.
+\end{enumerate}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{Diagrams/images/chart_network_benchmark.png}
-    \caption{So sánh định lượng băng thông tiêu thụ và Average RTT giữa hai cơ chế Photon Fusion}
+    \caption{So sánh định lượng độ trễ trung bình, biến động độ trễ và tổng dung lượng truyền tải giữa ba phương án mạng (Photon Fusion Network Object, Photon Fusion Reliable Data và Máy chủ chuyên dụng WebSockets trên Render)}
     \label{fig:chart_net_bench}
 \end{figure}
 
@@ -130,14 +135,14 @@ Bên cạnh các kết quả định lượng về AI, mạng và Smart Customiz
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
-    \caption{Giao diện sảnh chờ PvP Online cho phép chọn khu vực Photon và tạo hoặc vào phòng}
+    \caption{Giao diện sảnh chờ trực tuyến hỗ trợ chọn chế độ đấu thường, đấu hạng hoặc tạo và vào phòng tùy chỉnh bằng mã phòng}
     \label{fig:ui_lobby_custom}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
-    \caption{Giao diện phòng chờ trực tuyến hiển thị mã phòng và trạng thái Sẵn sàng}
+    \caption{Giao diện phòng chờ trực tuyến hiển thị mã phòng $6$ ký tự, thành viên và trạng thái Sẵn sàng}
     \label{fig:ui_lobby_placeholder}
 \end{figure}
 

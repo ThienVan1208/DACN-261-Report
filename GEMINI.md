@@ -2,12 +2,22 @@
 
 - Workspace này là dự án báo cáo cho dự án Convergence Chess của ConvergenceChess.
 - Mọi nội dung trao đổi, phân tích, biên soạn và chỉnh sửa trong phạm vi workspace này phải tuân theo ngữ cảnh đây là báo cáo của dự án Convergence Chess thuộc ConvergenceChess.
-- **Bắt buộc đọc đồng thời cả quy tắc dự án và quy tắc báo cáo:** Trước mọi thao tác rà soát, soạn mẫu, chỉnh sửa văn bản hoặc cập nhật sơ đồ, Agent BẮT BUỘC đọc đầy đủ cả tệp này (`E:\School\4thYear\Semester 1\DACN\Report\GEMINI.md`) lẫn quy tắc và bộ nhớ của workspace mã nguồn (`d:\Unity\Projects\ConvergenceChess\GEMINI.md`, `d:\Unity\Projects\ConvergenceChess\MEMORY.md`), đồng thời đối chiếu thuật ngữ đang dùng thực tế trong các chương báo cáo để tránh sai lệch.
+- **Bắt buộc đọc đồng thời cả quy tắc dự án và quy tắc báo cáo:** Trước mọi thao tác rà soát, soạn mẫu, chỉnh sửa văn bản hoặc cập nhật sơ đồ, Agent BẮT BUỘC đọc đầy đủ tệp quy tắc này (`GEMINI.md` ở thư mục gốc của workspace báo cáo) lẫn quy tắc và bộ nhớ của workspace mã nguồn (nếu có trên máy, ví dụ `GEMINI.md` và `MEMORY.md` của dự án Unity ConvergenceChess), đồng thời đối chiếu thuật ngữ đang dùng thực tế trong các chương báo cáo để tránh sai lệch.
+
+## Quy trình bắt buộc trước mọi chỉnh sửa (Kế hoạch trong `plans/`)
+
+- Từ nay trở đi, trước **mọi** thao tác chỉnh sửa tệp trong workspace (bao gồm nội dung LaTeX, sơ đồ, tài liệu hoặc tệp cấu hình), Agent **BẮT BUỘC** phải viết trước một bản kế hoạch chi tiết lưu vào thư mục `plans/` (ví dụ: `plans/YYYY-MM-DD_<mo-ta-ngan>.md`).
+- Mỗi tệp kế hoạch trong `plans/` phải trình bày rõ:
+  1. Mục tiêu và phạm vi chỉnh sửa (xác nhận nằm trong phạm vi phụ trách của **Nhật Đăng**).
+  2. Danh sách các tệp và mục cụ thể sẽ thay đổi.
+  3. Nội dung thay đổi dự kiến và lý do kỹ thuật/báo cáo.
+  4. Kiểm tra tác động sang các phần khác (đảm bảo không xâm phạm phần của Thiên Văn) và cách kiểm chứng sau khi sửa.
+- **Chờ duyệt trước khi sửa:** Sau khi ghi tệp kế hoạch vào `plans/`, Agent **BẮT BUỘC dừng lại, báo cho người dùng (Nhật Đăng) xem xét và chờ xác nhận duyệt** rồi mới được phép chỉnh sửa các tệp đích. Tuyệt đối không tự ý thực hiện chỉnh sửa khi kế hoạch chưa được duyệt.
 
 ## Phân biệt báo cáo đồ án và tài liệu mã nguồn (codebase document)
 
 - Đây là **báo cáo đồ án**, tuyệt đối không viết theo văn phong tài liệu kỹ thuật mã nguồn (codebase document).
-- Ngoại trừ các phần liên quan đến Multiplayer được giữ nguyên theo yêu cầu hiện hành, nghiêm cấm đưa các yếu tố đặc thù của tài liệu mã nguồn vào nội dung báo cáo:
+- Áp dụng thống nhất cho toàn bộ các phần thuộc phạm vi chỉnh sửa (bao gồm cả **Multiplayer** và **View Layer**), nghiêm cấm đưa các yếu tố đặc thù của tài liệu mã nguồn vào nội dung báo cáo:
   - Không ghi đường dẫn thư mục, tên tệp mã nguồn/cấu hình, tên lớp, tên hàm, tên biến, tên khóa/cờ cấu hình hay mã checkpoint nội bộ.
   - Không dùng tiếng lóng phát triển phần mềm (ví dụ: codebase, repo, HEAD, fallback, race condition, comment đóng băng, Inspector...).
   - Không nhồi nhét thuật ngữ kỹ thuật tiếng Anh dày đặc; mọi khái niệm kiến trúc, thuật toán và xử lý phải được trình bày bằng văn phong báo cáo tiếng Việt mạch lạc, dễ hiểu. Chỉ giữ tên riêng công nghệ hoặc tên ngắn gọn của phương pháp khoa học cần trích dẫn, kèm diễn giải tiếng Việt rõ nghĩa.
@@ -30,10 +40,13 @@
 - Phần thực nghiệm AI trình bày theo khung nghiên cứu cắt bỏ từng thành phần (mạng chính sách thuần, Minimax, Minimax kết hợp Residual NNUE, Hybrid Bot, LLM Bot), trong đó mạng tự quyết định nước đi và Minimax thuần là các mốc đối chứng truyền thống.
 - Số liệu thực nghiệm phải lấy từ kết quả đo thực tế, ghi rõ số trận và khoảng tin cậy; không khẳng định vượt trội khi số liệu không chứng minh được (ví dụ không nêu LLM Bot hay Hybrid Bot mạnh hơn nhau khi chưa đối đầu trực tiếp).
 
-## Phạm vi phụ trách và vùng bất khả xâm phạm (Multiplayer)
+## Phạm vi phụ trách và vùng bất khả xâm phạm (Core, AI và Smart Customization)
 
-- Người dùng **Thiên Văn** chỉ phụ trách các phần ngoài Multiplayer của dự án và báo cáo.
-- Tuyệt đối không chỉnh sửa, viết lại hoặc can thiệp vào bất kỳ tệp, mục hay đoạn nội dung nào liên quan đến **Multiplayer** (bao gồm `Content/Multiplayer/main.tex` và toàn bộ các mục/đoạn Multiplayer trong các chương khác) trừ khi có mệnh lệnh ngoại lệ rõ ràng từ người dùng.
+- Người dùng hiện tại là **Trần Nhật Đăng**, chủ trì và phụ trách chỉnh sửa các phần liên quan đến **Multiplayer** và **View Layer** của dự án và báo cáo (theo bảng phân công thành viên), bao gồm:
+  - `Content/Multiplayer/main.tex` và toàn bộ các mục/đoạn nội dung liên quan đến **Multiplayer** trong các chương khác.
+  - `Content/View Layer/main.tex` và toàn bộ các mục/đoạn nội dung liên quan đến **View Layer** (tầng hiển thị 3D, hoạt họa, UI, hiệu ứng hình ảnh, âm thanh, bối cảnh 3D và chế độ đấu hai người cùng máy) trong các chương khác.
+  - Các sơ đồ thuộc phạm vi Multiplayer và View Layer: `04_class_network`, `05_class_view_ui`, `06_seq_pvp_online_lobby`, `07_seq_pvp_online_move`.
+- **Vùng bất khả xâm phạm (phần phụ trách của Nguyễn Thiên Văn):** Tuyệt đối không chỉnh sửa, viết lại hoặc can thiệp vào bất kỳ tệp, mục, đoạn nội dung hay sơ đồ nào thuộc các phân hệ **Core / Logic trò chơi**, **AI (Agent bot)** và **Smart Customization** (bao gồm `Content/Core và AI/main.tex`, toàn bộ các mục/đoạn Core, AI, Smart Customization trong các chương khác và các sơ đồ `01`, `02`, `03`, `08`, `09`, `10`, `11`, `11a`, `11b`) trừ khi có mệnh lệnh ngoại lệ rõ ràng từ người dùng.
 
 ## Định hướng thương mại hóa cho phân hệ Smart Customization (SC)
 
@@ -44,7 +57,9 @@
 
 ## Nguồn sơ đồ hệ thống (Draw.io)
 
-- Toàn bộ 7 sơ đồ ngoài Multiplayer (`01`, `02`, `03`, `05`, `08`, `09`, `10`) không dùng PlantUML Smetana mà quản lý đồng bộ bằng tệp Draw.io tọa độ tường minh (trong `Diagrams/drawio/`) và ảnh PNG 300 DPI (trong `Diagrams/images/`). Ba sơ đồ Multiplayer (`04_class_network`, `06_seq_pvp_online_lobby`, `07_seq_pvp_online_move`) giữ nguyên bất khả xâm phạm.
-- **Link Draw.io gộp 7 tab (1 link duy nhất):** `https://app.diagrams.net/#G18V4LbjHrrtQ45j0OelKueFXmrkUPrJsk`
-- **Link Google Drive (`ngvan12082005@gmail.com`):** `https://drive.google.com/file/d/18V4LbjHrrtQ45j0OelKueFXmrkUPrJsk/view?usp=drivesdk` (File ID: `18V4LbjHrrtQ45j0OelKueFXmrkUPrJsk`).
-- **Tệp gộp cục bộ:** `Diagrams/drawio/ConvergenceChess_All_Diagrams.drawio`. Khi cần cập nhật sơ đồ về sau, sửa tệp `.drawio` tương ứng, xuất lại `.png` vào `Diagrams/images/`, cập nhật lại tệp gộp và dùng `gdrive mutate update 18V4LbjHrrtQ45j0OelKueFXmrkUPrJsk <path>` để giữ nguyên đường link Draw.io cố định.
+- Các sơ đồ thuộc phạm vi chỉnh sửa của **Nhật Đăng** gồm `04_class_network`, `05_class_view_ui`, `06_seq_pvp_online_lobby`, `07_seq_pvp_online_move`, được quản lý bằng tệp Draw.io trong `Diagrams/drawio/` và ảnh PNG 300 DPI trong `Diagrams/images/`. Khi cần cập nhật sơ đồ thuộc phạm vi này, sửa tệp `.drawio` tương ứng và xuất lại `.png` vào `Diagrams/images/`.
+- Các sơ đồ thuộc phạm vi của Thiên Văn (`01`, `02`, `03`, `08`, `09`, `10`, `11`, `11a`, `11b`) giữ nguyên bất khả xâm phạm trừ khi có yêu cầu ngoại lệ rõ ràng.
+- Thông tin tham khảo tệp gộp Draw.io hiện có (tài khoản Google Drive của Thiên Văn — `ngvan12082005@gmail.com`):
+  - **Link Draw.io gộp:** `https://app.diagrams.net/#G18V4LbjHrrtQ45j0OelKueFXmrkUPrJsk`
+  - **Link Google Drive:** `https://drive.google.com/file/d/18V4LbjHrrtQ45j0OelKueFXmrkUPrJsk/view?usp=drivesdk` (File ID: `18V4LbjHrrtQ45j0OelKueFXmrkUPrJsk`).
+  - **Tệp gộp cục bộ:** `Diagrams/drawio/ConvergenceChess_All_Diagrams.drawio`.

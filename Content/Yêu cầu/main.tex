@@ -27,9 +27,9 @@ Bảng \ref{tab:user_stories} tổng hợp các User Story cốt lõi làm đầ
         \hline
         US-05 & Người chơi & Tôi muốn đấu PvP Offline với bạn bè trên cùng một máy và bàn cờ tự xoay góc nhìn sau mỗi lượt chơi. & Trung bình \\
         \hline
-        US-06 & Người chơi & Tôi muốn chọn khu vực máy chủ (Region), tạo phòng Online bằng mã phòng, đồng bộ đội hình với đối thủ và thi đấu trực tuyến ổn định. & Cao \\
+        US-06 & Người chơi & Tôi muốn đăng nhập tài khoản, tạo hoặc vào phòng bằng mã $6$ ký tự hay ghép trận tự động theo trình độ (đấu thường và đấu hạng), xác nhận đội hình vào trận và thi đấu trực tuyến ổn định kể cả khi tạm rớt mạng. & Cao \\
         \hline
-        US-07 & Khán giả & Tôi muốn tham gia phòng Online ở vị trí Spectator để theo dõi diễn biến từng nước đi theo thời gian thực mà không làm ảnh hưởng đến trận đấu. & Trung bình \\
+        US-07 & Khán giả & Tôi muốn tham gia phòng trực tuyến ở vai trò khán giả (kể cả khi ván đấu đang diễn ra) để theo dõi trực tiếp từng nước đi và trò chuyện riêng mà không ảnh hưởng đến trận đấu. & Trung bình \\
         \hline
         US-08 & Người chơi & Tôi muốn tải lên ảnh chân dung 2D tại màn hình tùy biến nhân vật để hệ thống tự tái tạo hình học khuôn mặt, màu da, màu mắt và cho phép thay đổi kiểu tóc 3D. & Trung bình \\
         \hline
@@ -56,8 +56,8 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
 \subsubsection{Nhóm chức năng nhiều người chơi (PvP Offline và PvP Online)}
 \begin{itemize}
     \item \textbf{FR-07 (Chế độ PvP Offline):} Hai người chơi thao tác luân phiên trên cùng thiết bị, hỗ trợ nạp đội hình độc lập cho từng bên và tự động xoay bàn cờ $180^\circ$ sau mỗi lượt.
-    \item \textbf{FR-08 (Quản lý phòng Online và phân vai):} Cho phép chọn khu vực máy chủ Photon, nhập mã phòng để tạo hoặc tham gia phiên chơi (\texttt{GameMode.Shared}), đổi vị trí giữa 3 vai trò (Trắng, Đen, Khán giả), đồng bộ tên người chơi, trạng thái sẵn sàng và đội hình hai bên.
-    \item \textbf{FR-09 (Đồng bộ trận đấu Online):} Khi trận bắt đầu, máy chủ phòng (Host -- Shared Mode Master Client) phát tán đồng bộ giá trị khởi tạo ngẫu nhiên (seed) cho vật cản và đội hình (\texttt{MSG\_MATCH\_INIT}); trong trận, mọi lệnh di chuyển và bỏ lượt được truyền tin cậy dưới dạng gói nhị phân cố định 4 bytes (\texttt{MSG\_MOVE}) kèm bộ đếm thời gian lượt đi \texttt{OnlineTurnTimer} (60 giây/lượt; luồng tự động xử lý khi hết giờ \texttt{OnTimerExpired} và nút đầu hàng sẽ tích hợp hoàn chỉnh ở Giai đoạn 2).
+    \item \textbf{FR-08 (Xác thực, phòng chơi trực tuyến và ghép trận tự động):} Hỗ trợ đăng nhập tài khoản qua Google hoặc Facebook, quản lý hồ sơ và ảnh đại diện người chơi. Hệ thống cho phép tạo phòng tùy chỉnh bằng mã $6$ ký tự (chủ phòng cầm Trắng, người vào sau cầm Đen), tham gia làm khán giả (kể cả giữa trận), hoặc vào hàng đợi ghép trận tự động cho chế độ đấu thường và đấu hạng dựa trên điểm Elo lưu trên máy chủ.
+    \item \textbf{FR-09 (Đồng bộ trận đấu trên máy chủ thẩm quyền và xử lý sự cố mạng):} Khi cả hai người chơi sẵn sàng, máy chủ chuyên dụng trực tiếp kiểm định đội hình $12$ điểm, sinh vật cản ngẫu nhiên và khởi tạo bàn cờ. Trong trận, mọi nước đi đều do máy chủ kiểm tra đúng lượt, thẩm định luật chơi rồi phát tán chuỗi sự kiện kèm bản sao trạng thái đầy đủ của bàn cờ cho người chơi và khán giả. Hệ thống tích hợp bộ đếm $60$ giây mỗi lượt (tự động bỏ lượt hoặc xử thua khi hết giờ), đầu hàng chủ động, trò chuyện trong phòng tách riêng kênh khán giả và cơ chế tạm dừng chờ kết nối lại $60$ giây khi một bên rớt mạng.
 \end{itemize}
 
 \subsubsection{Nhóm chức năng tầng hiển thị, giao diện và âm thanh}
@@ -80,7 +80,7 @@ Các yêu cầu chức năng được phân tách thành năm nhóm lớn tươn
         \item Thời gian phản hồi trung bình của tác nhân AI trong trận đấu thực tế dưới $3$ giây mỗi nước đi.
         \item Chế độ mô phỏng không hiển thị đồ họa cho phép chạy hàng trăm ván đấu trong vài chục giây mà không gây rò rỉ bộ nhớ.
     \end{itemize}
-    \item \textbf{NFR-03 (Hiệu quả băng thông mạng -- Network Efficiency):} Tối ưu kích thước gói tin đồng bộ nước đi xuống mức tối thiểu (dưới $100$ bytes cho chuỗi 10 lần thăm dò) để bảo đảm tính ổn định kể cả trên đường truyền mạng thông thường.
+    \item \textbf{NFR-03 (Hiệu năng và độ tin cậy mạng trực tuyến):} Khi máy chủ ở trạng thái hoạt động sẵn sàng, kết nối thời gian thực cần đạt độ trễ khứ hồi trung bình dưới $150$ mili-giây và biến động độ trễ dưới $20$ mili-giây. Mỗi bản tin trao đổi giữ dung lượng nhỏ gọn (ở mức vài trăm byte đến vài kilobyte) để hoạt động ổn định trên đường truyền phổ thông, đồng thời toàn bộ luật chơi và tính điểm phải được kiểm soát ở phía máy chủ nhằm ngăn gian lận và lệch trạng thái.
     \item \textbf{NFR-04 (Thời gian xử lý tùy biến nhân vật 3D):} Toàn bộ quy trình phân tích ảnh chân dung 2D, tái tạo hình khối khuôn mặt và xử lý kết cấu da trên máy tính cục bộ cần hoàn tất trong vài giây (dưới $10$ giây mỗi ảnh) để người chơi xem trước thuận tiện ngay trong ứng dụng.
 \end{itemize}
 
