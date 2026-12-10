@@ -3,9 +3,9 @@
 Từ phân tích bài toán kiến trúc tách biệt logic và hiển thị ở Mục 3.2, tầng hiển thị của \textit{Convergence Chess} được xây dựng theo nguyên tắc \textbf{thụ động theo sự kiện}: hoàn toàn không tự tính toán luật di chuyển hay trừ điểm hành động, mà chỉ tiếp nhận từng chuỗi sự kiện từ khối logic cốt lõi để diễn hoạt hình ảnh 3D, phát âm thanh và cập nhật giao diện người dùng.
 
 \subsubsection{Thiết kế hàng đợi diễn hoạt bất đồng bộ}
-Để chuỗi hệ quả nhiều bước trong một nước đi (như di chuyển, hợp thể, vỡ khiên hộ mệnh, tiêu diệt quân và cập nhật AP) diễn ra đúng trình tự nhân quả mà không làm gián đoạn phần xử lý logic, tầng hiển thị sử dụng cơ chế hàng đợi diễn hoạt gồm hai lớp:
+Để chuỗi hệ quả nhiều bước trong một nước đi (như di chuyển, hợp thể, vỡ khiên hộ mệnh, tiêu diệt quân và cập nhật AP) diễn ra đúng trình tự mà không làm gián đoạn phần xử lý logic, tầng hiển thị sử dụng cơ chế hàng đợi diễn hoạt gồm hai lớp:
 \begin{itemize}
-    \item \textbf{Bộ điều phối hàng đợi sự kiện:} Tiếp nhận từng chuỗi sự kiện từ phần logic trò chơi và cho phát tuần tự theo cơ chế bất đồng bộ (kèm cơ chế tự hủy an toàn khi người chơi thoát trận hoặc chuyển màn chơi). Giai đoạn 1 đã hoàn thiện diễn hoạt cho $10$ loại sự kiện gồm: khởi tạo trận đấu, di chuyển quân, vỡ khiên hộ mệnh, tiêu diệt quân, hợp thể quân, bỏ lượt, phong cấp Tốt (kèm hiệu ứng riêng), tiêu hao AP, chuyển lượt và kết thúc trận đấu; riêng sự kiện kích hoạt đòn bồi Surge chưa có hiệu ứng riêng và được quy hoạch bổ sung ở Giai đoạn 2.
+    \item \textbf{Bộ điều phối hàng đợi sự kiện:} Tiếp nhận từng chuỗi sự kiện từ phần logic trò chơi và cho phát tuần tự theo cơ chế bất đồng bộ (kèm cơ chế tự hủy an toàn khi người chơi thoát trận hoặc chuyển màn chơi). Giai đoạn 1 đã hoàn thiện diễn hoạt cho $10$ loại sự kiện gồm: khởi tạo trận đấu, di chuyển quân, vỡ khiên hộ mệnh, tiêu diệt quân, hợp thể quân, bỏ lượt, phong cấp Tốt (kèm hiệu ứng riêng), tiêu hao AP, chuyển lượt và kết thúc trận đấu.
     \item \textbf{Chuỗi bước diễn hoạt độc lập:} Cho phép ghép nối tuần tự hoặc chạy song song từng đơn vị hiệu ứng riêng lẻ như di chuyển quân kèm vệt chuyển động (motion trail), lao vào tấn công tạo phản hồi va chạm, phóng cận camera khi tiêu diệt quân, rung camera và xoay bàn cờ $180^\circ$ trong chế độ đấu hai người trên cùng máy.
 \end{itemize}
 

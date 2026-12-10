@@ -1,189 +1,189 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <mxfile host="app.diagrams.net" type="device">
   <diagram id="d08_state_machine" name="08. Trạng thái trận đấu và quân 3D">
-    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="910" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1140" pageHeight="910" math="0" shadow="0">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="p_match" value="Vòng đời trận đấu (Lõi luật chơi)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=38;fillColor=#F8FAFC;strokeColor=#475569;fontStyle=1;fontSize=19.5;align=left;spacingLeft=10;" vertex="1" parent="1">
-          <mxGeometry x="14" y="14" width="546" height="882" as="geometry" />
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p_match" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=38;fillColor=#F8FAFC;strokeColor=#475569;fontStyle=1;fontSize=19.5;align=left;spacingLeft=10;" value="Vòng đời trận đấu" vertex="1">
+          <mxGeometry height="882" width="546" x="14" y="14" as="geometry"/>
         </mxCell>
-        <mxCell id="m_start" value="" style="ellipse;html=1;shape=startState;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
-          <mxGeometry x="138" y="64" width="18" height="18" as="geometry" />
+        <mxCell id="m_start" parent="1" style="ellipse;html=1;shape=startState;fillColor=#1E293B;strokeColor=#1E293B;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="138" y="64" as="geometry"/>
         </mxCell>
-        <mxCell id="m_init" value="&lt;b&gt;Khởi tạo&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="78" y="146" width="138" height="52" as="geometry" />
+        <mxCell id="m_init" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Khởi tạo" vertex="1">
+          <mxGeometry height="52" width="138" x="78" y="146" as="geometry"/>
         </mxCell>
-        <mxCell id="e_1" value="Nạp đội hình 12 điểm&lt;br/&gt;+ Sinh 1–2 vật cản" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="m_start" target="m_init">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_1" edge="1" parent="1" source="m_start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="m_init" value="Nạp đội hình 12 điểm&lt;br/&gt;+ Sinh 1–2 vật cản">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="m_turn" value="Lượt chơi của một phe" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=36;fillColor=#EFF6FF;strokeColor=#3B82F6;fontStyle=1;fontSize=18.5;align=left;spacingLeft=10;" vertex="1" parent="1">
-          <mxGeometry x="24" y="266" width="366" height="616" as="geometry" />
+        <mxCell id="m_turn" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=36;fillColor=#EFF6FF;strokeColor=#3B82F6;fontStyle=1;fontSize=18.5;align=left;spacingLeft=10;" value="Lượt chơi của một phe" vertex="1">
+          <mxGeometry height="616" width="366" x="24" y="266" as="geometry"/>
         </mxCell>
-        <mxCell id="e_2" value="Khởi tạo 3 AP/bên&lt;br/&gt;(tối đa 5 AP)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="m_init" target="m_turn">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_2" edge="1" parent="1" source="m_init" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.336;entryY=0.0;entryDx=0;entryDy=0;" target="m_turn" value="Khởi tạo 3 AP/bên&lt;br/&gt;(tối đa 5 AP)">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e_3" value="Đổi lượt phe&lt;br/&gt;đối phương" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="m_turn" target="m_turn">
-          <mxGeometry relative="1" as="geometry" x="0.0">
+        <mxCell id="e_3" edge="1" parent="1" source="m_turn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=1.0;exitY=0.081;exitDx=0;exitDy=0;entryX=1.0;entryY=0.201;entryDx=0;entryDy=0;" target="m_turn" value="Đổi lượt phe&lt;br/&gt;đối phương">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="8" as="offset"/>
             <Array as="points">
-              <mxPoint x="434" y="316" />
-              <mxPoint x="434" y="390" />
-            </Array>
-            <mxPoint x="8" y="0" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="t_start" value="" style="ellipse;html=1;shape=startState;fillColor=#1D4ED8;strokeColor=#1D4ED8;" vertex="1" parent="1">
-          <mxGeometry x="104" y="312" width="16" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="t_wait" value="&lt;b&gt;Chờ nước đi&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="40" y="384" width="144" height="52" as="geometry" />
-        </mxCell>
-        <mxCell id="t_val" value="&lt;b&gt;Thẩm định&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="40" y="506" width="144" height="52" as="geometry" />
-        </mxCell>
-        <mxCell id="t_exec" value="&lt;b&gt;Thực thi&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="40" y="624" width="144" height="52" as="geometry" />
-        </mxCell>
-        <mxCell id="t_surge" value="&lt;b&gt;Đòn bồi Surge&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.4;fontStyle=1;fontSize=18.5;" vertex="1" parent="1">
-          <mxGeometry x="36" y="734" width="156" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="t_end" value="&lt;b&gt;Kết thúc lượt&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=18.5;" vertex="1" parent="1">
-          <mxGeometry x="226" y="812" width="150" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="e_4" value="Hồi +2 AP (+1 nếu có kỹ năng)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="t_start" target="t_wait">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e_5" value="Nhận lệnh&lt;br/&gt;người chơi / mạng / AI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="t_wait" target="t_val">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e_6" value="Không&lt;br/&gt;hợp lệ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="t_val" target="t_wait">
-          <mxGeometry relative="1" as="geometry" x="0.0">
-            <Array as="points">
-              <mxPoint x="256" y="532" />
-              <mxPoint x="256" y="410" />
+              <mxPoint x="434" y="316"/>
+              <mxPoint x="434" y="390"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_7" value="Hợp lệ (đủ AP, đúng luật)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="t_val" target="t_exec">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="t_start" parent="1" style="ellipse;html=1;shape=startState;fillColor=#1D4ED8;strokeColor=#1D4ED8;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="104" y="312" as="geometry"/>
         </mxCell>
-        <mxCell id="e_8" value="Vừa hợp thể&lt;br/&gt;&amp;amp; còn đủ AP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="t_exec" target="t_surge">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="t_wait" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Chờ nước đi" vertex="1">
+          <mxGeometry height="52" width="144" x="40" y="384" as="geometry"/>
         </mxCell>
-        <mxCell id="e_9" value="Tung đòn bồi /&lt;br/&gt;giữ AP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="t_surge" target="t_end">
-          <mxGeometry relative="1" as="geometry" x="-0.3">
+        <mxCell id="t_val" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Thẩm định" vertex="1">
+          <mxGeometry height="52" width="144" x="40" y="506" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_exec" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Thực thi" vertex="1">
+          <mxGeometry height="52" width="144" x="40" y="624" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_surge" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.4;fontStyle=1;fontSize=18.5;" value="Đòn bồi Surge" vertex="1">
+          <mxGeometry height="50" width="156" x="36" y="734" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_end" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=18.5;" value="Kết thúc lượt" vertex="1">
+          <mxGeometry height="50" width="150" x="226" y="812" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_4" edge="1" parent="1" source="t_start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="t_wait" value="Hồi +2 AP (+1 nếu có kỹ năng)">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_5" edge="1" parent="1" source="t_wait" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="t_val" value="Nhận lệnh&lt;br/&gt;người chơi / mạng / AI">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_6" edge="1" parent="1" source="t_val" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" target="t_wait" value="Không&lt;br/&gt;hợp lệ">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="114" y="837" />
+              <mxPoint x="256" y="532"/>
+              <mxPoint x="256" y="410"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_10" value="Di chuyển / Tấn công /&lt;br/&gt;Bỏ lượt / Hết AP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="t_exec" target="t_end">
-          <mxGeometry relative="1" as="geometry" x="-0.1">
+        <mxCell id="e_7" edge="1" parent="1" source="t_val" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="t_exec" value="Hợp lệ (đủ AP, đúng luật)">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_8" edge="1" parent="1" source="t_exec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.487;entryY=0.0;entryDx=0;entryDy=0;" target="t_surge" value="Vừa hợp thể&lt;br/&gt;và còn đủ AP">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_9" edge="1" parent="1" source="t_surge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="t_end" value="Tung đòn bồi /&lt;br/&gt;giữ AP">
+          <mxGeometry relative="1" x="-0.3" as="geometry">
             <Array as="points">
-              <mxPoint x="301" y="650" />
-            </Array>
-            <mxPoint x="10" y="-12" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="m_end" value="&lt;b&gt;Kết thúc trận&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="408" y="574" width="142" height="54" as="geometry" />
-        </mxCell>
-        <mxCell id="m_final" value="" style="ellipse;html=1;shape=endState;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
-          <mxGeometry x="468" y="724" width="22" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="e_11" value="Mất Vua / Hết nước &amp;amp;&lt;br/&gt;hết lượt bỏ / Đạt 60 lượt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="m_turn" target="m_end">
-          <mxGeometry relative="1" as="geometry" x="0.1">
-            <Array as="points">
-              <mxPoint x="479" y="480" />
+              <mxPoint x="114" y="837"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_12" value="Phát sự kiện&lt;br/&gt;kết thúc trận" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="m_end" target="m_final">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="p_piece" value="Máy trạng thái 5 pha của quân cờ 3D" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=38;fillColor=#F8FAFC;strokeColor=#475569;fontStyle=1;fontSize=19.5;align=left;spacingLeft=10;" vertex="1" parent="1">
-          <mxGeometry x="576" y="14" width="550" height="882" as="geometry" />
-        </mxCell>
-        <mxCell id="p_start" value="" style="ellipse;html=1;shape=startState;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
-          <mxGeometry x="842" y="64" width="18" height="18" as="geometry" />
-        </mxCell>
-        <mxCell id="p_idle" value="&lt;b&gt;Đứng chờ&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="770" y="142" width="162" height="56" as="geometry" />
-        </mxCell>
-        <mxCell id="e_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_start" target="p_idle">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="p_move" value="&lt;b&gt;Di chuyển&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="594" y="424" width="142" height="56" as="geometry" />
-        </mxCell>
-        <mxCell id="p_atk" value="&lt;b&gt;Tấn công&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="780" y="424" width="142" height="56" as="geometry" />
-        </mxCell>
-        <mxCell id="p_hit" value="&lt;b&gt;Bị đánh trúng&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="960" y="424" width="150" height="56" as="geometry" />
-        </mxCell>
-        <mxCell id="p_die" value="&lt;b&gt;Bị tiêu diệt&lt;/b&gt;" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.4;fontStyle=1;fontSize=19;" vertex="1" parent="1">
-          <mxGeometry x="780" y="674" width="142" height="56" as="geometry" />
-        </mxCell>
-        <mxCell id="p_final" value="" style="ellipse;html=1;shape=endState;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
-          <mxGeometry x="840" y="816" width="22" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="e_14" value="Sự kiện&lt;br/&gt;di chuyển" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_idle" target="p_move">
-          <mxGeometry relative="1" as="geometry" x="0.22">
+        <mxCell id="e_10" edge="1" parent="1" source="t_exec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1D4ED8;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="t_end" value="Di chuyển / Tấn công /&lt;br/&gt;Bỏ lượt / Hết AP">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint x="10" y="-12" as="offset"/>
             <Array as="points">
-              <mxPoint x="624" y="160" />
+              <mxPoint x="301" y="650"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_15" value="Đến ô đích" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_move" target="p_idle">
-          <mxGeometry relative="1" as="geometry" x="0.0">
+        <mxCell id="m_end" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Kết thúc trận" vertex="1">
+          <mxGeometry height="54" width="142" x="408" y="574" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_final" parent="1" style="ellipse;html=1;shape=endState;fillColor=#1E293B;strokeColor=#1E293B;" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="468" y="724" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_11" edge="1" parent="1" source="m_turn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=1.0;exitY=0.347;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="m_end" value="Mất Vua / Hết nước và &lt;br/&gt;hết lượt bỏ / Đạt 60 lượt">
+          <mxGeometry relative="1" x="0.1" as="geometry">
             <Array as="points">
-              <mxPoint x="700" y="182" />
+              <mxPoint x="479" y="480"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_16" value="Tấn công&lt;br/&gt;/ ăn quân" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_idle" target="p_atk">
-          <mxGeometry relative="1" as="geometry" x="-0.15">
-            <mxPoint x="-52" y="-10" as="offset" />
-          </mxGeometry>
+        <mxCell id="e_12" edge="1" parent="1" source="m_end" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="m_final" value="Phát sự kiện&lt;br/&gt;kết thúc trận">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e_17" value="Hoàn tất&lt;br/&gt;hoạt họa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_atk" target="p_idle">
-          <mxGeometry relative="1" as="geometry" x="0.15">
-            <mxPoint x="52" y="12" as="offset" />
-          </mxGeometry>
+        <mxCell id="p_piece" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;startSize=38;fillColor=#F8FAFC;strokeColor=#475569;fontStyle=1;fontSize=19.5;align=left;spacingLeft=10;" value="Máy trạng thái của quân cờ" vertex="1">
+          <mxGeometry height="882" width="550" x="576" y="14" as="geometry"/>
         </mxCell>
-        <mxCell id="e_18" value="Bị tấn công&lt;br/&gt;/ vỡ khiên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_idle" target="p_hit">
-          <mxGeometry relative="1" as="geometry" x="0.0">
+        <mxCell id="p_start" parent="1" style="ellipse;html=1;shape=startState;fillColor=#1E293B;strokeColor=#1E293B;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="842" y="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_idle" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Đứng chờ" vertex="1">
+          <mxGeometry height="56" width="162" x="770" y="142" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_13" edge="1" parent="1" source="p_start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="p_idle" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_move" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Di chuyển" vertex="1">
+          <mxGeometry height="56" width="142" x="594" y="424" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_atk" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Tấn công" vertex="1">
+          <mxGeometry height="56" width="142" x="780" y="424" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_hit" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Bị đánh trúng" vertex="1">
+          <mxGeometry height="56" width="150" x="960" y="424" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_die" parent="1" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.4;fontStyle=1;fontSize=19;" value="Bị tiêu diệt" vertex="1">
+          <mxGeometry height="56" width="142" x="780" y="674" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_final" parent="1" style="ellipse;html=1;shape=endState;fillColor=#1E293B;strokeColor=#1E293B;" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="840" y="816" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_14" edge="1" parent="1" source="p_idle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.0;exitY=0.321;exitDx=0;exitDy=0;entryX=0.211;entryY=0.0;entryDx=0;entryDy=0;" target="p_move" value="Sự kiện&lt;br/&gt;di chuyển">
+          <mxGeometry relative="1" x="0.22" as="geometry">
             <Array as="points">
-              <mxPoint x="992" y="182" />
+              <mxPoint x="624" y="160"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_19" value="Hết hoạt họa&lt;br/&gt;bị đánh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_hit" target="p_idle">
-          <mxGeometry relative="1" as="geometry" x="0.22">
+        <mxCell id="e_15" edge="1" parent="1" source="p_move" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.746;exitY=0.0;exitDx=0;exitDy=0;entryX=0.0;entryY=0.714;entryDx=0;entryDy=0;" target="p_idle" value="Đến ô đích">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1066" y="160" />
+              <mxPoint x="700" y="182"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_20" value="Hấp thụ (hợp thể)&lt;br/&gt;/ hạ gục trực tiếp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7F1D1D;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_idle" target="p_die">
-          <mxGeometry relative="1" as="geometry" x="0.35">
+        <mxCell id="e_16" edge="1" parent="1" source="p_idle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.37;exitY=1.0;exitDx=0;exitDy=0;entryX=0.352;entryY=0.0;entryDx=0;entryDy=0;" target="p_atk" value="Tấn công&lt;br/&gt;/ ăn quân">
+          <mxGeometry relative="1" x="-0.15" as="geometry">
+            <mxPoint x="-52" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" edge="1" parent="1" source="p_atk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.679;exitY=0.0;exitDx=0;exitDy=0;entryX=0.69;entryY=1.0;entryDx=0;entryDy=0;" target="p_idle" value="Hoàn tất&lt;br/&gt;hoạt họa">
+          <mxGeometry relative="1" x="0.15" as="geometry">
+            <mxPoint x="52" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" edge="1" parent="1" source="p_idle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=1.0;exitY=0.714;exitDx=0;exitDy=0;entryX=0.213;entryY=0.0;entryDx=0;entryDy=0;" target="p_hit" value="Bị tấn công&lt;br/&gt;/ vỡ khiên">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="782" y="224" />
-              <mxPoint x="748" y="224" />
-              <mxPoint x="748" y="702" />
+              <mxPoint x="992" y="182"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_21" value="Hạ gục&lt;br/&gt;sau đòn đánh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_hit" target="p_die">
-          <mxGeometry relative="1" as="geometry" x="-0.2">
+        <mxCell id="e_19" edge="1" parent="1" source="p_hit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.707;exitY=0.0;exitDx=0;exitDy=0;entryX=1.0;entryY=0.321;entryDx=0;entryDy=0;" target="p_idle" value="Hết hoạt họa&lt;br/&gt;bị đánh">
+          <mxGeometry relative="1" x="0.22" as="geometry">
             <Array as="points">
-              <mxPoint x="1035" y="702" />
+              <mxPoint x="1066" y="160"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_22" value="Ẩn quân 3D trên bàn cờ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;" edge="1" parent="1" source="p_die" target="p_final">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_20" edge="1" parent="1" source="p_idle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7F1D1D;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.074;exitY=1.0;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="p_die" value="Hấp thụ (hợp thể)&lt;br/&gt;/ hạ gục trực tiếp">
+          <mxGeometry relative="1" x="0.35" as="geometry">
+            <Array as="points">
+              <mxPoint x="782" y="224"/>
+              <mxPoint x="748" y="224"/>
+              <mxPoint x="748" y="702"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" edge="1" parent="1" source="p_hit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" target="p_die" value="Hạ gục&lt;br/&gt;sau đòn đánh">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <Array as="points">
+              <mxPoint x="1035" y="702"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" edge="1" parent="1" source="p_die" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15.5;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="p_final" value="Ẩn quân 3D trên bàn cờ">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
