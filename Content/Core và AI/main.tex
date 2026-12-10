@@ -1,11 +1,26 @@
 \subsection{Thiết kế và hiện thực khối logic cốt lõi}
 
 \subsubsection{Tổ chức kiến trúc logic tách rời và cấu hình cân bằng tập trung}
-Từ phân tích đánh đổi giữa các hướng triển khai trên Unity ở Mục 3.2, toàn bộ phần xử lý luật chơi của \textit{Convergence Chess} được thiết kế tách rời hoàn toàn khỏi đồ họa 3D và tổ chức quanh ba khối thành phần chính (minh họa tổ chức đối tượng và tài nguyên cấu hình trong Unity tại Hình \ref{fig:unity_core_config}):
+Từ phân tích đánh đổi giữa các hướng triển khai trên Unity ở Mục 3.2, toàn bộ phần xử lý luật
+chơi của \textit{Convergence Chess} được thiết kế tách rời hoàn toàn khỏi đồ họa 3D và tổ chức
+quanh ba khối thành phần chính (minh họa tổ chức đối tượng và tài nguyên cấu hình trong Unity
+tại Hình \ref{fig:unity_core_config}):
 \begin{itemize}
-    \item \textbf{Nguồn cấu hình cân bằng tập trung:} Lưu toàn bộ tham số trò chơi (ngân sách $12$ điểm đội hình, chi phí điểm và chi phí AP của từng loại quân, mức hồi $+2$ AP mỗi lượt, trần tích lũy $5$ AP, phụ phí hợp thể hiện đặt bằng $0$, giới hạn $3$ lượt bỏ và $60$ lượt đấu) trong một tệp dữ liệu cấu hình riêng của Unity. Cách tổ chức này giúp nhóm điều chỉnh cân bằng lối chơi nhanh chóng mà không phải sửa trực tiếp logic xử lý.
-    \item \textbf{Cấu trúc trạng thái ván đấu thống nhất:} Lưu tập trung toàn bộ dữ liệu của một trận đấu trong cùng một cấu trúc duy nhất, gồm vị trí quân cờ trên lưới $36$ ô, $1$--$2$ vật cản sinh ngẫu nhiên ở vùng trung tuyến (ô $12$ đến ô $23$), tập $9$ kỹ năng nội tại của từng quân cờ (mã hóa gọn để thao tác hợp thể và sao chép bàn cờ diễn ra tức thời), điểm hành động hai bên, trạng thái đòn bồi Surge và số lượt còn lại.
-    \item \textbf{Cô lập hoàn toàn theo từng bàn đấu:} Thay vì dùng bộ quản lý toàn cục dễ gây xung đột dữ liệu, mỗi bàn đấu sở hữu một không gian quản lý riêng được khởi tạo và cấu hình linh hoạt theo từng chế độ chơi (đấu với máy, đấu hai người cùng máy, đấu trực tuyến hoặc mô phỏng huấn luyện AI). Ở chế độ huấn luyện AI, tầng diễn hoạt đồ họa được tắt hoàn toàn để chạy song song hàng chục bàn cờ cùng lúc.
+    \item \textbf{Nguồn cấu hình cân bằng tập trung:} Lưu toàn bộ tham số trò chơi (ngân sách
+        $12$ điểm đội hình, chi phí điểm và chi phí AP của từng loại quân, mức hồi $+2$ AP mỗi
+        lượt, trần tích lũy $5$ AP, phụ phí hợp thể hiện đặt bằng $0$, giới hạn $3$ lượt bỏ và
+        $60$ lượt đấu) trong một tệp dữ liệu cấu hình riêng của Unity. Cách tổ chức này giúp
+        nhóm điều chỉnh cân bằng lối chơi nhanh chóng mà không phải sửa trực tiếp logic xử lý.
+    \item \textbf{Cấu trúc trạng thái ván đấu thống nhất:} Lưu tập trung toàn bộ dữ liệu của một
+        trận đấu trong cùng một cấu trúc duy nhất, gồm vị trí quân cờ trên lưới $36$ ô, $1$--$2$
+        vật cản sinh ngẫu nhiên ở vùng trung tuyến (ô $12$ đến ô $23$), tập $9$ kỹ năng nội tại
+        của từng quân cờ (mã hóa gọn để thao tác hợp thể và sao chép bàn cờ diễn ra tức thời),
+        điểm hành động hai bên, trạng thái đòn bồi Surge và số lượt còn lại.
+    \item \textbf{Cô lập hoàn toàn theo từng bàn đấu:} Thay vì dùng bộ quản lý toàn cục dễ gây
+        xung đột dữ liệu, mỗi bàn đấu sở hữu một không gian quản lý riêng được khởi tạo và cấu
+        hình linh hoạt theo từng chế độ chơi (đấu với máy, đấu hai người cùng máy, đấu trực
+        tuyến hoặc mô phỏng huấn luyện AI). Ở chế độ huấn luyện AI, tầng diễn hoạt đồ họa được
+        tắt hoàn toàn để chạy song song hàng chục bàn cờ cùng lúc.
 \end{itemize}
 
 \begin{figure}[H]
@@ -16,72 +31,165 @@ Từ phân tích đánh đổi giữa các hướng triển khai trên Unity ở
 \end{figure}
 
 \subsubsection{Luồng vận hành một lượt đấu và kiểm định luật chơi}
-Vòng lặp trận đấu vận hành theo cơ chế bất đồng bộ từng lượt, kết nối với bên ngoài qua hai cổng thống nhất (cổng tiếp nhận hành động và cổng phát sự kiện). Một lượt chơi diễn ra tuần tự qua bốn bước:
+Vòng lặp trận đấu vận hành theo cơ chế bất đồng bộ từng lượt, kết nối với bên ngoài qua hai cổng
+thống nhất (cổng tiếp nhận hành động và cổng phát sự kiện). Một lượt chơi diễn ra tuần tự qua
+bốn bước:
 \begin{enumerate}
-    \item \textbf{Khởi tạo đầu lượt:} Hệ thống cộng điểm hành động đầu lượt ($+2$ AP cơ bản và cộng thêm từ kỹ năng đặc biệt, tối đa $5$ AP) và kiểm tra xem phe tới lượt còn ít nhất một nước đi hoặc quyền bỏ lượt hợp lệ hay không; nếu không còn hành động nào, trận đấu kết thúc và xử thua cho phe đó.
-    \item \textbf{Tiếp nhận nước đi theo chế độ chơi:} Hệ thống chờ nhận lệnh hành động (di chuyển, tấn công, hợp thể hoặc bỏ lượt) từ đúng nguồn điều khiển của phe đang tới lượt, bao gồm thao tác chuột của người chơi, dữ liệu từ đối thủ trực tuyến hoặc quyết định từ tác nhân AI.
-    \item \textbf{Thẩm định toàn diện tính hợp lệ:} Bộ thẩm định luật chơi kiểm tra đồng thời mọi điều kiện của nước đi:
+    \item \textbf{Khởi tạo đầu lượt:} Hệ thống cộng điểm hành động đầu lượt ($+2$ AP cơ bản và
+        cộng thêm từ kỹ năng đặc biệt, tối đa $5$ AP) và kiểm tra xem phe tới lượt còn ít nhất
+        một nước đi hoặc quyền bỏ lượt hợp lệ hay không; nếu không còn hành động nào, trận đấu
+        kết thúc và xử thua cho phe đó.
+    \item \textbf{Tiếp nhận nước đi theo chế độ chơi:} Hệ thống chờ nhận lệnh hành động (di
+        chuyển, tấn công, hợp thể hoặc bỏ lượt) từ đúng nguồn điều khiển của phe đang tới lượt,
+        bao gồm thao tác chuột của người chơi, dữ liệu từ đối thủ trực tuyến hoặc quyết định từ
+        tác nhân AI.
+    \item \textbf{Thẩm định toàn diện tính hợp lệ:} Bộ thẩm định luật chơi kiểm tra đồng thời
+        mọi điều kiện của nước đi:
     \begin{itemize}
-        \item Đủ lượng AP cần thiết theo loại quân và khoảng cách di chuyển; đường đi không bị chặn bởi quân cờ khác hoặc vật cản trung tuyến (ngoại trừ quân có kỹ năng nhảy chữ L).
-        \item Tuân thủ đầy đủ quy tắc hợp thể: cấm hợp thể hai quân cùng loại gốc, mỗi quân chỉ tham gia hợp thể tối đa một lần trong trận và không cho phép quân Vua tham gia hợp thể.
-        \item Khi đang ở giai đoạn đòn bồi Surge, chỉ cho phép quân cờ vừa hợp thể thực hiện hành động hoặc chọn kết thúc lượt để giữ lại AP.
-        \item Xử lý tương tác giữa Khiên hộ mệnh với Phá khiên và phong cấp Tốt khi tiến tới hàng cuối sân đối phương. Lưu ý rằng luật chơi không cấm người chơi tự đi vào thế bị chiếu như cờ vua cổ điển vì ván đấu kết thúc khi Vua bị ăn trực tiếp; phép kiểm tra chiếu Vua chỉ được sử dụng cho các bộ đánh giá AI nhằm tính điểm đe dọa lên Vua.
+        \item Đủ lượng AP cần thiết theo loại quân và khoảng cách di chuyển; đường đi không bị
+            chặn bởi quân cờ khác hoặc vật cản trung tuyến (ngoại trừ quân có kỹ năng nhảy chữ
+            L).
+        \item Tuân thủ đầy đủ quy tắc hợp thể: cấm hợp thể hai quân cùng loại gốc, mỗi quân chỉ
+            tham gia hợp thể tối đa một lần trong trận và không cho phép quân Vua tham gia hợp
+            thể.
+        \item Khi đang ở giai đoạn đòn bồi Surge, chỉ cho phép quân cờ vừa hợp thể thực hiện
+            hành động hoặc chọn kết thúc lượt để giữ lại AP.
+        \item Xử lý tương tác giữa Khiên hộ mệnh với Phá khiên và phong cấp Tốt khi tiến tới
+            hàng cuối sân đối phương. Lưu ý rằng luật chơi không cấm người chơi tự đi vào thế bị
+            chiếu như cờ vua cổ điển vì ván đấu kết thúc khi Vua bị ăn trực tiếp; phép kiểm tra
+            chiếu Vua chỉ được sử dụng cho các bộ đánh giá AI nhằm tính điểm đe dọa lên Vua.
     \end{itemize}
-    \item \textbf{Cập nhật trạng thái và phát chuỗi sự kiện:} Sau khi nước đi hợp lệ được áp dụng lên trạng thái bàn cờ, bộ xử lý logic gom toàn bộ các hệ quả phát sinh trong nước đi đó (di chuyển, hợp thể, vỡ khiên, tiêu diệt quân, phong cấp Tốt, kích hoạt Surge, tiêu hao AP, đổi lượt hoặc kết thúc trận) thành một chuỗi sự kiện tuần tự gửi sang tầng hiển thị. Riêng trong quá trình duyệt cây tìm kiếm của AI, khối logic cốt lõi hỗ trợ đi thử và hoàn tác trực tiếp mà không tạo sự kiện hình ảnh để tối đa hóa tốc độ mô phỏng.
+    \item \textbf{Cập nhật trạng thái và phát chuỗi sự kiện:} Sau khi nước đi hợp lệ được áp
+        dụng lên trạng thái bàn cờ, bộ xử lý logic gom toàn bộ các hệ quả phát sinh trong nước
+        đi đó (di chuyển, hợp thể, vỡ khiên, tiêu diệt quân, phong cấp Tốt, kích hoạt Surge,
+        tiêu hao AP, đổi lượt hoặc kết thúc trận) thành một chuỗi sự kiện tuần tự gửi sang tầng
+        hiển thị. Riêng trong quá trình duyệt cây tìm kiếm của AI, khối logic cốt lõi hỗ trợ đi
+        thử và hoàn tác trực tiếp mà không tạo sự kiện hình ảnh để tối đa hóa tốc độ mô phỏng.
 \end{enumerate}
 
 \subsubsection{Đánh giá ưu và nhược điểm của kiến trúc logic tách rời}
 \begin{itemize}
-    \item \textbf{Ưu điểm:} Bảo đảm tính nhất quán tuyệt đối giữa mọi chế độ chơi (đấu máy, đấu hai người cùng máy và đấu trực tuyến); đạt tốc độ mô phỏng hàng trăm ván đấu trong vài chục giây cho huấn luyện AI nhờ chạy không đồ họa và biểu diễn trạng thái gọn nhẹ; thuận lợi khi viết kiểm thử tự động cho các tình huống biên của luật chơi.
-    \item \textbf{Nhược điểm và đánh đổi:} Chi phí thiết kế ban đầu cao hơn so với cách viết trực tiếp vào đối tượng 3D của Unity; mỗi khi bổ sung một cơ chế luật mới, nhóm phải đồng bộ thêm loại sự kiện tương ứng ở lớp cầu nối sang tầng hiển thị.
+    \item \textbf{Ưu điểm:} Bảo đảm tính nhất quán tuyệt đối giữa mọi chế độ chơi (đấu máy, đấu
+        hai người cùng máy và đấu trực tuyến); đạt tốc độ mô phỏng hàng trăm ván đấu trong vài
+        chục giây cho huấn luyện AI nhờ chạy không đồ họa và biểu diễn trạng thái gọn nhẹ; thuận
+        lợi khi viết kiểm thử tự động cho các tình huống biên của luật chơi.
+    \item \textbf{Nhược điểm và đánh đổi:} Chi phí thiết kế ban đầu cao hơn so với cách viết
+        trực tiếp vào đối tượng 3D của Unity; mỗi khi bổ sung một cơ chế luật mới, nhóm phải
+        đồng bộ thêm loại sự kiện tương ứng ở lớp cầu nối sang tầng hiển thị.
 \end{itemize}
 
 \subsection{Thiết kế và hiện thực hệ thống trí tuệ nhân tạo}
 
-Dựa trên bốn nền tảng lý thuyết đã phân tích ở Mục 3.4, đóng góp nghiên cứu trọng tâm của Giai đoạn 1 là xây dựng và kiểm chứng hai dòng tác nhân AI chính là \textbf{Hybrid Bot} và \textbf{LLM Bot}, cùng giao tiếp với phần logic trò chơi thông qua một giao diện nhận nước đi thống nhất. Để đánh giá khách quan, báo cáo đối chiếu hai dòng này với hai mốc truyền thống là mạng tự quyết định nước đi (không tìm kiếm) và Minimax thuần ở Chương 6.
+Dựa trên bốn nền tảng lý thuyết đã phân tích ở Mục 3.4, đóng góp nghiên cứu trọng tâm của Giai
+đoạn 1 là xây dựng và kiểm chứng hai dòng tác nhân AI chính là \textbf{Hybrid Bot} và
+\textbf{LLM Bot}, cùng giao tiếp với phần logic trò chơi thông qua một giao diện nhận nước đi
+thống nhất. Để đánh giá khách quan, báo cáo đối chiếu hai dòng này với hai mốc truyền thống là
+mạng tự quyết định nước đi (không tìm kiếm) và Minimax thuần ở Chương 6.
 
 \subsubsection{Bộ mã hóa trạng thái bàn cờ}
-Toàn bộ hệ thống AI dùng chung một bộ mã hóa trạng thái gồm \textbf{654 đặc trưng số thực} ($36\text{ ô} \times 18\text{ kênh} + 6\text{ biến toàn cục}$), luôn được chuẩn hóa theo góc nhìn của phe đang tới lượt:
+Toàn bộ hệ thống AI dùng chung một bộ mã hóa trạng thái gồm \textbf{654 đặc trưng số thực}
+($36\text{ ô} \times 18\text{ kênh} + 6\text{ biến toàn cục}$), luôn được chuẩn hóa theo góc
+nhìn của phe đang tới lượt:
 \begin{itemize}
-    \item Mỗi ô trên bàn cờ $6 \times 6$ được mô tả bằng $18$ kênh thông tin: $1$ kênh đánh dấu ô vật cản, $6$ kênh loại quân cờ có dấu (kênh mang dấu $+$ là quân mình, dấu $-$ là quân địch cho 6 loại quân từ Tốt đến Vua), $9$ kênh tương ứng với $9$ kỹ năng nội tại có dấu theo phe sở hữu, $1$ kênh trạng thái đã từng hợp thể và $1$ kênh đánh dấu ô đang kích hoạt đòn bồi Surge.
-    \item Sáu biến toàn cục biểu diễn lượng AP hiện có của hai bên, số lượt bỏ lượt còn lại của hai bên, tiến độ trận đấu so với giới hạn $60$ lượt và cờ báo hiệu đang ở giai đoạn Surge.
+    \item Mỗi ô trên bàn cờ $6 \times 6$ được mô tả bằng $18$ kênh thông tin: $1$ kênh đánh dấu
+        ô vật cản, $6$ kênh loại quân cờ có dấu (kênh mang dấu $+$ là quân mình, dấu $-$ là quân
+        địch cho 6 loại quân từ Tốt đến Vua), $9$ kênh tương ứng với $9$ kỹ năng nội tại có dấu
+        theo phe sở hữu, $1$ kênh trạng thái đã từng hợp thể và $1$ kênh đánh dấu ô đang kích
+        hoạt đòn bồi Surge.
+    \item Sáu biến toàn cục biểu diễn lượng AP hiện có của hai bên, số lượt bỏ lượt còn lại của
+        hai bên, tiến độ trận đấu so với giới hạn $60$ lượt và cờ báo hiệu đang ở giai đoạn
+        Surge.
 \end{itemize}
-Không gian hành động rời rạc gồm $36 \times 36 + 1 = 1{,}297$ lựa chọn (ánh xạ mọi cặp ô xuất phát -- ô đích và hành động cuối cùng là bỏ lượt). Toàn bộ không gian hành động được lọc chặt qua bộ thẩm định luật chơi ở từng lượt để tác nhân AI không bao giờ chọn nước đi phạm luật.
+Không gian hành động rời rạc gồm $36 \times 36 + 1 = 1{,}297$ lựa chọn (ánh xạ mọi cặp ô xuất
+phát -- ô đích và hành động cuối cùng là bỏ lượt). Toàn bộ không gian hành động được lọc chặt
+qua bộ thẩm định luật chơi ở từng lượt để tác nhân AI không bao giờ chọn nước đi phạm luật.
 
 \subsubsection{Hướng tác nhân 1: Hybrid Bot}
-\textbf{Hybrid Bot} kết hợp giữa tìm kiếm cây trò chơi cổ điển và học sâu nhằm khắc phục cả tầm nhìn ngắn hạn của mạng chính sách thuần túy lẫn giới hạn của hàm đánh giá viết tay. Hybrid Bot gồm ba thành phần:
+\textbf{Hybrid Bot} kết hợp giữa tìm kiếm cây trò chơi cổ điển và học sâu nhằm khắc phục cả tầm
+nhìn ngắn hạn của mạng chính sách thuần túy lẫn giới hạn của hàm đánh giá viết tay. Hybrid Bot
+gồm ba thành phần:
 \begin{enumerate}
-    \item \textbf{Khung tìm kiếm Minimax Alpha-Beta tối ưu:} Cài đặt tìm kiếm cây trò chơi ở độ sâu mặc định $4$ với cắt tỉa Alpha-Beta, ghi nhớ nước cắt tỉa tốt theo độ sâu, bảng điểm lịch sử cho nước đi thường và ưu tiên duyệt nước ăn quân hoặc hợp thể. Bảng hoán vị 64-bit Zobrist băm toàn bộ trạng thái đặc thù của bàn cờ (vị trí quân, vật cản, kỹ năng, trạng thái hợp thể, AP hai bên, số lượt bỏ lượt, trạng thái Surge và phe tới lượt); đồng thời bộ tìm kiếm không trừ độ sâu tại bước kích hoạt đòn bồi Surge nhằm đánh giá trọn vẹn bước bồi trước khi chuyển lượt.
-    \item \textbf{Mạng chính sách gợi ý nước đi:} Mạng sử dụng kiến trúc Actor--Critic tách rời (không dùng chung thân mạng), mỗi nhánh gồm $3$ tầng ẩn hoàn toàn kết nối kích thước $512$ nút ($654 \to 512 \to 512 \to 512$; đầu ra Actor $1{,}297$ nút kèm mặt nạ lọc nước đi hợp lệ, đầu ra Critic $1$ giá trị trạng thái). Mạng được huấn luyện bằng học tăng cường PPO \cite{ppo} theo hàm mục tiêu cắt ngưỡng $L^{\text{CLIP}}(\theta)$ (Mục 3.4, cấu hình tiêu chuẩn kết hợp tự đấu đa phiên bản) trên nhiều bàn cờ chạy song song qua Unity ML-Agents \cite{mlagents}, kết hợp định hình phần thưởng theo hàm thế năng từ mạng Residual NNUE \cite{potential_shaping}:
+    \item \textbf{Khung tìm kiếm Minimax Alpha-Beta tối ưu:} Cài đặt tìm kiếm cây trò chơi ở độ
+        sâu mặc định $4$ với cắt tỉa Alpha-Beta, ghi nhớ nước cắt tỉa tốt theo độ sâu, bảng điểm
+        lịch sử cho nước đi thường và ưu tiên duyệt nước ăn quân hoặc hợp thể. Bảng hoán vị
+        64-bit Zobrist băm toàn bộ trạng thái đặc thù của bàn cờ (vị trí quân, vật cản, kỹ năng,
+        trạng thái hợp thể, AP hai bên, số lượt bỏ lượt, trạng thái Surge và phe tới lượt); đồng
+        thời bộ tìm kiếm không trừ độ sâu tại bước kích hoạt đòn bồi Surge nhằm đánh giá trọn
+        vẹn bước bồi trước khi chuyển lượt.
+    \item \textbf{Mạng chính sách gợi ý nước đi:} Mạng sử dụng kiến trúc Actor--Critic tách rời
+        (không dùng chung thân mạng), mỗi nhánh gồm $3$ tầng ẩn hoàn toàn kết nối kích thước
+        $512$ nút ($654 \to 512 \to 512 \to 512$; đầu ra Actor $1{,}297$ nút kèm mặt nạ lọc nước
+        đi hợp lệ, đầu ra Critic $1$ giá trị trạng thái). Mạng được huấn luyện bằng học tăng
+        cường PPO \cite{ppo} theo hàm mục tiêu cắt ngưỡng $L^{\text{CLIP}}(\theta)$ (Mục 3.4,
+        cấu hình tiêu chuẩn kết hợp tự đấu đa phiên bản) trên nhiều bàn cờ chạy song song qua
+        Unity ML-Agents \cite{mlagents}, kết hợp định hình phần thưởng theo hàm thế năng từ mạng
+        Residual NNUE \cite{potential_shaping}:
     \[
-        \Delta V_{\text{NNUE}} = \lambda \cdot \left(\gamma \Phi_{\text{NNUE}}(s_{t+1}, p) - \Phi_{\text{NNUE}}(s_t, p)\right)
+        \Delta V_{\text{NNUE}} = \lambda \cdot \left(\gamma \Phi_{\text{NNUE}}(s_{t+1}, p) -
+        \Phi_{\text{NNUE}}(s_t, p)\right)
     \]
-    trong đó $\Phi_{\text{NNUE}}(s, p)$ là điểm đánh giá thế cờ $s$ theo góc nhìn phe đi $p$, $\gamma$ là hệ số chiết khấu và $\lambda$ là trọng số điều chỉnh biên độ phần thưởng dẫn hướng. Trong trận đấu, mạng chính sách cung cấp phân phối xác suất ưu tiên nước đi: bộ tìm kiếm duyệt đủ độ sâu với nước tốt nhất từ bảng hoán vị, toàn bộ nước ăn quân hoặc hợp thể và nhóm khoảng $5$ nước đi được ưu tiên (hoặc nhóm đạt ngưỡng xác suất tích lũy $90\%$); các nước đi tĩnh còn lại chỉ được thăm dò ở độ sâu giảm $2$ tầng và được kiểm chứng lại ở độ sâu đầy đủ nếu xuất hiện điểm vượt trội.
-    \item \textbf{Mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE):} Chấm điểm nhanh các thế cờ ở nút lá \cite{nnue} khai thác tính thưa của bàn cờ $6 \times 6$ bằng mạng ba tầng có sử dụng BatchNorm và Dropout trong giai đoạn huấn luyện:
+    trong đó $\Phi_{\text{NNUE}}(s, p)$ là điểm đánh giá thế cờ $s$ theo góc nhìn phe đi $p$,
+    $\gamma$ là hệ số chiết khấu và $\lambda$ là trọng số điều chỉnh biên độ phần thưởng dẫn
+    hướng. Trong trận đấu, mạng chính sách cung cấp phân phối xác suất ưu tiên nước đi: bộ tìm
+    kiếm duyệt đủ độ sâu với nước tốt nhất từ bảng hoán vị, toàn bộ nước ăn quân hoặc hợp thể và
+    nhóm khoảng $5$ nước đi được ưu tiên (hoặc nhóm đạt ngưỡng xác suất tích lũy $90\%$); các
+    nước đi tĩnh còn lại chỉ được thăm dò ở độ sâu giảm $2$ tầng và được kiểm chứng lại ở độ sâu
+    đầy đủ nếu xuất hiện điểm vượt trội.
+    \item \textbf{Mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE):} Chấm điểm nhanh các
+        thế cờ ở nút lá \cite{nnue} khai thác tính thưa của bàn cờ $6 \times 6$ bằng mạng ba
+        tầng có sử dụng BatchNorm và Dropout trong giai đoạn huấn luyện:
     \[
     \begin{aligned}
         &\text{Linear}(654 \to 128) \to \text{BN} \to \text{ReLU} \to \text{Dropout} \\
         &\quad \to \text{Linear}(128 \to 64) \to \text{BN} \to \text{ReLU} \to \text{Dropout} \to \text{Linear}(64 \to 1)
     \end{aligned}
     \]
-    Điểm đánh giá viết tay $V_{\text{base}}(s)$ đóng vai trò điểm nền (baseline), còn mạng nơ-ron $f_\theta(x)$ chỉ học phần hiệu chỉnh chuẩn hóa $y_{\text{res}} \in [-1, 1]$ bằng hàm mất mát sai số bình phương trung bình (MSE):
+    Điểm đánh giá viết tay $V_{\text{base}}(s)$ đóng vai trò điểm nền (baseline), còn mạng
+    nơ-ron $f_\theta(x)$ chỉ học phần hiệu chỉnh chuẩn hóa $y_{\text{res}} \in [-1, 1]$ bằng hàm
+    mất mát sai số bình phương trung bình (MSE):
     \[
-        y_{\text{res}} = \text{clip}\!\left(\frac{V_{\text{target}} - V_{\text{base}}}{3.0},\; -1,\; 1\right), \qquad
-        \mathcal{L}_{\text{NNUE}} = \frac{1}{N} \sum_{i=1}^{N} \left(f_\theta(x_i) - y_{\text{res}, i}\right)^2
+        y_{\text{res}} = \text{clip}\!\left(\frac{V_{\text{target}} - V_{\text{base}}}{3.0},\;
+        -1,\; 1\right), \qquad
+        \mathcal{L}_{\text{NNUE}} = \frac{1}{N} \sum_{i=1}^{N} \left(f_\theta(x_i) -
+        y_{\text{res}, i}\right)^2
     \]
-    Mạng được huấn luyện bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin) và chia tập huấn luyện -- kiểm định theo từng ván đấu độc lập nhằm tránh rò rỉ các trạng thái cùng một trận. Khi xuất tệp trọng số nhị phân cho C\#, các tầng BatchNorm được hợp nhất trực tiếp vào trọng số tầng tuyến tính liền trước (BatchNorm folding) để tăng tốc suy luận SIMD trên CPU; điểm đánh giá nút lá thực tế có dạng $V(s) = V_{\text{base}}(s) + \text{clip}\!\left(3.0 \cdot f_\theta(x), -3.0, +3.0\right)$. Giữa mạng chính sách (sinh dữ liệu tự đấu qua nhiều thế hệ) và mạng đánh giá (định hình phần thưởng ngược lại cho mạng chính sách) hình thành vòng lặp đồng huấn luyện nâng dần sức mạnh qua từng thế hệ.
+    Mạng được huấn luyện bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin) và chia tập huấn
+    luyện -- kiểm định theo từng ván đấu độc lập nhằm tránh rò rỉ các trạng thái cùng một trận.
+    Khi xuất tệp trọng số nhị phân cho C\#, các tầng BatchNorm được hợp nhất trực tiếp vào trọng
+    số tầng tuyến tính liền trước (BatchNorm folding) để tăng tốc suy luận SIMD trên CPU; điểm
+    đánh giá nút lá thực tế có dạng $V(s) = V_{\text{base}}(s) + \text{clip}\!\left(3.0 \cdot
+    f_\theta(x), -3.0, +3.0\right)$. Giữa mạng chính sách (sinh dữ liệu tự đấu qua nhiều thế hệ)
+    và mạng đánh giá (định hình phần thưởng ngược lại cho mạng chính sách) hình thành vòng lặp
+    đồng huấn luyện nâng dần sức mạnh qua từng thế hệ.
 \end{enumerate}
-Kết quả thực nghiệm (Chương 6) cho thấy phần đóng góp rõ rệt nhất đến từ Residual NNUE kết hợp tìm kiếm; riêng phần mạng chính sách trong Hybrid Bot hiện chưa mang lại lợi ích vượt trội so với cấu hình chỉ gồm Minimax và Residual NNUE ở cùng độ sâu.
+Kết quả thực nghiệm (Chương 6) cho thấy phần đóng góp rõ rệt nhất đến từ Residual NNUE kết hợp
+tìm kiếm; riêng phần mạng chính sách trong Hybrid Bot hiện chưa mang lại lợi ích vượt trội so
+với cấu hình chỉ gồm Minimax và Residual NNUE ở cùng độ sâu.
 
 \subsubsection{Hướng tác nhân 2: LLM Bot (tiến hóa tập luật tường minh)}
-Song song với Hybrid Bot dựa trên mạng nơ-ron, nhóm phát triển \textbf{LLM Bot} theo hướng trí tuệ nhân tạo ký hiệu (Symbolic AI) có thể giải thích được (lấy cảm hứng từ FunSearch \cite{funsearch}):
+Song song với Hybrid Bot dựa trên mạng nơ-ron, nhóm phát triển \textbf{LLM Bot} theo hướng trí
+tuệ nhân tạo ký hiệu (Symbolic AI) có thể giải thích được (lấy cảm hứng từ FunSearch
+\cite{funsearch}):
 \begin{itemize}
-    \item Toàn bộ trạng thái bàn cờ $6 \times 6$ được biểu diễn siêu gọn trên lưới $36$ ô, cho phép Gemini API sinh và tiến hóa từng mô-đun quy tắc đánh giá ngắn gọn ứng với $8$ ngữ cảnh chiến thuật riêng biệt: luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp thể, tàn cuộc ít quân, tranh chấp khiên hộ mệnh, Vua bị đe dọa, đua phong cấp Tốt và trạng thái tích trữ AP cao. Mỗi mô-đun đều được bọc cơ chế đánh giá đối xứng giữa hai phe để bảo đảm công bằng.
-    \item Mỗi quy tắc mới do LLM đề xuất đều phải vượt qua \textbf{4 cổng kiểm định tự động}: (1) kiểm tra tính an toàn cú pháp và hiệu năng bộ nhớ; (2) biên dịch thực tế kèm tối đa $1$ lượt tự sửa lỗi nếu biên dịch thất bại; (3) đo tốc độ thực thi và kiểm chứng tính đối xứng phản chiếu giữa hai phe; (4) thi đấu đối chứng cặp (đảo vai đi trước/đi sau trên cùng bố cục bàn cờ) kết hợp lọc loại trừ để giữ lại các mô-đun thực sự mang lại lợi ích. Sau cắt tỉa, tập luật hiện tại giữ lại $4$ mô-đun: tận dụng đòn bồi Surge cùng AP dư để tạo mối đe dọa lên Vua và quân giá trị cao, tiến Tốt kiểm soát trung tâm, đánh giá an toàn vùng quanh Vua, và săn quân giá trị cao đang không được bảo vệ.
+    \item Toàn bộ trạng thái bàn cờ $6 \times 6$ được biểu diễn siêu gọn trên lưới $36$ ô, cho
+        phép Gemini API sinh và tiến hóa từng mô-đun quy tắc đánh giá ngắn gọn ứng với $8$ ngữ
+        cảnh chiến thuật riêng biệt: luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp
+        thể, tàn cuộc ít quân, tranh chấp khiên hộ mệnh, Vua bị đe dọa, đua phong cấp Tốt và
+        trạng thái tích trữ AP cao. Mỗi mô-đun đều được bọc cơ chế đánh giá đối xứng giữa hai
+        phe để bảo đảm công bằng.
+    \item Mỗi quy tắc mới do LLM đề xuất đều phải vượt qua \textbf{4 cổng kiểm định tự động}:
+        (1) kiểm tra tính an toàn cú pháp và hiệu năng bộ nhớ; (2) biên dịch thực tế kèm tối đa
+        $1$ lượt tự sửa lỗi nếu biên dịch thất bại; (3) đo tốc độ thực thi và kiểm chứng tính
+        đối xứng phản chiếu giữa hai phe; (4) thi đấu đối chứng cặp (đảo vai đi trước/đi sau
+        trên cùng bố cục bàn cờ) kết hợp lọc loại trừ để giữ lại các mô-đun thực sự mang lại lợi
+        ích. Sau cắt tỉa, tập luật hiện tại giữ lại $4$ mô-đun: tận dụng đòn bồi Surge cùng AP
+        dư để tạo mối đe dọa lên Vua và quân giá trị cao, tiến Tốt kiểm soát trung tâm, đánh giá
+        an toàn vùng quanh Vua, và săn quân giá trị cao đang không được bảo vệ.
 \end{itemize}
 
 \subsubsection{Đánh giá ưu và nhược điểm của Hybrid Bot và LLM Bot}
-Bảng \ref{tab:ai_pros_cons} tổng hợp trực diện ưu điểm và hạn chế của hai dòng tác nhân AI chính do nhóm triển khai:
+Bảng \ref{tab:ai_pros_cons} tổng hợp trực diện ưu điểm và hạn chế của hai dòng tác nhân AI chính
+do nhóm triển khai:
 
 \begin{table}[H]
     \centering
@@ -91,22 +199,53 @@ Bảng \ref{tab:ai_pros_cons} tổng hợp trực diện ưu điểm và hạn c
         \hline
         \textbf{Dòng tác nhân} & \textbf{Ưu điểm nổi bật} & \textbf{Nhược điểm và đánh đổi} \\
         \hline
-        \textbf{Hybrid Bot} & Sức mạnh chiến thuật cao nhờ kết hợp tìm kiếm với Residual NNUE (chi tiết đối kháng ở Chương 6); có vòng lặp đồng huấn luyện đa thế hệ giúp mạng đánh giá tự cải thiện. & Quy trình huấn luyện nhiều tầng phức tạp; quyết định của mạng nơ-ron mang tính ``hộp đen'' khó giải thích bằng lời; thời gian suy nghĩ cao hơn đáng kể so với LLM Bot; ở thực nghiệm hiện tại phần mạng chính sách chưa vượt cấu hình Minimax kết hợp Residual NNUE thuần; cần huấn luyện lại khi thay đổi mạnh tham số cân bằng. \\
+        \textbf{Hybrid Bot} &
+            Sức mạnh chiến thuật cao nhờ kết hợp tìm kiếm với Residual NNUE (chi tiết đối kháng
+            ở Chương 6); có vòng lặp đồng huấn luyện đa thế hệ giúp mạng đánh giá tự cải thiện.
+            &
+            Quy trình huấn luyện nhiều tầng phức tạp; quyết định của mạng nơ-ron mang tính ``hộp
+            đen'' khó giải thích bằng lời; thời gian suy nghĩ cao hơn đáng kể so với LLM Bot; ở
+            thực nghiệm hiện tại phần mạng chính sách chưa vượt cấu hình Minimax kết hợp
+            Residual NNUE thuần; cần huấn luyện lại khi thay đổi mạnh tham số cân bằng. \\
         \hline
-        \textbf{LLM Bot} & Tri thức đánh giá nằm ở dạng tập luật tường minh, đọc hiểu và kiểm chứng được; không tốn chi phí gọi API khi thi đấu vì luật đã biên dịch sẵn; phản hồi rất nhanh ở cùng độ sâu tìm kiếm (chi tiết đo đạc ở Chương 6). & Quá trình tiến hóa luật phụ thuộc chất lượng câu lệnh đầu vào (prompt) và chi phí gọi API trong giai đoạn phát triển; sức mạnh tối đa khó theo kịp mạng đánh giá học sâu trên các thế cờ phức tạp; hiện mới có $4$ mô-đun được giữ lại; chưa đấu trực tiếp với Hybrid Bot có mạng chính sách. \\
+        \textbf{LLM Bot} &
+            Tri thức đánh giá nằm ở dạng tập luật tường minh, đọc hiểu và kiểm chứng được; không
+            tốn chi phí gọi API khi thi đấu vì luật đã biên dịch sẵn; phản hồi rất nhanh ở cùng
+            độ sâu tìm kiếm (chi tiết đo đạc ở Chương 6). &
+            Quá trình tiến hóa luật phụ thuộc chất lượng câu lệnh đầu vào (prompt) và chi phí
+            gọi API trong giai đoạn phát triển; sức mạnh tối đa khó theo kịp mạng đánh giá học
+            sâu trên các thế cờ phức tạp; hiện mới có $4$ mô-đun được giữ lại; chưa đấu trực
+            tiếp với Hybrid Bot có mạng chính sách. \\
         \hline
     \end{tabularx}
 \end{table}
 
 \subsection{Thiết kế và hiện thực hệ thống tùy biến nhân vật 3D (Smart Customization)}
 
-Quy trình tùy biến nhân vật 3D từ ảnh chân dung được tách làm hai giai đoạn độc lập: \textbf{giai đoạn huấn luyện} nhằm tạo mô hình dự đoán hình học gọn nhẹ (Mục 5.3.1) và \textbf{giai đoạn vận hành thực tế} trong Unity 6 kết hợp tái tạo hình học với xử lý bề mặt da, mắt và tóc 3D (tổng hợp tại Hình \ref{fig:pipeline_sc} và trình bày chi tiết nhánh bề mặt tại Mục 5.3.2).
+Quy trình tùy biến nhân vật 3D từ ảnh chân dung được tách làm hai giai đoạn độc lập:
+\textbf{giai đoạn huấn luyện} nhằm tạo mô hình dự đoán hình học gọn nhẹ (Mục 5.3.1) và
+\textbf{giai đoạn vận hành thực tế} trong Unity 6 kết hợp tái tạo hình học với xử lý bề mặt da,
+mắt và tóc 3D (tổng hợp tại Hình \ref{fig:pipeline_sc} và trình bày chi tiết nhánh bề mặt tại
+Mục 5.3.2).
 
 \subsubsection{Nhánh tái tạo hình học khuôn mặt 3D}
-Thế hệ đầu của nhóm dự đoán $25$ thông số hình thái từ ảnh phối cảnh tổng hợp. Ở thế hệ hiện tại, nhóm xây dựng \textbf{mạng Student gọn nhẹ chỉ sử dụng điểm mốc 2D} (bỏ hoàn toàn nhánh ảnh màu RGB để tránh lệ thuộc ánh sáng và giảm dung lượng) nhằm dự đoán $60$ thông số hình thái 3D cho nhân vật MPFB v2. Vì chưa có sẵn bộ dữ liệu ảnh chân dung thật gán nhãn trực tiếp theo $60$ thông số của MPFB v2, nhóm áp dụng mô hình \textbf{Teacher--Student (Knowledge Distillation)} gồm hai giai đoạn tách biệt: tạo dữ liệu nhãn 3D bằng mô hình Teacher (Hình \ref{fig:sc_stage1_teacher}) và huấn luyện mạng Student gọn nhẹ (Hình \ref{fig:sc_stage2_student}).
+Thế hệ đầu của nhóm dự đoán $25$ thông số hình thái từ ảnh phối cảnh tổng hợp. Ở thế hệ hiện
+tại, nhóm xây dựng \textbf{mạng Student gọn nhẹ chỉ sử dụng điểm mốc 2D} (bỏ hoàn toàn nhánh ảnh
+màu RGB để tránh lệ thuộc ánh sáng và giảm dung lượng) nhằm dự đoán $60$ thông số hình thái 3D
+cho nhân vật MPFB v2. Vì chưa có sẵn bộ dữ liệu ảnh chân dung thật gán nhãn trực tiếp theo $60$
+thông số của MPFB v2, nhóm áp dụng mô hình \textbf{Teacher--Student (Knowledge Distillation)}
+gồm hai giai đoạn tách biệt: tạo dữ liệu nhãn 3D bằng mô hình Teacher (Hình
+\ref{fig:sc_stage1_teacher}) và huấn luyện mạng Student gọn nhẹ (Hình
+\ref{fig:sc_stage2_student}).
 
 \paragraph{Giai đoạn 1: Tạo dữ liệu nhãn 3D bằng mô hình Teacher (chỉ chạy lúc huấn luyện).}
-Tổ hợp Teacher chỉ dùng để chuẩn bị tập dữ liệu huấn luyện (không chạy lại khi người chơi dùng ứng dụng), kết hợp mô hình đầu 3D dạng tham số \textbf{Google GNM Head v3.0} \cite{gnm} ($128$ thành phần xương mặt, $160$ thành phần biểu cảm) với mô hình ước lượng độ sâu \textbf{Depth Anything V2 Small} \cite{depthanythingv2} và bộ dò điểm mốc \textbf{MediaPipe} \cite{mediapipe}. Quy trình xử lý $5{,}000$ ảnh chân dung thật từ tập \textbf{FairFace} \cite{fairface} ($2{,}500$ nam và $2{,}500$ nữ, cân bằng $7$ nhóm sắc tộc) diễn ra qua bốn bước như minh họa tại Hình \ref{fig:sc_stage1_teacher}:
+Tổ hợp Teacher chỉ dùng để chuẩn bị tập dữ liệu huấn luyện (không chạy lại khi người chơi dùng
+ứng dụng), kết hợp mô hình đầu 3D dạng tham số \textbf{Google GNM Head v3.0} \cite{gnm} ($128$
+thành phần xương mặt, $160$ thành phần biểu cảm) với mô hình ước lượng độ sâu \textbf{Depth
+Anything V2 Small} \cite{depthanythingv2} và bộ dò điểm mốc \textbf{MediaPipe} \cite{mediapipe}.
+Quy trình xử lý $5{,}000$ ảnh chân dung thật từ tập \textbf{FairFace} \cite{fairface} ($2{,}500$
+nam và $2{,}500$ nữ, cân bằng $7$ nhóm sắc tộc) diễn ra qua bốn bước như minh họa tại Hình
+\ref{fig:sc_stage1_teacher}:
 
 \begin{figure}[H]
     \centering
@@ -116,14 +255,35 @@ Tổ hợp Teacher chỉ dùng để chuẩn bị tập dữ liệu huấn luy�
 \end{figure}
 
 \begin{enumerate}
-    \item \textbf{Hiệu chuẩn ánh xạ hai lưới mẫu (thực hiện một lần):} Do lưới đầu GNM và lưới nhân vật MPFB v2 có cấu trúc đỉnh khác nhau, hệ thống chiếu sẵn $468$ điểm mốc MediaPipe lên mặt trước lưới GNM, đồng thời uốn mượt lưới mẫu MPFB v2 khớp sát sang bề mặt da GNM (sai số khoảng cách trung bình $2{,}26\text{ mm}$ ở nam và $2{,}27\text{ mm}$ ở nữ) để xác định quan hệ tương ứng giữa hai lưới.
-    \item \textbf{Tái tạo khối mặt trung tính bằng tối ưu hai pha trên GPU:} Với từng ảnh chân dung thật, hệ thống kết hợp $468$ điểm mốc 2D với bản đồ độ sâu cục bộ từ Depth Anything V2 Small (đã khử mặt phẳng nghiêng toàn cục để giữ độ nhô mũi và gò má mà không làm nghiêng trục cằm--trán). Pha 1 khóa hình dạng khuôn mặt để căn đúng góc quay đầu; Pha 2 mở khóa tối ưu đồng thời tư thế, xương mặt và biểu cảm, sau đó đặt toàn bộ biểu cảm và góc xoay về $0$ để thu lại lưới 3D nhìn thẳng, không biểu cảm.
-    \item \textbf{Quy đổi sang $60$ thông số hình thái MPFB v2:} Độ dịch chuyển 3D từ lưới GNM được truyền sang các đỉnh mặt MPFB rồi quy đổi về $60$ thông số hình thái qua bài toán bình phương tối thiểu có giới hạn biên độ. Nhờ phân rã Cholesky tính sẵn một lần theo từng giới tính, bài toán trên hàng nghìn đỉnh mặt được rút gọn tương đương về hệ nhỏ $60 \times 60$, giúp rút ngắn đáng kể thời gian sinh nhãn.
-    \item \textbf{Khử độ lệch trung bình theo giới tính:} Vì đầu mẫu GNM dùng chung cho cả hai giới còn MPFB v2 có hai đầu mẫu Nam và Nữ riêng biệt, các nhãn sinh ra mang theo một khoảng lệch cố định giữa hai bộ khung gốc. Trước khi huấn luyện, hệ thống tính giá trị trung bình của từng thông số theo mỗi giới tính rồi trừ đi khoảng lệch này (riêng một số kênh đã hiệu chuẩn thủ công cho dáng mắt, cánh mũi và môi được giữ nguyên giá trị tuyệt đối để bảo toàn tỷ lệ giải phẫu chuẩn), đưa khuôn mặt trung bình của tập mẫu về trùng khớp với đầu mẫu MPFB v2 để mạng Student chỉ tập trung học nét riêng của từng người.
+    \item \textbf{Hiệu chuẩn ánh xạ hai lưới mẫu (thực hiện một lần):} Do lưới đầu GNM và lưới
+        nhân vật MPFB v2 có cấu trúc đỉnh khác nhau, hệ thống chiếu sẵn $468$ điểm mốc MediaPipe
+        lên mặt trước lưới GNM, đồng thời uốn mượt lưới mẫu MPFB v2 khớp sát sang bề mặt da GNM
+        (sai số khoảng cách trung bình $2{,}26\text{ mm}$ ở nam và $2{,}27\text{ mm}$ ở nữ) để
+        xác định quan hệ tương ứng giữa hai lưới.
+    \item \textbf{Tái tạo khối mặt trung tính bằng tối ưu hai pha trên GPU:} Với từng ảnh chân
+        dung thật, hệ thống kết hợp $468$ điểm mốc 2D với bản đồ độ sâu cục bộ từ Depth Anything
+        V2 Small (đã khử mặt phẳng nghiêng toàn cục để giữ độ nhô mũi và gò má mà không làm
+        nghiêng trục cằm--trán). Pha 1 khóa hình dạng khuôn mặt để căn đúng góc quay đầu; Pha 2
+        mở khóa tối ưu đồng thời tư thế, xương mặt và biểu cảm, sau đó đặt toàn bộ biểu cảm và
+        góc xoay về $0$ để thu lại lưới 3D nhìn thẳng, không biểu cảm.
+    \item \textbf{Quy đổi sang $60$ thông số hình thái MPFB v2:} Độ dịch chuyển 3D từ lưới GNM
+        được truyền sang các đỉnh mặt MPFB rồi quy đổi về $60$ thông số hình thái qua bài toán
+        bình phương tối thiểu có giới hạn biên độ. Nhờ phân rã Cholesky tính sẵn một lần theo
+        từng giới tính, bài toán trên hàng nghìn đỉnh mặt được rút gọn tương đương về hệ nhỏ
+        $60 \times 60$, giúp rút ngắn đáng kể thời gian sinh nhãn.
+    \item \textbf{Khử độ lệch trung bình theo giới tính:} Vì đầu mẫu GNM dùng chung cho cả hai
+        giới còn MPFB v2 có hai đầu mẫu Nam và Nữ riêng biệt, các nhãn sinh ra mang theo một
+        khoảng lệch cố định giữa hai bộ khung gốc. Trước khi huấn luyện, hệ thống tính giá trị
+        trung bình của từng thông số theo mỗi giới tính rồi trừ đi khoảng lệch này (riêng một số
+        kênh đã hiệu chuẩn thủ công cho dáng mắt, cánh mũi và môi được giữ nguyên giá trị tuyệt
+        đối để bảo toàn tỷ lệ giải phẫu chuẩn), đưa khuôn mặt trung bình của tập mẫu về trùng
+        khớp với đầu mẫu MPFB v2 để mạng Student chỉ tập trung học nét riêng của từng người.
 \end{enumerate}
 
 \paragraph{Giai đoạn 2: Huấn luyện mạng Student gọn nhẹ và xuất mô hình ONNX.}
-Tập $5{,}000$ mẫu từ Giai đoạn 1 được tách theo tỷ lệ $90\%$ huấn luyện và $10\%$ kiểm định cho từng giới tính ($250$ mẫu nam và $250$ mẫu nữ kiểm định) để huấn luyện mạng Student theo sơ đồ ở Hình \ref{fig:sc_stage2_student}.
+Tập $5{,}000$ mẫu từ Giai đoạn 1 được tách theo tỷ lệ $90\%$ huấn luyện và $10\%$ kiểm định cho
+từng giới tính ($250$ mẫu nam và $250$ mẫu nữ kiểm định) để huấn luyện mạng Student theo sơ đồ ở
+Hình \ref{fig:sc_stage2_student}.
 
 \begin{figure}[H]
     \centering
@@ -132,7 +292,11 @@ Tập $5{,}000$ mẫu từ Giai đoạn 1 được tách theo tỷ lệ $90\%$ h
     \label{fig:sc_stage2_student}
 \end{figure}
 
-Đầu vào của mạng Student là $968$ đặc trưng hình học trích từ $478$ điểm mốc MediaPipe (gồm $468$ điểm khuôn mặt và $10$ điểm mống mắt). Kiến trúc mạng đa tầng phần dư (khoảng $2{,}28$ triệu tham số) được tóm tắt tại Bảng \ref{tab:sc_student_arch}, trong đó mỗi khối phần dư $\text{ResBlock}$ cộng trực tiếp đầu vào $x$ (đường nối tắt) với hai tầng tuyến tính kèm chuẩn hóa tầng (LN), hàm kích hoạt SiLU và Dropout.
+Đầu vào của mạng Student là $968$ đặc trưng hình học trích từ $478$ điểm mốc MediaPipe (gồm
+$468$ điểm khuôn mặt và $10$ điểm mống mắt). Kiến trúc mạng đa tầng phần dư (khoảng $2{,}28$
+triệu tham số) được tóm tắt tại Bảng \ref{tab:sc_student_arch}, trong đó mỗi khối phần dư
+$\text{ResBlock}$ cộng trực tiếp đầu vào $x$ (đường nối tắt) với hai tầng tuyến tính kèm chuẩn
+hóa tầng (LN), hàm kích hoạt SiLU và Dropout.
 
 \begin{table}[H]
     \centering
@@ -142,41 +306,79 @@ Tập $5{,}000$ mẫu từ Giai đoạn 1 được tách theo tỷ lệ $90\%$ h
         \hline
         \textbf{Khối} & \textbf{Chiều dữ liệu} & \textbf{Thành phần xử lý} \\
         \hline
-        Đầu vào & $968$ & $956$ tọa độ $(x, y)$ căn tâm, chuẩn hóa tỷ lệ và $12$ tỷ lệ góc quay, ngũ quan \\
+        Đầu vào &
+            $968$ &
+            $956$ tọa độ $(x, y)$ căn tâm, chuẩn hóa tỷ lệ và $12$ tỷ lệ góc quay, ngũ quan \\
         \hline
-        Tầng ẩn 1 & $968 \to 384$ & Chiếu tuyến tính (LN, SiLU, Dropout) + $2$ khối phần dư $\text{ResBlock}(384)$ \\
+        Tầng ẩn 1 &
+            $968 \to 384$ &
+            Chiếu tuyến tính (LN, SiLU, Dropout) + $2$ khối phần dư $\text{ResBlock}(384)$ \\
         \hline
-        Tầng ẩn 2 & $384 \to 512$ & Chiếu tuyến tính (LN, SiLU, Dropout) + $2$ khối phần dư $\text{ResBlock}(512)$ \\
+        Tầng ẩn 2 &
+            $384 \to 512$ &
+            Chiếu tuyến tính (LN, SiLU, Dropout) + $2$ khối phần dư $\text{ResBlock}(512)$ \\
         \hline
-        Hai nhánh đầu ra & $512 \to 108$ và $512 \to 3$ & Nhánh chính: $108$ thông số hình thái ($\tanh$); Nhánh phụ: $3$ góc quay đầu (chỉ lúc học) \\
+        Hai nhánh đầu ra &
+            $512 \to 108$ và $512 \to 3$ &
+            Nhánh chính: $108$ thông số hình thái ($\tanh$); Nhánh phụ: $3$ góc quay đầu (chỉ
+            lúc học) \\
         \hline
     \end{tabularx}
 \end{table}
 
 Đầu ra của mạng tách thành hai nhánh (Hình \ref{fig:sc_stage2_student}):
 \begin{itemize}
-    \item \textbf{Nhánh chính (giữ lại khi vận hành):} Dự đoán $108$ trọng số hình thái qua hàm chặn biên độ an toàn $\hat{w} = \alpha \cdot \tanh(\text{Linear}(512 \to 108))$, gồm $60$ thông số được tinh chỉnh ($9$ sọ--trán, $3$ cung mày, $11$ mắt--mí, $20$ mũi, $4$ gò má, $5$ môi khép và $8$ hàm--cằm) và $48$ thông số cố định về mặt giải phẫu (khóa dáng môi khép tự nhiên để tránh hở khe răng). Việc giữ đủ $108$ đầu ra giúp đồng nhất định dạng vector với bộ thanh trượt chỉnh tay của MPFB v2 trong Unity 6 và thuận tiện khi mở khóa thêm kênh ở Giai đoạn 2.
-    \item \textbf{Nhánh phụ (chỉ dùng lúc huấn luyện):} Dự đoán $3$ góc quay đầu $[\text{pitch}, \text{yaw}, \text{roll}]$ nhằm ép mạng tách biệt góc chụp camera khỏi cấu trúc xương mặt 3D.
+    \item \textbf{Nhánh chính (giữ lại khi vận hành):} Dự đoán $108$ trọng số hình thái qua hàm
+        chặn biên độ an toàn $\hat{w} = \alpha \cdot \tanh(\text{Linear}(512 \to 108))$, gồm
+        $60$ thông số được tinh chỉnh ($9$ sọ--trán, $3$ cung mày, $11$ mắt--mí, $20$ mũi, $4$
+        gò má, $5$ môi khép và $8$ hàm--cằm) và $48$ thông số cố định về mặt giải phẫu (khóa
+        dáng môi khép tự nhiên để tránh hở khe răng). Việc giữ đủ $108$ đầu ra giúp đồng nhất
+        định dạng vector với bộ thanh trượt chỉnh tay của MPFB v2 trong Unity 6 và thuận tiện
+        khi mở khóa thêm kênh ở Giai đoạn 2.
+    \item \textbf{Nhánh phụ (chỉ dùng lúc huấn luyện):} Dự đoán $3$ góc quay đầu
+        $[\text{pitch}, \text{yaw}, \text{roll}]$ nhằm ép mạng tách biệt góc chụp camera khỏi
+        cấu trúc xương mặt 3D.
 \end{itemize}
 
-Mạng được huấn luyện trong $60$ vòng (epoch) bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin, kèm tăng cường lật gương và nhiễu nhỏ tọa độ điểm mốc) theo hàm mất mát tổng hợp sáu thành phần:
+Mạng được huấn luyện trong $60$ vòng (epoch) bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm
+cosin, kèm tăng cường lật gương và nhiễu nhỏ tọa độ điểm mốc) theo hàm mất mát tổng hợp sáu
+thành phần:
 \[
-    \mathcal{L}_{\text{SC}} = \lambda_{w}\,\mathcal{L}_{w} + \lambda_{3\text{D}}\,\mathcal{L}_{3\text{D}} + \lambda_{\text{cos}}\,\mathcal{L}_{\text{cos}} + \lambda_{\text{mag}}\,\mathcal{L}_{\text{mag}} + \lambda_{\text{lock}}\,\mathcal{L}_{\text{lock}} + \lambda_{\text{pose}}\,\mathcal{L}_{\text{pose}}
+    \mathcal{L}_{\text{SC}} = \lambda_{w}\,\mathcal{L}_{w} +
+    \lambda_{3\text{D}}\,\mathcal{L}_{3\text{D}} +
+    \lambda_{\text{cos}}\,\mathcal{L}_{\text{cos}} +
+    \lambda_{\text{mag}}\,\mathcal{L}_{\text{mag}} +
+    \lambda_{\text{lock}}\,\mathcal{L}_{\text{lock}} +
+    \lambda_{\text{pose}}\,\mathcal{L}_{\text{pose}}
 \]
-trong đó từng thành phần đảm nhiệm một vai trò riêng (các trọng số $\lambda$ được cân chỉnh thực nghiệm để cân bằng thang đo giữa các thành phần):
+trong đó từng thành phần đảm nhiệm một vai trò riêng (các trọng số $\lambda$ được cân chỉnh thực
+nghiệm để cân bằng thang đo giữa các thành phần):
 \begin{itemize}
-    \item \textbf{$\mathcal{L}_{w}$ (Smooth L1 trên thông số):} Khớp trực tiếp $60$ thông số hình thái với nhãn Teacher.
-    \item \textbf{$\mathcal{L}_{3\text{D}}$ (Smooth L1 theo mili-mét trên đỉnh lưới 3D):} Đo trực tiếp sai lệch hình khối và ưu tiên các vùng dễ nhận diện (mũi, hàm--cằm, gò má, viền mắt, trán), vì các thông số khác nhau tạo mức biến dạng 3D rất khác nhau.
-    \item \textbf{$\mathcal{L}_{\text{cos}}$ (mất mát tương đồng cosin):} Bảo toàn hướng biến dạng nhằm giữ nét đặc trưng riêng của từng khuôn mặt.
-    \item \textbf{$\mathcal{L}_{\text{mag}}$ (Smooth L1 theo chuẩn $L_2$):} Giữ đúng độ lớn biến dạng, ngăn hiện tượng mạng chọn phương án an toàn kéo mọi khuôn mặt về dạng trung bình.
-    \item \textbf{$\mathcal{L}_{\text{lock}}$ (MSE trên các thông số khóa):} Giữ cố định $48$ thông số khóa giải phẫu (như dáng môi khép tự nhiên) tại giá trị mặc định.
-    \item \textbf{$\mathcal{L}_{\text{pose}}$ (Smooth L1 trên góc đầu):} Giám sát nhánh phụ $3$ góc quay đầu để ép phần thân mạng phân tách biến dạng do góc chụp camera khỏi cấu trúc xương mặt 3D.
+    \item \textbf{$\mathcal{L}_{w}$ (Smooth L1 trên thông số):} Khớp trực tiếp $60$ thông số
+        hình thái với nhãn Teacher.
+    \item \textbf{$\mathcal{L}_{3\text{D}}$ (Smooth L1 theo mili-mét trên đỉnh lưới 3D):} Đo
+        trực tiếp sai lệch hình khối và ưu tiên các vùng dễ nhận diện (mũi, hàm--cằm, gò má,
+        viền mắt, trán), vì các thông số khác nhau tạo mức biến dạng 3D rất khác nhau.
+    \item \textbf{$\mathcal{L}_{\text{cos}}$ (mất mát tương đồng cosin):} Bảo toàn hướng biến
+        dạng nhằm giữ nét đặc trưng riêng của từng khuôn mặt.
+    \item \textbf{$\mathcal{L}_{\text{mag}}$ (Smooth L1 theo chuẩn $L_2$):} Giữ đúng độ lớn biến
+        dạng, ngăn hiện tượng mạng chọn phương án an toàn kéo mọi khuôn mặt về dạng trung bình.
+    \item \textbf{$\mathcal{L}_{\text{lock}}$ (MSE trên các thông số khóa):} Giữ cố định $48$
+        thông số khóa giải phẫu (như dáng môi khép tự nhiên) tại giá trị mặc định.
+    \item \textbf{$\mathcal{L}_{\text{pose}}$ (Smooth L1 trên góc đầu):} Giám sát nhánh phụ $3$
+        góc quay đầu để ép phần thân mạng phân tách biến dạng do góc chụp camera khỏi cấu trúc
+        xương mặt 3D.
 \end{itemize}
 
-Khi xuất sang định dạng ONNX để chạy thực tế trong Unity 6, nhánh phụ dự đoán góc đầu và toàn bộ tổ hợp Teacher được loại bỏ hoàn toàn, chỉ giữ lại phần thân mạng và nhánh chính thành tệp mô hình $8{,}71\text{ MB}$ mỗi giới tính (tốc độ xử lý và sai số kiểm định trình bày tại Chương 6).
+Khi xuất sang định dạng ONNX để chạy thực tế trong Unity 6, nhánh phụ dự đoán góc đầu và toàn bộ
+tổ hợp Teacher được loại bỏ hoàn toàn, chỉ giữ lại phần thân mạng và nhánh chính thành tệp mô
+hình $8{,}71\text{ MB}$ mỗi giới tính (tốc độ xử lý và sai số kiểm định trình bày tại Chương 6).
 
 \subsubsection{Nhánh xử lý bề mặt da, bản đồ pháp tuyến, vật liệu mắt và hệ thống tóc 3D}
-Sau khi mạng Student biến dạng xong lưới khuôn mặt 3D, nhánh xử lý bề mặt (tổng hợp ở Nhánh 2 của Hình \ref{fig:pipeline_sc}) tiếp nhận ảnh chân dung gốc cùng lưới 3D đã biến dạng để tạo bản đồ da và bản đồ pháp tuyến tương thích với nhân vật MPFB v2. Hình \ref{fig:sc_texture_stages} minh họa trực tiếp kết quả trung gian qua năm bước liên tiếp trên một mẫu chân dung thực tế.
+Sau khi mạng Student biến dạng xong lưới khuôn mặt 3D, nhánh xử lý bề mặt (tổng hợp ở Nhánh 2
+của Hình \ref{fig:pipeline_sc}) tiếp nhận ảnh chân dung gốc cùng lưới 3D đã biến dạng để tạo bản
+đồ da và bản đồ pháp tuyến tương thích với nhân vật MPFB v2. Hình \ref{fig:sc_texture_stages}
+minh họa trực tiếp kết quả trung gian qua năm bước liên tiếp trên một mẫu chân dung thực tế.
 
 \begin{figure}[H]
     \centering
@@ -186,15 +388,46 @@ Sau khi mạng Student biến dạng xong lưới khuôn mặt 3D, nhánh xử l
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{Chiếu ngược ảnh da lên lưới 3D và tách vùng mắt, răng (Hình \ref{fig:sc_texture_stages}a--b):} Tham khảo ý tưởng chiếu ngược từ \textbf{MeInGame} \cite{meingame}, nhóm tự hiện thực phép chiếu màu da từ ảnh chân dung lên lưới mặt 3D đã biến dạng bằng \textbf{PyTorch3D} \cite{pytorch3d}, đồng thời dùng mặt nạ loại trừ vùng hốc mắt (giữ nguyên nhãn cầu 3D xoay độc lập) và lọc bỏ vệt men răng trắng khi ảnh gốc đang cười.
-    \item \textbf{Khử bóng lệch theo đối xứng khuôn mặt và lọc bỏ lông mày 2D (Hình \ref{fig:sc_texture_stages}b--c):} Dựa trên tính đối xứng hai bên khuôn mặt trong không gian màu Lab, hệ thống tự động cân bằng vùng bị bóng đổ lệch một bên (hoặc vùng bị tóc mái che khuất) bằng thông tin từ nửa mặt đủ sáng, giúp đều ánh sáng mà vẫn giữ chi tiết da thật. Tiếp đó, lớp lông mày 2D trên bản đồ da được lọc bỏ để lớp lông mày 3D của nhân vật hiển thị sắc nét, không bị chồng bóng hai lớp.
-    \item \textbf{Cân bằng sắc tố da và hòa trộn biên cổ đa tầng (Hình \ref{fig:sc_texture_stages}c--d):} Sắc tố da nền toàn thân được điều chỉnh theo tông da ảnh gốc trong không gian màu Lab, rồi hòa trộn chuyển sắc đa tầng trên dải biên rộng $64$ điểm ảnh để làm mượt đường ranh giới ghép giữa vùng mặt với vùng cổ và tai.
-    \item \textbf{Tạo bản đồ pháp tuyến mịn (Hình \ref{fig:sc_texture_stages}d--e):} Từ thành phần độ sáng tần số trung của bản đồ da (đã lọc bỏ nhiễu hạt cao tần để tránh bề mặt bị sần sùi), hệ thống trích bản đồ pháp tuyến mịn cho các nếp giải phẫu như sống mũi, rãnh cười, kết hợp mặt nạ vùng cung mày trích từ bước chiếu ngược trước đó để tạo độ nổi nhẹ cho vùng lông mày.
-    \item \textbf{Vật liệu mắt phản xạ tự nhiên và hệ thống 14 kiểu tóc 3D:} Bề mặt mống mắt và củng mạc được cấu hình độ mịn cao kết hợp lớp phủ bóng ngoài (Clear Coat) tạo đốm sáng tự nhiên trên giác mạc, đồng thời chuẩn hóa ngưỡng sáng tối thiểu của mống mắt để vân mắt luôn rõ nét kể cả với ảnh mắt tối màu. Hệ thống tóc gồm $14$ kiểu tóc 3D dùng chung cho cả hai giới cùng chế độ không tóc ($15$ lựa chọn), gắn khớp theo từng giới tính và tự động lấy mẫu màu tóc từ vùng viền trán của ảnh chân dung đầu vào.
+    \item \textbf{Chiếu ngược ảnh da lên lưới 3D và tách vùng mắt, răng (Hình
+        \ref{fig:sc_texture_stages}a--b):} Tham khảo ý tưởng chiếu ngược từ \textbf{MeInGame}
+        \cite{meingame}, nhóm tự hiện thực phép chiếu màu da từ ảnh chân dung lên lưới mặt 3D đã
+        biến dạng bằng \textbf{PyTorch3D} \cite{pytorch3d}, đồng thời dùng mặt nạ loại trừ vùng
+        hốc mắt (giữ nguyên nhãn cầu 3D xoay độc lập) và lọc bỏ vệt men răng trắng khi ảnh gốc
+        đang cười.
+    \item \textbf{Khử bóng lệch theo đối xứng khuôn mặt và lọc bỏ lông mày 2D (Hình
+        \ref{fig:sc_texture_stages}b--c):} Dựa trên tính đối xứng hai bên khuôn mặt trong không
+        gian màu Lab, hệ thống tự động cân bằng vùng bị bóng đổ lệch một bên (hoặc vùng bị tóc
+        mái che khuất) bằng thông tin từ nửa mặt đủ sáng, giúp đều ánh sáng mà vẫn giữ chi tiết
+        da thật. Tiếp đó, lớp lông mày 2D trên bản đồ da được lọc bỏ để lớp lông mày 3D của nhân
+        vật hiển thị sắc nét, không bị chồng bóng hai lớp.
+    \item \textbf{Cân bằng sắc tố da và hòa trộn biên cổ đa tầng (Hình
+        \ref{fig:sc_texture_stages}c--d):} Sắc tố da nền toàn thân được điều chỉnh theo tông da
+        ảnh gốc trong không gian màu Lab, rồi hòa trộn chuyển sắc đa tầng trên dải biên rộng
+        $64$ điểm ảnh để làm mượt đường ranh giới ghép giữa vùng mặt với vùng cổ và tai.
+    \item \textbf{Tạo bản đồ pháp tuyến mịn (Hình \ref{fig:sc_texture_stages}d--e):} Từ thành
+        phần độ sáng tần số trung của bản đồ da (đã lọc bỏ nhiễu hạt cao tần để tránh bề mặt bị
+        sần sùi), hệ thống trích bản đồ pháp tuyến mịn cho các nếp giải phẫu như sống mũi, rãnh
+        cười, kết hợp mặt nạ vùng cung mày trích từ bước chiếu ngược trước đó để tạo độ nổi nhẹ
+        cho vùng lông mày.
+    \item \textbf{Vật liệu mắt phản xạ tự nhiên và hệ thống 14 kiểu tóc 3D:} Bề mặt mống mắt và
+        củng mạc được cấu hình độ mịn cao kết hợp lớp phủ bóng ngoài (Clear Coat) tạo đốm sáng
+        tự nhiên trên giác mạc, đồng thời chuẩn hóa ngưỡng sáng tối thiểu của mống mắt để vân
+        mắt luôn rõ nét kể cả với ảnh mắt tối màu. Hệ thống tóc gồm $14$ kiểu tóc 3D dùng chung
+        cho cả hai giới cùng chế độ không tóc ($15$ lựa chọn), gắn khớp theo từng giới tính và
+        tự động lấy mẫu màu tóc từ vùng viền trán của ảnh chân dung đầu vào.
 \end{itemize}
 
 \subsubsection{Đánh giá ưu và nhược điểm của giải pháp Smart Customization tự xây dựng}
 \begin{itemize}
-    \item \textbf{Ưu điểm:} Tự chủ hoàn toàn về thuật toán trên chuỗi mô hình mã nguồn mở từ giai đoạn sinh nhãn huấn luyện (Google GNM Head v3.0, Depth Anything V2 Small, FairFace) đến khi vận hành thực tế (MediaPipe, ONNX, PyTorch3D, MPFB v2); mô hình hình học siêu nhẹ ($8{,}71\text{ MB}$ mỗi giới tính); bảo toàn toàn bộ hệ khung xương hoạt họa của MPFB v2; giữ trung thực nét nhận dạng khuôn mặt gốc kèm bản đồ pháp tuyến mịn và thời gian xử lý thực tế trong vài giây (chi tiết đo đạc tại Chương 6).
-    \item \textbf{Nhược điểm:} Giao diện tùy biến hiện mới nằm ở màn thử nghiệm riêng chưa gắn vào sảnh chính; sai số hình học 3D kiểm định được đo so với nhãn của tổ hợp Teacher GNM chứ chưa đo trên tập quét 3D chuẩn độc lập (ground truth); chất lượng còn nhạy với ảnh chụp nghiêng góc lớn hoặc ngược sáng cực đoan; vẫn cần GPU rời hoặc dịch vụ máy chủ khi triển khai rộng rãi ở Giai đoạn 2.
+    \item \textbf{Ưu điểm:} Tự chủ hoàn toàn về thuật toán trên chuỗi mô hình mã nguồn mở từ
+        giai đoạn sinh nhãn huấn luyện (Google GNM Head v3.0, Depth Anything V2 Small, FairFace)
+        đến khi vận hành thực tế (MediaPipe, ONNX, PyTorch3D, MPFB v2); mô hình hình học siêu
+        nhẹ ($8{,}71\text{ MB}$ mỗi giới tính); bảo toàn toàn bộ hệ khung xương hoạt họa của
+        MPFB v2; giữ trung thực nét nhận dạng khuôn mặt gốc kèm bản đồ pháp tuyến mịn và thời
+        gian xử lý thực tế trong vài giây (chi tiết đo đạc tại Chương 6).
+    \item \textbf{Nhược điểm:} Giao diện tùy biến hiện mới nằm ở màn thử nghiệm riêng chưa gắn
+        vào sảnh chính; sai số hình học 3D kiểm định được đo so với nhãn của tổ hợp Teacher GNM
+        chứ chưa đo trên tập quét 3D chuẩn độc lập (ground truth); chất lượng còn nhạy với ảnh
+        chụp nghiêng góc lớn hoặc ngược sáng cực đoan; vẫn cần GPU rời hoặc dịch vụ máy chủ khi
+        triển khai rộng rãi ở Giai đoạn 2.
 \end{itemize}

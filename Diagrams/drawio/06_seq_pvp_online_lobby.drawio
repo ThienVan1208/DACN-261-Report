@@ -1,54 +1,179 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <mxfile host="app.diagrams.net" type="device">
   <diagram id="page1" name="Sequence PvP Online Lobby">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="520" math="0" shadow="0">
+    <mxGraphModel dx="1280" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="880" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s1" value="1. Host chọn Region &amp;&#10;CreateRoomAsync (GameMode.Shared)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="60" y="60" width="230" height="70" as="geometry" />
+
+        <!-- Title -->
+        <mxCell id="title" value="LƯỢC ĐỒ TUẦN TỰ: XÁC THỰC, TẠO/GHÉP PHÒNG, KIỂM ĐỊNH ĐỘI HÌNH VÀ KHỞI TẠO TRẬN" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="80" y="12" width="1120" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="s2" value="2. Client nhập RoomID &amp;&#10;JoinRoomAsync (GameMode.Shared)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="340" y="60" width="230" height="70" as="geometry" />
+
+        <!-- Actors / Lifelines Headers -->
+        <mxCell id="a1" value="&lt;b&gt;Người chơi A&lt;/b&gt;&lt;br&gt;(Unity Client)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="55" width="180" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="s3" value="3. Client gửi&#10;MSG_MAP_PLAYER_NAME &amp;&#10;MSG_REQUEST_SLOT_SYNC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="620" y="60" width="250" height="80" as="geometry" />
+        <mxCell id="a2" value="&lt;b&gt;Supabase&lt;/b&gt;&lt;br&gt;(Auth OAuth 2.0 + PostgreSQL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#6d28d9;strokeWidth=2;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="350" y="55" width="210" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="s4" value="4. Host Broadcast&#10;MSG_SLOTS_UPDATE&#10;(White/Black/Spectator)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="620" y="210" width="250" height="80" as="geometry" />
+        <mxCell id="a3" value="&lt;b&gt;Dedicated Server&lt;/b&gt;&lt;br&gt;(ASP.NET Core trên Render)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;strokeWidth=2;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="680" y="55" width="220" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="s5" value="5. Hai bên chỉnh Squad (12 Slots)&#10;&amp; gửi MSG_READY_UPDATE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="340" y="210" width="230" height="80" as="geometry" />
+        <mxCell id="a4" value="&lt;b&gt;Người chơi B&lt;/b&gt;&lt;br&gt;(Unity Client)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="55" width="180" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="s6" value="6. Host kiểm tra cả 2 Ready &amp;&#10;sinh MatchSeed + Obstacles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="60" y="210" width="230" height="80" as="geometry" />
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#64748b;strokeWidth=1.5;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="105" as="sourcePoint" />
+            <mxPoint x="150" y="845" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="s7" value="7. Host Broadcast MSG_MATCH_INIT&#10;(Seed, WhiteSquad, BlackSquad, Obstacles)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#6d28d9;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="200" y="360" width="360" height="80" as="geometry" />
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#64748b;strokeWidth=1.5;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="105" as="sourcePoint" />
+            <mxPoint x="455" y="845" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="s8" value="8. Cả 2 máy nạp PvPOnlScene &amp;&#10;PvPOnlModeBootstrapper khởi tạo trận" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#6d28d9;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="620" y="360" width="280" height="80" as="geometry" />
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#64748b;strokeWidth=1.5;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="105" as="sourcePoint" />
+            <mxPoint x="790" y="845" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="s1" target="s2">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#64748b;strokeWidth=1.5;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="105" as="sourcePoint" />
+            <mxPoint x="1110" y="845" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="s2" target="s3">
-          <mxGeometry relative="1" as="geometry" />
+
+        <!-- Step 1: OAuth Login -->
+        <mxCell id="m1" value="1. Đăng nhập OAuth 2.0 (Google / Facebook)" style="endArrow=classic;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="145" as="sourcePoint" />
+            <mxPoint x="455" y="145" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="s3" target="s4">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="m2" value="2. Trả mã phiên JWT &amp;amp; thông tin tài khoản" style="endArrow=classic;dashed=1;html=1;strokeColor=#6d28d9;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="185" as="sourcePoint" />
+            <mxPoint x="150" y="185" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="s4" target="s5">
-          <mxGeometry relative="1" as="geometry" />
+
+        <!-- Step 3: Open WebSocket -->
+        <mxCell id="m3" value="3. Mở kết nối WebSockets kèm mã JWT (tương tự cho Người chơi B)" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="230" as="sourcePoint" />
+            <mxPoint x="790" y="230" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="s5" target="s6">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="m4" value="4. Xác thực JWT, đăng ký phiên duy nhất &amp;amp; bật Heartbeat (5s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#047857;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="640" y="248" width="300" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="s6" target="s7">
-          <mxGeometry relative="1" as="geometry" />
+
+        <!-- ALT Frame: Custom Room vs Matchmaking -->
+        <mxCell id="alt_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="80" y="305" width="1090" height="255" as="geometry" />
         </mxCell>
-        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="s7" target="s8">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="alt_lbl" value="&lt;b&gt;alt&lt;/b&gt;  [Chọn chế độ vào phòng]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;fontSize=11;fontFamily=Helvetica;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="305" width="190" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 1: Custom Room -->
+        <mxCell id="b1_lbl" value="[Phòng tùy chỉnh theo mã 6 ký tự]" style="text;html=1;align=left;fontSize=11;fontStyle=1;fontColor=#1e3a8a;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="95" y="335" width="230" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m5a" value="5a. Yêu cầu tạo phòng -&gt; Server trả mã phòng 6 ký tự (A cầm Trắng)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="375" as="sourcePoint" />
+            <mxPoint x="790" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5b" value="5b. Nhập mã phòng 6 ký tự (B cầm Đen; khán giả có thể vào xem)" style="endArrow=classic;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="408" as="sourcePoint" />
+            <mxPoint x="790" y="408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="alt_div" value="" style="endArrow=none;dashed=1;strokeColor=#334155;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="428" as="sourcePoint" />
+            <mxPoint x="1170" y="428" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Branch 2: Auto Matchmaking -->
+        <mxCell id="b2_lbl" value="[Ghép trận tự động (Đấu thường / Đấu hạng)]" style="text;html=1;align=left;fontSize=11;fontStyle=1;fontColor=#065f46;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="95" y="434" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m6a" value="6a. Vào hàng đợi ghép trận" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="472" as="sourcePoint" />
+            <mxPoint x="790" y="472" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6b" value="6b. Vào hàng đợi ghép trận" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="472" as="sourcePoint" />
+            <mxPoint x="790" y="472" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6c" value="6c. Đọc điểm Elo từ PostgreSQL" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#6d28d9;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="505" as="sourcePoint" />
+            <mxPoint x="455" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6d" value="6d. Quét ghép cặp mỗi 1s (±100 Elo, nới +50/10s) &amp;amp; phân ngẫu nhiên Trắng/Đen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#047857;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="595" y="518" width="390" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Step 7: Submit Squad & Ready -->
+        <mxCell id="m7a" value="7a. Gửi đội hình &amp;amp; xác nhận Sẵn sàng" style="endArrow=classic;html=1;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="605" as="sourcePoint" />
+            <mxPoint x="790" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7b" value="7b. Gửi đội hình &amp;amp; xác nhận Sẵn sàng" style="endArrow=classic;html=1;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="605" as="sourcePoint" />
+            <mxPoint x="790" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 8: Server Authoritative Init -->
+        <mxCell id="m8" value="&lt;b&gt;8. Khởi tạo trận đấu trên Dedicated Server (Lõi C# thuần)&lt;/b&gt;&lt;br&gt;Kiểm định ngân sách 12 điểm • Sinh 1–2 vật cản trung tuyến • Đặt 2 quân Vua &amp;amp; bàn cờ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=1.8;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="550" y="635" width="480" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Step 9: Broadcast Match Start -->
+        <mxCell id="m9a" value="9a. Phát gói Bắt đầu trận (Trạng thái bàn cờ + đồng hồ 60s)" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.8;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="725" as="sourcePoint" />
+            <mxPoint x="150" y="725" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9b" value="9b. Phát gói Bắt đầu trận" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.8;fontSize=11;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="725" as="sourcePoint" />
+            <mxPoint x="1110" y="725" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 10: Load Scene -->
+        <mxCell id="m10a" value="10. Nạp cảnh thi đấu 3D" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="65" y="765" width="170" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="m10b" value="10. Nạp cảnh thi đấu 3D" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="765" width="170" height="36" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -1,7 +1,11 @@
 \section{Đặc tả chi tiết các lược đồ hệ thống}
 
 \subsection{Lược đồ Use-case tổng thể và đặc tả kịch bản}
-Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia hệ thống (Người chơi chính, Người chơi 2 / Đối thủ trực tuyến, Khán giả và Tác nhân AI) cùng $12$ Use-case trải dài từ khâu chuẩn bị đội hình, xác thực và quản lý phòng chơi trực tuyến đến vòng lặp thi đấu trên bàn cờ $6 \times 6$. Kịch bản chi tiết của toàn bộ $12$ Use-case này được đặc tả tại Bảng \ref{tab:usecase_specs}.
+Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia hệ thống (Người chơi chính,
+Người chơi 2 / Đối thủ trực tuyến, Khán giả và Tác nhân AI) cùng $12$ Use-case trải dài từ khâu
+chuẩn bị đội hình, xác thực và quản lý phòng chơi trực tuyến đến vòng lặp thi đấu trên bàn cờ
+$6 \times 6$. Kịch bản chi tiết của toàn bộ $12$ Use-case này được đặc tả tại Bảng
+\ref{tab:usecase_specs}.
 
 \begin{figure}[H]
     \centering
@@ -15,43 +19,176 @@ Hình \ref{fig:usecase_overview} mô tả tổng thể các tác nhân tham gia 
     \caption{Đặc tả kịch bản cho 12 Use-case của hệ thống}
     \label{tab:usecase_specs} \\
     \hline
-    \textbf{Use-case} & \textbf{Tác nhân và tiền điều kiện} & \textbf{Luồng sự kiện chính} & \textbf{Luồng ngoại lệ và ràng buộc} \\
+    \textbf{Use-case} &
+        \textbf{Tác nhân và tiền điều kiện} &
+        \textbf{Luồng sự kiện chính} &
+        \textbf{Luồng ngoại lệ và ràng buộc} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Use-case} & \textbf{Tác nhân và tiền điều kiện} & \textbf{Luồng sự kiện chính} & \textbf{Luồng ngoại lệ và ràng buộc} \\
+    \textbf{Use-case} &
+        \textbf{Tác nhân và tiền điều kiện} &
+        \textbf{Luồng sự kiện chính} &
+        \textbf{Luồng ngoại lệ và ràng buộc} \\
     \hline
     \endhead
     \hline
     \endfoot
-        UC01: Xây dựng và lưu đội hình & Người chơi chính; đang ở màn hình chính. & (1) Mở màn hình xây dựng đội hình; (2) Kéo thả quân cờ vào các ô trống thuộc hai hàng sân nhà (12 ô, trừ ô đặt Vua cố định); (3) Hệ thống tự động tính tổng điểm đội hình theo thời gian thực trong hạn mức $12$ điểm; (4) Nhấn Lưu để lưu cấu hình đội hình xuống bộ nhớ máy. & Nếu tổng điểm vượt quá hạn mức $12$, chọn loại quân không được phép bố trí sẵn trước trận (quân Hậu) hoặc đặt vào ô đã có quân/Vua, thao tác sẽ bị chặn kèm thông báo rõ ràng. \\
+        UC01: Xây dựng và lưu đội hình &
+            Người chơi chính; đang ở màn hình chính. &
+            (1) Mở màn hình xây dựng đội hình; (2) Kéo thả quân cờ vào các ô trống thuộc hai
+            hàng sân nhà (12 ô, trừ ô đặt Vua cố định); (3) Hệ thống tự động tính tổng điểm đội
+            hình theo thời gian thực trong hạn mức $12$ điểm; (4) Nhấn Lưu để lưu cấu hình đội
+            hình xuống bộ nhớ máy. &
+            Nếu tổng điểm vượt quá hạn mức $12$, chọn loại quân không được phép bố trí sẵn trước
+            trận (quân Hậu) hoặc đặt vào ô đã có quân/Vua, thao tác sẽ bị chặn kèm thông báo rõ
+            ràng. \\
         \hline
-        UC02: Cài đặt tên người chơi và hệ thống & Người chơi chính; đang ở màn hình chính. & (1) Mở hộp thoại Cài đặt từ màn hình chính; (2) Tại mục Cài đặt chung, nhập tên hiển thị của người chơi và nhấn xác nhận; (3) Hệ thống loại bỏ khoảng trắng thừa, lưu cấu hình xuống bộ nhớ máy và cập nhật ngay cho các phiên trực tuyến về sau. & Nếu để trống hoặc chỉ nhập khoảng trắng, hệ thống tự động đặt tên mặc định là ``Player''. Nếu việc đọc hoặc ghi tệp cấu hình gặp sự cố, hệ thống giữ nguyên tên hiện hành mà không làm gián đoạn ứng dụng. Các nhóm tùy chọn đồ họa, âm thanh và điều khiển hiện ở dạng khung chờ để mở rộng ở Giai đoạn 2. \\
+        UC02: Cài đặt tên người chơi và hệ thống &
+            Người chơi chính; đang ở màn hình chính. &
+            (1) Mở hộp thoại Cài đặt từ màn hình chính; (2) Tại mục Cài đặt chung, nhập tên hiển
+            thị của người chơi và nhấn xác nhận; (3) Hệ thống loại bỏ khoảng trắng thừa, lưu cấu
+            hình xuống bộ nhớ máy và cập nhật ngay cho các phiên trực tuyến về sau. &
+            Nếu để trống hoặc chỉ nhập khoảng trắng, hệ thống tự động đặt tên mặc định là
+            ``Player''. Nếu việc đọc hoặc ghi tệp cấu hình gặp sự cố, hệ thống giữ nguyên tên
+            hiện hành mà không làm gián đoạn ứng dụng. Các nhóm tùy chọn đồ họa, âm thanh và
+            điều khiển hiện ở dạng khung chờ để mở rộng ở Giai đoạn 2. \\
         \hline
-        UC03: Tùy biến nhân vật 3D từ ảnh chân dung (Màn thử nghiệm) & Người chơi chính; đang mở màn hình thử nghiệm tùy biến và bộ xử lý ảnh cục bộ đã sẵn sàng. & (1) Chọn giới tính (Nam/Nữ) và tải lên ảnh chân dung 2D trên giao diện thử nghiệm; (2) Hệ thống phân tích ảnh bằng bộ xử lý cục bộ để tái tạo hình khối khuôn mặt ($60$ thông số hình thái), chiếu màu da, khử bóng lệch và tạo độ nổi bề mặt lên mô hình 3D; (3) Hiển thị kết quả xem trước kèm màu mắt, màu tóc tự nhận diện và cho phép tinh chỉnh thủ công khuôn mặt hoặc đổi giữa $14$ kiểu tóc 3D (cùng chế độ không tóc). & Nếu ảnh đầu vào không phát hiện được khuôn mặt hoặc quá trình phân tích gặp sự cố, hệ thống giữ nguyên nhân vật mặc định và hiển thị thông báo lỗi mà không gây treo ứng dụng. Ở Giai đoạn 1, tính năng dừng ở mức xem trước trên màn hình thử nghiệm độc lập; việc nối từ màn hình chính và lưu/gắn nhân vật vào trận đấu sẽ hoàn thiện ở Giai đoạn 2. \\
+        UC03: Tùy biến nhân vật 3D từ ảnh chân dung (Màn thử nghiệm) &
+            Người chơi chính; đang mở màn hình thử nghiệm tùy biến và bộ xử lý ảnh cục bộ đã sẵn
+            sàng. &
+            (1) Chọn giới tính (Nam/Nữ) và tải lên ảnh chân dung 2D trên giao diện thử nghiệm;
+            (2) Hệ thống phân tích ảnh bằng bộ xử lý cục bộ để tái tạo hình khối khuôn mặt ($60$
+            thông số hình thái), chiếu màu da, khử bóng lệch và tạo độ nổi bề mặt lên mô hình
+            3D; (3) Hiển thị kết quả xem trước kèm màu mắt, màu tóc tự nhận diện và cho phép
+            tinh chỉnh thủ công khuôn mặt hoặc đổi giữa $14$ kiểu tóc 3D (cùng chế độ không
+            tóc). &
+            Nếu ảnh đầu vào không phát hiện được khuôn mặt hoặc quá trình phân tích gặp sự cố,
+            hệ thống giữ nguyên nhân vật mặc định và hiển thị thông báo lỗi mà không gây treo
+            ứng dụng. Ở Giai đoạn 1, tính năng dừng ở mức xem trước trên màn hình thử nghiệm độc
+            lập; việc nối từ màn hình chính và lưu/gắn nhân vật vào trận đấu sẽ hoàn thiện ở
+            Giai đoạn 2. \\
         \hline
-        UC04: Đăng nhập tài khoản và quản lý phiên trực tuyến & Người chơi chính; có kết nối Internet và đang ở màn hình sảnh chờ trực tuyến. & (1) Đăng nhập qua Google hoặc Facebook thông qua Supabase Auth để nhận mã xác thực JWT; (2) Máy khách thiết lập kết nối WebSockets tới máy chủ chuyên dụng trên Render và xác thực mã JWT bằng khóa công khai; (3) Hệ thống tự khởi tạo hoặc nạp hồ sơ người chơi (tên hiển thị, ảnh đại diện, điểm Elo) và duy trì tín hiệu kiểm tra kết nối định kỳ. & Nếu tài khoản đăng nhập từ thiết bị khác, hệ thống tự ngắt phiên cũ để chỉ giữ duy nhất một phiên hoạt động. Nếu máy chủ đang ở trạng thái ngủ trên gói miễn phí Render, máy khách gửi yêu cầu đánh thức sớm và thông báo trạng thái kết nối. \\
+        UC04: Đăng nhập tài khoản và quản lý phiên trực tuyến &
+            Người chơi chính; có kết nối Internet và đang ở màn hình sảnh chờ trực tuyến. &
+            (1) Đăng nhập qua Google hoặc Facebook thông qua Supabase Auth để nhận mã xác thực
+            JWT; (2) Máy khách thiết lập kết nối WebSockets tới Dedicated Server trên Render
+            và xác thực mã JWT bằng khóa công khai; (3) Hệ thống tự khởi tạo hoặc nạp hồ sơ
+            người chơi (tên hiển thị, ảnh đại diện, điểm Elo) và duy trì tín hiệu kiểm tra kết
+            nối định kỳ. &
+            Nếu tài khoản đăng nhập từ thiết bị khác, hệ thống tự ngắt phiên cũ để chỉ giữ duy
+            nhất một phiên hoạt động. Nếu máy chủ đang ở trạng thái ngủ trên gói miễn phí
+            Render, máy khách gửi yêu cầu đánh thức sớm và thông báo trạng thái kết nối. \\
         \hline
-        UC05: Tạo phòng tùy chỉnh, tham gia theo mã hoặc ghép trận tự động & Người chơi chính, Đối thủ trực tuyến, Khán giả; đã đăng nhập và kết nối ổn định tới máy chủ chuyên dụng. & (1) Với phòng tùy chỉnh: chủ phòng tạo mã phòng $6$ ký tự (mặc định cầm Trắng), người chơi thứ hai nhập mã để vào cầm Đen, hoặc người xem nhập mã chọn vào vai trò Khán giả; (2) Với ghép trận tự động: người chơi chọn Đấu thường hoặc Đấu hạng để vào hàng đợi; máy chủ đọc điểm Elo từ cơ sở dữ liệu và tự ghép cặp mỗi giây (biên độ ban đầu $\pm 100$ Elo, mở rộng $+50$ Elo sau mỗi $10$ giây chờ) rồi phân ngẫu nhiên phe Trắng và Đen. & Nếu mã phòng không tồn tại hoặc phòng tùy chỉnh đã đủ hai người chơi chính (khi không chọn vào làm khán giả), máy chủ từ chối và trả thông báo rõ ràng. Riêng phòng tùy chỉnh hiện chưa có nút đổi phe Trắng/Đen trong phòng chờ. \\
+        UC05: Tạo phòng tùy chỉnh, tham gia theo mã hoặc ghép trận tự động &
+            Người chơi chính, Đối thủ trực tuyến, Khán giả; đã đăng nhập và kết nối ổn định tới
+            Dedicated Server. &
+            (1) Với phòng tùy chỉnh: chủ phòng tạo mã phòng $6$ ký tự (mặc định cầm Trắng),
+            người chơi thứ hai nhập mã để vào cầm Đen, hoặc người xem nhập mã chọn vào vai trò
+            Khán giả; (2) Với ghép trận tự động: người chơi chọn Đấu thường hoặc Đấu hạng để vào
+            hàng đợi; máy chủ đọc điểm Elo từ cơ sở dữ liệu và tự ghép cặp mỗi giây (biên độ ban
+            đầu $\pm 100$ Elo, mở rộng $+50$ Elo sau mỗi $10$ giây chờ) rồi phân ngẫu nhiên phe
+            Trắng và Đen. &
+            Nếu mã phòng không tồn tại hoặc phòng tùy chỉnh đã đủ hai người chơi chính (khi
+            không chọn vào làm khán giả), máy chủ từ chối và trả thông báo rõ ràng. Riêng phòng
+            tùy chỉnh hiện chưa có nút đổi phe Trắng/Đen trong phòng chờ. \\
         \hline
-        UC06: Xác nhận đội hình và sẵn sàng vào trận & Người chơi chính, Đối thủ trực tuyến; đã vào cùng một phòng đấu. & (1) Mỗi người chơi gửi đội hình cục bộ đã chọn (hạn mức $12$ điểm) lên máy chủ; (2) Máy chủ tự kiểm định tính hợp lệ của đội hình và cập nhật trạng thái sẵn sàng cho cả phòng; (3) Khi cả hai bên đều sẵn sàng, máy chủ tự sinh $1$--$2$ vật cản ngẫu nhiên ở vùng trung tuyến, đặt quân Vua, khởi tạo bàn cờ và phát tín hiệu bắt đầu trận đấu cho hai người chơi cùng khán giả. & Đội hình vượt quá ngân sách $12$ điểm, chứa quân bị khóa mua trước trận hoặc đặt sai vị trí sân nhà sẽ bị máy chủ từ chối; trận đấu chỉ bắt đầu khi cả hai người chơi chính đều đã xác nhận đội hình hợp lệ và sẵn sàng. \\
+        UC06: Xác nhận đội hình và sẵn sàng vào trận &
+            Người chơi chính, Đối thủ trực tuyến; đã vào cùng một phòng đấu. &
+            (1) Mỗi người chơi gửi đội hình cục bộ đã chọn (hạn mức $12$ điểm) lên máy chủ; (2)
+            Máy chủ tự kiểm định tính hợp lệ của đội hình và cập nhật trạng thái sẵn sàng cho cả
+            phòng; (3) Khi cả hai bên đều sẵn sàng, máy chủ tự sinh $1$--$2$ vật cản ngẫu nhiên
+            ở vùng trung tuyến, đặt quân Vua, khởi tạo bàn cờ và phát tín hiệu bắt đầu trận đấu
+            cho hai người chơi cùng khán giả. &
+            Đội hình vượt quá ngân sách $12$ điểm, chứa quân bị khóa mua trước trận hoặc đặt sai
+            vị trí sân nhà sẽ bị máy chủ từ chối; trận đấu chỉ bắt đầu khi cả hai người chơi
+            chính đều đã xác nhận đội hình hợp lệ và sẵn sàng. \\
         \hline
-        UC07: Đấu PvE với Bot AI & Người chơi chính, Tác nhân AI (Hybrid Bot / LLM Bot); đang ở màn hình chính. & (1) Chọn chế độ đấu với máy, chọn đối thủ AI (Hybrid Bot hoặc LLM Bot) và phe đi trước hoặc đi sau; (2) Hệ thống nạp đội hình hai bên, đặt hai quân Vua cố định và sinh ngẫu nhiên $1$--$2$ vật cản tại hai hàng ở giữa bàn cờ (vùng trung tuyến); (3) Người chơi và tác nhân AI luân phiên thực hiện nước đi theo kịch bản UC10 cho đến khi trận đấu kết thúc. & Nếu người chơi chưa lưu đội hình riêng, hệ thống nạp đội hình mặc định hợp lệ trong hạn mức $12$ điểm. Mọi nước đi do tác nhân AI tính toán đều được hệ thống kiểm tra hợp lệ theo luật chơi trước khi thực thi. \\
+        UC07: Đấu PvE với Bot AI &
+            Người chơi chính, Tác nhân AI (Hybrid Bot / LLM Bot); đang ở màn hình chính. &
+            (1) Chọn chế độ đấu với máy, chọn đối thủ AI (Hybrid Bot hoặc LLM Bot) và phe đi
+            trước hoặc đi sau; (2) Hệ thống nạp đội hình hai bên, đặt hai quân Vua cố định và
+            sinh ngẫu nhiên $1$--$2$ vật cản tại hai hàng ở giữa bàn cờ (vùng trung tuyến); (3)
+            Người chơi và tác nhân AI luân phiên thực hiện nước đi theo kịch bản UC10 cho đến
+            khi trận đấu kết thúc. &
+            Nếu người chơi chưa lưu đội hình riêng, hệ thống nạp đội hình mặc định hợp lệ trong
+            hạn mức $12$ điểm. Mọi nước đi do tác nhân AI tính toán đều được hệ thống kiểm tra
+            hợp lệ theo luật chơi trước khi thực thi. \\
         \hline
-        UC08: Đấu PvP Offline (Cùng máy) & Người chơi chính, Người chơi 2; cả hai thao tác trên cùng một thiết bị. & (1) Chọn chế độ đấu hai người trên cùng máy từ màn hình chính; (2) Hệ thống nạp đội hình riêng cho từng phe (từ cấu hình đã lưu hoặc đội hình mặc định trong hạn mức $12$ điểm) và khởi tạo vật cản tại hai hàng ở giữa bàn cờ; (3) Hai người chơi luân phiên thực hiện nước đi theo kịch bản UC10; sau mỗi lần đổi lượt, bàn cờ tự động xoay $180^\circ$ về đúng phía người chơi đang tới lượt. & Trong lúc bàn cờ đang xoay hoặc hoạt ảnh nước đi đang chạy, thao tác chọn ô tạm thời bị khóa để tránh bấm nhầm sang lượt đối thủ. \\
+        UC08: Đấu PvP Offline (Cùng máy) &
+            Người chơi chính, Người chơi 2; cả hai thao tác trên cùng một thiết bị. &
+            (1) Chọn chế độ đấu hai người trên cùng máy từ màn hình chính; (2) Hệ thống nạp đội
+            hình riêng cho từng phe (từ cấu hình đã lưu hoặc đội hình mặc định trong hạn mức
+            $12$ điểm) và khởi tạo vật cản tại hai hàng ở giữa bàn cờ; (3) Hai người chơi luân
+            phiên thực hiện nước đi theo kịch bản UC10; sau mỗi lần đổi lượt, bàn cờ tự động
+            xoay $180^\circ$ về đúng phía người chơi đang tới lượt. &
+            Trong lúc bàn cờ đang xoay hoặc hoạt ảnh nước đi đang chạy, thao tác chọn ô tạm thời
+            bị khóa để tránh bấm nhầm sang lượt đối thủ. \\
         \hline
-        UC09: Đấu PvP trực tuyến trên máy chủ thẩm quyền & Người chơi chính, Đối thủ trực tuyến; phòng đấu đã nhận tín hiệu khởi tạo trận từ máy chủ chuyên dụng. & (1) Hệ thống tự xoay góc nhìn bàn cờ đúng phía từng người chơi và kết nối kênh gửi/nhận nước đi qua WebSockets; (2) Khi tới lượt (trong giới hạn $60$ giây do máy chủ đếm ngược), máy khách chỉ tô sáng các ô gợi ý hợp lệ rồi gửi lệnh nước đi dưới dạng JSON lên máy chủ; (3) Máy chủ kiểm tra đúng lượt, thực thi luật chơi trên khối logic C\# dùng chung, đặt lại đồng hồ lượt rồi phát tán chuỗi sự kiện kèm bản sao trạng thái đầy đủ của bàn cờ cho hai người chơi và khán giả để diễn hoạt đồng bộ. & Lệnh nước đi sai lượt hoặc vi phạm luật chơi đều bị máy chủ từ chối. Khi hết $60$ giây, máy chủ tự động bỏ lượt nếu còn lượt bỏ hoặc đang ở giai đoạn đòn bồi Surge, ngược lại xử thua ngay. Nếu một người chơi rớt mạng giữa trận, phòng tạm dừng và chờ kết nối lại tối đa $60$ giây trước khi xử thua do ngắt kết nối. \\
+        UC09: Đấu PvP trực tuyến trên máy chủ thẩm quyền &
+            Người chơi chính, Đối thủ trực tuyến; phòng đấu đã nhận tín hiệu khởi tạo trận từ
+            Dedicated Server. &
+            (1) Hệ thống tự xoay góc nhìn bàn cờ đúng phía từng người chơi và kết nối kênh
+            gửi/nhận nước đi qua WebSockets; (2) Khi tới lượt (trong giới hạn $60$ giây do máy
+            chủ đếm ngược), máy khách chỉ tô sáng các ô gợi ý hợp lệ rồi gửi lệnh nước đi dưới
+            dạng JSON lên máy chủ; (3) Máy chủ kiểm tra đúng lượt, thực thi luật chơi trên khối
+            logic C\# dùng chung, đặt lại đồng hồ lượt rồi phát tán chuỗi sự kiện kèm bản sao
+            trạng thái đầy đủ của bàn cờ cho hai người chơi và khán giả để diễn hoạt đồng bộ. &
+            Lệnh nước đi sai lượt hoặc vi phạm luật chơi đều bị máy chủ từ chối. Khi hết $60$
+            giây, máy chủ tự động bỏ lượt nếu còn lượt bỏ hoặc đang ở giai đoạn đòn bồi Surge,
+            ngược lại xử thua ngay. Nếu một người chơi rớt mạng giữa trận, phòng tạm dừng và chờ
+            kết nối lại tối đa $60$ giây trước khi xử thua do ngắt kết nối. \\
         \hline
-        UC10: Di chuyển, Tấn công, Hợp thể và đòn bồi Surge & Người chơi đang tới lượt hoặc Tác nhân AI (bao hàm bởi UC07, UC08, UC09); trận đấu đang chờ nước đi. & (1) Phe tới lượt chọn quân đồng minh và nước đi dự kiến (với người chơi, giao diện tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ để chọn ô đích); (2) Hệ thống kiểm tra tính hợp lệ, cập nhật trạng thái bàn cờ (gồm tương tác Khiên hộ mệnh, phong cấp Tốt) và hiển thị kết quả nước đi lên giao diện; (3) Nếu vừa hợp thể và còn đủ điểm hành động (AP), mở giai đoạn đòn bồi (Surge) cho phép đi thêm một nước hoặc kết thúc lượt giữ AP; (4) Chuyển lượt, hoặc kết thúc trận (xử thắng khi tiêu diệt Vua địch, xử thua khi phe tới lượt không còn nước đi hợp lệ và đã hết lượt bỏ, hoặc xử hòa khi vượt quá $60$ lượt đi đơn). & Các nước đi không đủ AP, quân di chuyển tầm xa đi xuyên vật cản, hợp thể hai quân cùng loại hoặc hợp thể lại quân đã từng hợp thể đều bị từ chối. \\
+        UC10: Di chuyển, Tấn công, Hợp thể và đòn bồi Surge &
+            Người chơi đang tới lượt hoặc Tác nhân AI (bao hàm bởi UC07, UC08, UC09); trận đấu
+            đang chờ nước đi. &
+            (1) Phe tới lượt chọn quân đồng minh và nước đi dự kiến (với người chơi, giao diện
+            tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ để chọn ô đích); (2) Hệ thống
+            kiểm tra tính hợp lệ, cập nhật trạng thái bàn cờ (gồm tương tác Khiên hộ mệnh, phong
+            cấp Tốt) và hiển thị kết quả nước đi lên giao diện; (3) Nếu vừa hợp thể và còn đủ
+            điểm hành động (AP), mở giai đoạn đòn bồi (Surge) cho phép đi thêm một nước hoặc kết
+            thúc lượt giữ AP; (4) Chuyển lượt, hoặc kết thúc trận (xử thắng khi tiêu diệt Vua
+            địch, xử thua khi phe tới lượt không còn nước đi hợp lệ và đã hết lượt bỏ, hoặc xử
+            hòa khi vượt quá $60$ lượt đi đơn). &
+            Các nước đi không đủ AP, quân di chuyển tầm xa đi xuyên vật cản, hợp thể hai quân
+            cùng loại hoặc hợp thể lại quân đã từng hợp thể đều bị từ chối. \\
         \hline
-        UC11: Bỏ lượt và Đầu hàng & Người chơi đang tới lượt hoặc Tác nhân AI (mở rộng từ UC10; AI chỉ dùng Bỏ lượt); trận đấu đang diễn ra. & (1) Khi muốn giữ lại AP hoặc không có nước đi có lợi, phe tới lượt chọn hành động Bỏ lượt để kết thúc lượt ngay; hệ thống trừ $1$ lần trong số lượt bỏ còn lại và chuyển lượt; (2) Ở chế độ trực tuyến, người chơi có thể chọn Đầu hàng (hoặc rời phòng giữa trận) để máy chủ kết thúc ván đấu ngay và cập nhật kết quả (kèm điểm Elo nếu là trận Đấu hạng). & Mỗi bên được bỏ lượt tối đa $3$ lần trong cả trận; khi đã hết quyền bỏ lượt, hành động này bị chặn và nếu không còn nước đi hợp lệ nào khác, phe tới lượt bị xử thua. Các tính năng mở rộng như cầu hòa hoặc đấu lại ngay sẽ được bổ sung ở Giai đoạn 2. \\
+        UC11: Bỏ lượt và Đầu hàng &
+            Người chơi đang tới lượt hoặc Tác nhân AI (mở rộng từ UC10; AI chỉ dùng Bỏ lượt);
+            trận đấu đang diễn ra. &
+            (1) Khi muốn giữ lại AP hoặc không có nước đi có lợi, phe tới lượt chọn hành động Bỏ
+            lượt để kết thúc lượt ngay; hệ thống trừ $1$ lần trong số lượt bỏ còn lại và chuyển
+            lượt; (2) Ở chế độ trực tuyến, người chơi có thể chọn Đầu hàng (hoặc rời phòng giữa
+            trận) để máy chủ kết thúc ván đấu ngay và cập nhật kết quả (kèm điểm Elo nếu là trận
+            Đấu hạng). &
+            Mỗi bên được bỏ lượt tối đa $3$ lần trong cả trận; khi đã hết quyền bỏ lượt, hành
+            động này bị chặn và nếu không còn nước đi hợp lệ nào khác, phe tới lượt bị xử thua.
+            Các tính năng mở rộng như cầu hòa hoặc đấu lại ngay sẽ được bổ sung ở Giai đoạn 2.
+            \\
         \hline
-        UC12: Quan sát trận đấu trực tiếp & Khán giả; đã tham gia phòng trực tuyến ở vai trò khán giả (trước khi bắt đầu hoặc khi trận đang diễn ra). & (1) Khi vào phòng đang thi đấu, máy chủ lập tức gửi bản sao trạng thái đầy đủ của bàn cờ, số thứ tự sự kiện hiện hành và thời gian lượt còn lại để khán giả đồng bộ ngay; (2) Trong suốt trận đấu, máy khách khán giả khóa toàn bộ thao tác chọn ô, chỉ nhận chuỗi sự kiện từ máy chủ để diễn hoạt trực tiếp và trò chuyện trên kênh riêng dành cho khán giả. & Khán giả không thể gửi lệnh nước đi và không thể nhắn tin vào kênh của hai người chơi chính nhằm tránh gợi ý nước đi; giao diện lớp phủ chuyên biệt dành riêng cho khán giả sẽ tiếp tục được hoàn thiện ở Giai đoạn 2. \\
+        UC12: Quan sát trận đấu trực tiếp &
+            Khán giả; đã tham gia phòng trực tuyến ở vai trò khán giả (trước khi bắt đầu hoặc
+            khi trận đang diễn ra). &
+            (1) Khi vào phòng đang thi đấu, máy chủ lập tức gửi bản sao trạng thái đầy đủ của
+            bàn cờ, số thứ tự sự kiện hiện hành và thời gian lượt còn lại để khán giả đồng bộ
+            ngay; (2) Trong suốt trận đấu, máy khách khán giả khóa toàn bộ thao tác chọn ô, chỉ
+            nhận chuỗi sự kiện từ máy chủ để diễn hoạt trực tiếp và trò chuyện trên kênh riêng
+            dành cho khán giả. &
+            Khán giả không thể gửi lệnh nước đi và không thể nhắn tin vào kênh của hai người
+            chơi chính nhằm tránh gợi ý nước đi; giao diện lớp phủ chuyên biệt dành riêng cho
+            khán giả sẽ tiếp tục được hoàn thiện ở Giai đoạn 2. \\
 \end{longtable}
 }
 
 \subsection{Lược đồ kiến trúc tổng thể}
-Hình \ref{fig:arch_hexagonal} minh họa kiến trúc Hexagonal (Ports and Adapters) tách biệt giữa phần xử lý logic và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối logic độc lập khỏi đồ họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết nối mạng trực tuyến WebSockets với máy chủ chuyên dụng, Hybrid Bot và LLM Bot) đều đi qua cùng một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy không đồ họa) đều kết nối qua cùng một cổng sự kiện.
+Hình \ref{fig:arch_hexagonal} minh họa kiến trúc Hexagonal (Ports and Adapters) tách biệt giữa
+phần xử lý logic và các thành phần bên ngoài \cite{cockburn}, đóng vai trò xương sống cho toàn
+bộ dự án. Toàn bộ thực thể bàn cờ và quy tắc thẩm định nằm gọn trong khối logic độc lập khỏi đồ
+họa 3D, được điều phối vòng lặp theo từng bàn đấu. Mọi nguồn điều khiển (chuột người chơi, kết
+nối mạng trực tuyến WebSockets với Dedicated Server, Hybrid Bot và LLM Bot) đều đi qua cùng
+một cổng tiếp nhận nước đi, còn mọi thành phần nhận kết quả (tầng diễn hoạt 3D, xoay bàn đấu hai
+người trên cùng máy, bộ ghi nhận đối kháng tự động, bộ tính thưởng huấn luyện hay chế độ chạy
+không đồ họa) đều kết nối qua cùng một cổng sự kiện.
 
 \begin{figure}[H]
     \centering
@@ -61,10 +198,15 @@ Hình \ref{fig:arch_hexagonal} minh họa kiến trúc Hexagonal (Ports and Adap
 \end{figure}
 
 \subsection{Lược đồ lớp theo từng thành phần chính}
-Để bảo đảm dễ quan sát trên khổ giấy A4, lược đồ lớp toàn hệ thống được chia thành ba nhóm thành phần chính tương ứng với cấu trúc thiết kế của dự án.
+Để bảo đảm dễ quan sát trên khổ giấy A4, lược đồ lớp toàn hệ thống được chia thành ba nhóm thành
+phần chính tương ứng với cấu trúc thiết kế của dự án.
 
 \subsubsection{Lược đồ lớp khối logic cốt lõi và các tác nhân AI}
-Hình \ref{fig:class_core_ai} thể hiện mối quan hệ giữa bộ điều phối trận đấu, bộ xử lý sự kiện, trạng thái bàn cờ, quân cờ, bộ thẩm định nước đi hợp lệ (kiểm tra điểm hành động, đường đi, luật hợp thể, khiên hộ mệnh và điều kiện hết nước đi) cùng các thành phần của hệ thống AI (gồm bộ mã hóa trạng thái bàn cờ, bộ tìm kiếm Minimax, bộ đánh giá nhanh Residual NNUE phục vụ Hybrid Bot và bộ đánh giá theo tập luật tường minh 4 mô-đun phục vụ LLM Bot).
+Hình \ref{fig:class_core_ai} thể hiện mối quan hệ giữa bộ điều phối trận đấu, bộ xử lý sự kiện,
+trạng thái bàn cờ, quân cờ, bộ thẩm định nước đi hợp lệ (kiểm tra điểm hành động, đường đi, luật
+hợp thể, khiên hộ mệnh và điều kiện hết nước đi) cùng các thành phần của hệ thống AI (gồm bộ mã
+hóa trạng thái bàn cờ, bộ tìm kiếm Minimax, bộ đánh giá nhanh Residual NNUE phục vụ Hybrid Bot
+và bộ đánh giá theo tập luật tường minh 4 mô-đun phục vụ LLM Bot).
 
 \begin{figure}[H]
     \centering
@@ -73,18 +215,31 @@ Hình \ref{fig:class_core_ai} thể hiện mối quan hệ giữa bộ điều p
     \label{fig:class_core_ai}
 \end{figure}
 
-\subsubsection{Lược đồ thành phần hệ thống nhiều người chơi trực tuyến (Máy chủ chuyên dụng và Supabase)}
-Hình \ref{fig:class_network} trình bày kiến trúc tách lớp của phân hệ trực tuyến gồm ba khối phối hợp chặt chẽ: (i) \textbf{máy chủ chuyên dụng ASP.NET Core trên Render} đảm nhiệm định tuyến bản tin WebSockets, duy trì tín hiệu kiểm tra kết nối định kỳ, quản lý phòng đấu bằng hàng đợi xử lý tuần tự, tái sử dụng trực tiếp khối logic C\# thuần để kiểm định luật chơi và đội hình, điều phối hàng đợi ghép trận theo điểm Elo, quản lý trò chuyện tách kênh khán giả và cung cấp các giao diện HTTP cho hồ sơ người chơi; (ii) \textbf{hệ sinh thái Supabase} đảm nhiệm xác thực tài khoản OAuth 2.0/JWT, lưu trữ cơ sở dữ liệu PostgreSQL (hồ sơ, điểm Elo, kết quả trận đấu) và lưu trữ ảnh đại diện; và (iii) \textbf{máy khách Unity} kết nối qua WebSockets, chỉ kiểm tra cục bộ để tô sáng gợi ý nước đi rồi chờ phản hồi chính thức từ máy chủ để diễn hoạt.
+\subsubsection{Lược đồ thành phần hệ thống nhiều người chơi trực tuyến (Dedicated Server và Supabase)}
+Hình \ref{fig:class_network} trình bày kiến trúc tách lớp của phân hệ trực tuyến gồm ba khối
+phối hợp chặt chẽ: (i) \textbf{Dedicated Server ASP.NET Core trên Render} đảm nhiệm định
+tuyến bản tin WebSockets, duy trì tín hiệu kiểm tra kết nối định kỳ, quản lý phòng đấu bằng hàng
+đợi xử lý tuần tự, tái sử dụng trực tiếp khối logic C\# thuần để kiểm định luật chơi và đội
+hình, điều phối hàng đợi ghép trận theo điểm Elo, quản lý trò chuyện tách kênh khán giả và cung
+cấp các giao diện HTTP cho hồ sơ người chơi; (ii) \textbf{hệ sinh thái Supabase} đảm nhiệm xác
+thực tài khoản OAuth 2.0/JWT, lưu trữ cơ sở dữ liệu PostgreSQL (hồ sơ, điểm Elo, kết quả trận
+đấu) và lưu trữ ảnh đại diện; và (iii) \textbf{máy khách Unity} kết nối qua WebSockets, chỉ kiểm
+tra cục bộ để tô sáng gợi ý nước đi rồi chờ phản hồi chính thức từ máy chủ để diễn hoạt.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/04_class_network.png}
-    \caption{Lược đồ kiến trúc và các thành phần chính của hệ thống nhiều người chơi trực tuyến dùng máy chủ chuyên dụng ASP.NET Core, WebSockets và Supabase}
+    \caption{Lược đồ kiến trúc và các thành phần chính của hệ thống nhiều người chơi trực tuyến dùng Dedicated Server ASP.NET Core, WebSockets và Supabase}
     \label{fig:class_network}
 \end{figure}
 
 \subsubsection{Lược đồ lớp tầng hiển thị và giao diện người dùng}
-Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoàn toàn khỏi logic trò chơi: hàng đợi diễn hoạt lắng nghe từng chuỗi sự kiện từ phần logic, ghép nối thành chuỗi các bước diễn hoạt độc lập (di chuyển quân, tấn công, rung và phóng cận camera, xoay bàn cờ) tác động lên bàn cờ, ô cờ và quân cờ 3D. Các sự kiện phát sinh từ khung hình hoạt họa được gom về một bộ chuyển tiếp thống nhất, còn hệ thống giao diện quản lý tập trung toàn bộ màn hình và hộp thoại qua một bảng ánh xạ duy nhất.
+Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoàn toàn khỏi logic trò chơi:
+hàng đợi diễn hoạt lắng nghe từng chuỗi sự kiện từ phần logic, ghép nối thành chuỗi các bước
+diễn hoạt độc lập (di chuyển quân, tấn công, rung và phóng cận camera, xoay bàn cờ) tác động lên
+bàn cờ, ô cờ và quân cờ 3D. Các sự kiện phát sinh từ khung hình hoạt họa được gom về một bộ
+chuyển tiếp thống nhất, còn hệ thống giao diện quản lý tập trung toàn bộ màn hình và hộp thoại
+qua một bảng ánh xạ duy nhất.
 
 \begin{figure}[H]
     \centering
@@ -95,7 +250,11 @@ Hình \ref{fig:class_view_ui} minh họa luồng trình diễn tách biệt hoà
 
 \subsection{Lược đồ tuần tự cho luồng thi đấu trực tuyến}
 \subsubsection{Luồng xác thực, tạo hoặc ghép phòng, kiểm định đội hình và khởi tạo trận}
-Hình \ref{fig:seq_lobby} mô tả đầy đủ quá trình trao đổi giữa máy khách Unity, dịch vụ Supabase và máy chủ chuyên dụng trên Render từ lúc người chơi đăng nhập bằng Google hoặc Facebook, xác thực mã JWT và thiết lập kết nối WebSockets, chọn tạo/vào phòng tùy chỉnh bằng mã $6$ ký tự hoặc vào hàng đợi ghép trận tự động theo điểm Elo, cho đến khi cả hai bên gửi đội hình để máy chủ kiểm định, sinh vật cản ngẫu nhiên và phát tín hiệu bắt đầu trận đấu.
+Hình \ref{fig:seq_lobby} mô tả đầy đủ quá trình trao đổi giữa máy khách Unity, dịch vụ Supabase
+và Dedicated Server trên Render từ lúc người chơi đăng nhập bằng Google hoặc Facebook, xác
+thực mã JWT và thiết lập kết nối WebSockets, chọn tạo/vào phòng tùy chỉnh bằng mã $6$ ký tự hoặc
+vào hàng đợi ghép trận tự động theo điểm Elo, cho đến khi cả hai bên gửi đội hình để máy chủ
+kiểm định, sinh vật cản ngẫu nhiên và phát tín hiệu bắt đầu trận đấu.
 
 \begin{figure}[H]
     \centering
@@ -105,17 +264,26 @@ Hình \ref{fig:seq_lobby} mô tả đầy đủ quá trình trao đổi giữa m
 \end{figure}
 
 \subsubsection{Luồng thẩm định, thực thi nước đi và đồng bộ kết nối lại trên máy chủ thẩm quyền}
-Hình \ref{fig:seq_move} mô tả vòng đời một nước đi theo mô hình máy chủ giữ toàn quyền xử lý: máy khách chỉ dùng bộ kiểm tra cục bộ để tô sáng ô gợi ý, sau đó gửi lệnh nước đi dạng JSON qua WebSockets. Tại phòng đấu trên máy chủ, hàng đợi xử lý tuần tự kiểm tra đúng lượt, thực thi luật chơi bằng khối logic C\# dùng chung, tăng số thứ tự sự kiện, đặt lại đồng hồ $60$ giây rồi phát tán đồng thời chuỗi sự kiện kèm bản sao trạng thái đầy đủ của bàn cờ cho hai người chơi và khán giả để diễn hoạt chính xác mà không lệch trạng thái; đồng thời minh họa nhánh tạm dừng chờ kết nối lại $60$ giây khi một bên mất mạng giữa trận.
+Hình \ref{fig:seq_move} mô tả vòng đời một nước đi theo mô hình máy chủ giữ toàn quyền xử lý:
+máy khách chỉ dùng bộ kiểm tra cục bộ để tô sáng ô gợi ý, sau đó gửi lệnh nước đi dạng JSON qua
+WebSockets. Tại phòng đấu trên máy chủ, hàng đợi xử lý tuần tự kiểm tra đúng lượt, thực thi luật
+chơi bằng khối logic C\# dùng chung, tăng số thứ tự sự kiện, đặt lại đồng hồ $60$ giây rồi phát
+tán đồng thời chuỗi sự kiện kèm bản sao trạng thái đầy đủ của bàn cờ cho hai người chơi và khán
+giả để diễn hoạt chính xác mà không lệch trạng thái; đồng thời minh họa nhánh tạm dừng chờ kết
+nối lại $60$ giây khi một bên mất mạng giữa trận.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/07_seq_pvp_online_move.png}
-    \caption{Lược đồ tuần tự luồng gửi, thẩm định trên máy chủ chuyên dụng, phát tán sự kiện kèm trạng thái đầy đủ và xử lý kết nối lại trong trận đấu trực tuyến}
+    \caption{Lược đồ tuần tự luồng gửi, thẩm định trên Dedicated Server, phát tán sự kiện kèm trạng thái đầy đủ và xử lý kết nối lại trong trận đấu trực tuyến}
     \label{fig:seq_move}
 \end{figure}
 
 \subsection{Lược đồ trạng thái của ván đấu và quân cờ 3D}
-Hình \ref{fig:state_machine} tổng hợp hai máy trạng thái quan trọng nhất của trò chơi: (i) vòng đời một trận đấu thể hiện rõ luồng chuyển sang giai đoạn đòn bồi Surge ngay sau khi hợp thể cùng đầy đủ các điều kiện kết thúc ván; và (ii) máy trạng thái 5 pha hoạt họa của mỗi quân cờ 3D (đứng chờ, di chuyển, tấn công, bị đánh trúng và bị tiêu diệt).
+Hình \ref{fig:state_machine} tổng hợp hai máy trạng thái quan trọng nhất của trò chơi: (i) vòng
+đời một trận đấu thể hiện rõ luồng chuyển sang giai đoạn đòn bồi Surge ngay sau khi hợp thể cùng
+đầy đủ các điều kiện kết thúc ván; và (ii) máy trạng thái 5 pha hoạt họa của mỗi quân cờ 3D
+(đứng chờ, di chuyển, tấn công, bị đánh trúng và bị tiêu diệt).
 
 \begin{figure}[H]
     \centering
@@ -125,7 +293,10 @@ Hình \ref{fig:state_machine} tổng hợp hai máy trạng thái quan trọng n
 \end{figure}
 
 \subsection{Sơ đồ quy trình huấn luyện AI và tùy biến nhân vật 3D}
-Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện và đánh giá AI trong dự án, thể hiện vòng lặp đồng huấn luyện giữa học tăng cường PPO và mạng đánh giá nhanh Residual NNUE để xây dựng \textbf{Hybrid Bot}, song song với nhánh tiến hóa tập luật tường minh cho \textbf{LLM Bot}.
+Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện và đánh giá AI trong dự án,
+thể hiện vòng lặp đồng huấn luyện giữa học tăng cường PPO và mạng đánh giá nhanh Residual NNUE
+để xây dựng \textbf{Hybrid Bot}, song song với nhánh tiến hóa tập luật tường minh cho
+\textbf{LLM Bot}.
 
 \begin{figure}[H]
     \centering
@@ -134,7 +305,11 @@ Hình \ref{fig:pipeline_ai} khái quát hóa chuỗi quy trình huấn luyện v
     \label{fig:pipeline_ai}
 \end{figure}
 
-Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong Unity 6 và bộ xử lý ảnh, thực hiện hai nhánh liên kết: tái tạo hình học khuôn mặt 3D ($60$ thông số hình thái từ mạng Student gọn nhẹ chỉ dùng điểm mốc 2D) rồi truyền lưới 3D đã biến dạng sang nhánh chiếu ngược ảnh da, kết hợp khử bóng lệch theo đối xứng khuôn mặt, hòa trộn biên cổ và tạo bản đồ pháp tuyến mịn.
+Hình \ref{fig:pipeline_sc} trình bày quy trình kết nối cục bộ giữa màn hình thử nghiệm trong
+Unity 6 và bộ xử lý ảnh, thực hiện hai nhánh liên kết: tái tạo hình học khuôn mặt 3D ($60$ thông
+số hình thái từ mạng Student gọn nhẹ chỉ dùng điểm mốc 2D) rồi truyền lưới 3D đã biến dạng sang
+nhánh chiếu ngược ảnh da, kết hợp khử bóng lệch theo đối xứng khuôn mặt, hòa trộn biên cổ và tạo
+bản đồ pháp tuyến mịn.
 
 \begin{figure}[H]
     \centering

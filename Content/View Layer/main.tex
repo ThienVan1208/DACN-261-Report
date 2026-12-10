@@ -1,20 +1,48 @@
 \subsection{Thiết kế và hiện thực tầng hiển thị, giao diện và hiệu ứng}
 
-Từ phân tích bài toán kiến trúc tách biệt logic và hiển thị ở Mục 3.2, tầng hiển thị của \textit{Convergence Chess} được xây dựng theo nguyên tắc \textbf{thụ động theo sự kiện}: hoàn toàn không tự tính toán luật di chuyển hay trừ điểm hành động, mà chỉ tiếp nhận từng chuỗi sự kiện từ khối logic cốt lõi để diễn hoạt hình ảnh 3D, phát âm thanh và cập nhật giao diện người dùng.
+Từ phân tích bài toán kiến trúc tách biệt logic và hiển thị ở Mục 3.2, tầng hiển thị của
+\textit{Convergence Chess} được xây dựng theo nguyên tắc \textbf{thụ động theo sự kiện}: hoàn
+toàn không tự tính toán luật di chuyển hay trừ điểm hành động, mà chỉ tiếp nhận từng chuỗi sự
+kiện từ khối logic cốt lõi để diễn hoạt hình ảnh 3D, phát âm thanh và cập nhật giao diện người
+dùng.
 
 \subsubsection{Thiết kế hàng đợi diễn hoạt bất đồng bộ}
-Để chuỗi hệ quả nhiều bước trong một nước đi (như di chuyển, hợp thể, vỡ khiên hộ mệnh, tiêu diệt quân và cập nhật AP) diễn ra đúng trình tự nhân quả mà không làm gián đoạn phần xử lý logic, tầng hiển thị sử dụng cơ chế hàng đợi diễn hoạt gồm hai lớp:
+Để chuỗi hệ quả nhiều bước trong một nước đi (như di chuyển, hợp thể, vỡ khiên hộ mệnh, tiêu
+diệt quân và cập nhật AP) diễn ra đúng trình tự nhân quả mà không làm gián đoạn phần xử lý
+logic, tầng hiển thị sử dụng cơ chế hàng đợi diễn hoạt gồm hai lớp:
 \begin{itemize}
-    \item \textbf{Bộ điều phối hàng đợi sự kiện:} Tiếp nhận từng chuỗi sự kiện từ phần logic trò chơi và cho phát tuần tự theo cơ chế bất đồng bộ (kèm cơ chế tự hủy an toàn khi người chơi thoát trận hoặc chuyển màn chơi). Giai đoạn 1 đã hoàn thiện diễn hoạt cho $10$ loại sự kiện gồm: khởi tạo trận đấu, di chuyển quân, vỡ khiên hộ mệnh, tiêu diệt quân, hợp thể quân, bỏ lượt, phong cấp Tốt (kèm hiệu ứng riêng), tiêu hao AP, chuyển lượt và kết thúc trận đấu; riêng sự kiện kích hoạt đòn bồi Surge chưa có hiệu ứng riêng và được quy hoạch bổ sung ở Giai đoạn 2.
-    \item \textbf{Chuỗi bước diễn hoạt độc lập:} Cho phép ghép nối tuần tự hoặc chạy song song từng đơn vị hiệu ứng riêng lẻ như di chuyển quân kèm vệt chuyển động (motion trail), lao vào tấn công tạo phản hồi va chạm, phóng cận camera khi tiêu diệt quân, rung camera và xoay bàn cờ $180^\circ$ trong chế độ đấu hai người trên cùng máy.
+    \item \textbf{Bộ điều phối hàng đợi sự kiện:} Tiếp nhận từng chuỗi sự kiện từ phần logic trò
+        chơi và cho phát tuần tự theo cơ chế bất đồng bộ (kèm cơ chế tự hủy an toàn khi người
+        chơi thoát trận hoặc chuyển màn chơi). Giai đoạn 1 đã hoàn thiện diễn hoạt cho $10$ loại
+        sự kiện gồm: khởi tạo trận đấu, di chuyển quân, vỡ khiên hộ mệnh, tiêu diệt quân, hợp
+        thể quân, bỏ lượt, phong cấp Tốt (kèm hiệu ứng riêng), tiêu hao AP, chuyển lượt và kết
+        thúc trận đấu; riêng sự kiện kích hoạt đòn bồi Surge chưa có hiệu ứng riêng và được quy
+        hoạch bổ sung ở Giai đoạn 2.
+    \item \textbf{Chuỗi bước diễn hoạt độc lập:} Cho phép ghép nối tuần tự hoặc chạy song song
+        từng đơn vị hiệu ứng riêng lẻ như di chuyển quân kèm vệt chuyển động (motion trail), lao
+        vào tấn công tạo phản hồi va chạm, phóng cận camera khi tiêu diệt quân, rung camera và
+        xoay bàn cờ $180^\circ$ trong chế độ đấu hai người trên cùng máy.
 \end{itemize}
 
 \subsubsection{Thiết kế bàn cờ 3D, bộ quân cờ Trung cổ và điều phối hoạt họa}
-Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ chức theo cấu trúc mẫu đối tượng tái sử dụng (Prefab, minh họa tại Hình \ref{fig:unity_view_prefabs}):
+Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ chức theo cấu trúc mẫu đối tượng tái
+sử dụng (Prefab, minh họa tại Hình \ref{fig:unity_view_prefabs}):
 \begin{itemize}
-    \item \textbf{Hiển thị bàn cờ và ô cờ 3D:} Tự động dựng lưới $36$ ô cờ 3D và các mô hình vật cản vùng trung tuyến khớp dữ liệu từ phần logic trò chơi; phản hồi trực tiếp thao tác di chuột và tô sáng phân biệt rõ ba nhóm nước đi: ô di chuyển thông thường, ô tấn công quân địch và ô hợp thể với quân đồng minh.
-    \item \textbf{Bộ 6 quân cờ 3D phong cách Trung cổ:} Toàn bộ khối hình học tạm ở giai đoạn dựng khung đã được thay thế bằng $6$ mẫu nhân vật 3D đặc trưng: Nhà vua (Vua), Pháp sư Hắc ám (Hậu), Hiệp sĩ Đại kiếm (Mã), Hiệp sĩ Khiên kiếm (Xe), Pháp sư Tập sự (Tốt) và Ma cà rồng (Tượng). Mỗi quân cờ vận hành bằng máy trạng thái $5$ pha (đứng chờ, di chuyển, tấn công, bị đánh trúng và bị tiêu diệt) kèm biểu tượng nhận diện phe và loại quân nổi trong không gian 3D.
-    \item \textbf{Bộ chuyển tiếp sự kiện hoạt họa cho hiệu ứng và âm thanh:} Toàn bộ mốc sự kiện trên dòng thời gian hoạt họa (thời điểm vung vũ khí, thời điểm trúng đòn) được gom về một bộ chuyển tiếp thống nhất để bật hiệu ứng chém, sấm sét, vỡ khiên và phát âm thanh tương ứng (hỗ trợ phát biến thể ngẫu nhiên để tránh nhàm chán), đảm bảo đồng bộ khung hình giữa nhiều mẫu quân cờ khác nhau.
+    \item \textbf{Hiển thị bàn cờ và ô cờ 3D:} Tự động dựng lưới $36$ ô cờ 3D và các mô hình vật
+        cản vùng trung tuyến khớp dữ liệu từ phần logic trò chơi; phản hồi trực tiếp thao tác di
+        chuột và tô sáng phân biệt rõ ba nhóm nước đi: ô di chuyển thông thường, ô tấn công quân
+        địch và ô hợp thể với quân đồng minh.
+    \item \textbf{Bộ 6 quân cờ 3D phong cách Trung cổ:} Toàn bộ khối hình học tạm ở giai đoạn
+        dựng khung đã được thay thế bằng $6$ mẫu nhân vật 3D đặc trưng: Nhà vua (Vua), Pháp sư
+        Hắc ám (Hậu), Hiệp sĩ Đại kiếm (Mã), Hiệp sĩ Khiên kiếm (Xe), Pháp sư Tập sự (Tốt) và Ma
+        cà rồng (Tượng). Mỗi quân cờ vận hành bằng máy trạng thái $5$ pha (đứng chờ, di chuyển,
+        tấn công, bị đánh trúng và bị tiêu diệt) kèm biểu tượng nhận diện phe và loại quân nổi
+        trong không gian 3D.
+    \item \textbf{Bộ chuyển tiếp sự kiện hoạt họa cho hiệu ứng và âm thanh:} Toàn bộ mốc sự kiện
+        trên dòng thời gian hoạt họa (thời điểm vung vũ khí, thời điểm trúng đòn) được gom về
+        một bộ chuyển tiếp thống nhất để bật hiệu ứng chém, sấm sét, vỡ khiên và phát âm thanh
+        tương ứng (hỗ trợ phát biến thể ngẫu nhiên để tránh nhàm chán), đảm bảo đồng bộ khung
+        hình giữa nhiều mẫu quân cờ khác nhau.
 \end{itemize}
 
 \begin{figure}[H]
@@ -25,16 +53,38 @@ Không gian bàn đấu và các thực thể 3D trong Unity 6 được tổ ch�
 \end{figure}
 
 \subsubsection{Kiến trúc giao diện người dùng và luồng màn hình chính}
-Toàn bộ giao diện trò chơi được thiết lập tự co giãn theo độ phân giải màn hình và quản lý tập trung qua các thành phần chính:
+Toàn bộ giao diện trò chơi được thiết lập tự co giãn theo độ phân giải màn hình và quản lý tập
+trung qua các thành phần chính:
 \begin{itemize}
-    \item \textbf{Quản lý màn hình và hộp thoại tập trung:} Toàn bộ màn hình chính và hộp thoại bật lên được quản lý tại một điểm điều phối trung tâm, giúp chuyển đổi mượt mà giữa các màn hình và xếp chồng các hộp thoại gọn gàng mà không bị chồng chéo giao diện.
-    \item \textbf{Màn hình xây dựng đội hình:} Gồm bảng thẻ quân cờ, lưới $12$ ô sân nhà và hình ảnh xem trước khi kéo thả trực quan; tự động đọc hạn mức ngân sách $12$ điểm, khóa các quân vượt ngân sách hoặc đang khóa mua trước trận và tự động phản chiếu đúng hướng bàn cờ cho cả hai phe.
-    \item \textbf{Màn hình sảnh chờ trực tuyến:} Hỗ trợ đăng nhập tài khoản và quản lý hồ sơ cơ bản, cho phép người chơi chọn chế độ đấu thường, đấu hạng (ghép trận tự động) hoặc tạo và tham gia phòng tùy chỉnh bằng mã $6$ ký tự (bao gồm tùy chọn vào làm khán giả). Trong phòng chờ, giao diện hiển thị danh sách thành viên, trạng thái xác nhận đội hình, nút sẵn sàng và khung trò chuyện trực tiếp.
-    \item \textbf{Bảng thông số trong trận:} Hiển thị thanh điểm hành động hiện tại cùng lượng điểm dự kiến hồi ở lượt kế tiếp cho cả hai phe, nút bỏ lượt kèm số lượt bỏ còn lại, thẻ xem nhanh kỹ năng của quân cờ đang chọn, danh sách lịch sử nước đi cho phép xem lại thế cờ trước đó và bảng thông báo khi kết thúc trận; riêng khung giao diện cho danh sách quân cờ đã bị tiêu diệt đã được bố trí sẵn nhưng chưa nối dữ liệu thực tế trong Giai đoạn 1. Bối cảnh sàn đấu đồng thời được hoàn thiện ánh sáng, bầu trời 3D và hiệu ứng chuyển cảnh mờ.
+    \item \textbf{Quản lý màn hình và hộp thoại tập trung:} Toàn bộ màn hình chính và hộp thoại
+        bật lên được quản lý tại một điểm điều phối trung tâm, giúp chuyển đổi mượt mà giữa các
+        màn hình và xếp chồng các hộp thoại gọn gàng mà không bị chồng chéo giao diện.
+    \item \textbf{Màn hình xây dựng đội hình:} Gồm bảng thẻ quân cờ, lưới $12$ ô sân nhà và hình
+        ảnh xem trước khi kéo thả trực quan; tự động đọc hạn mức ngân sách $12$ điểm, khóa các
+        quân vượt ngân sách hoặc đang khóa mua trước trận và tự động phản chiếu đúng hướng bàn
+        cờ cho cả hai phe.
+    \item \textbf{Màn hình sảnh chờ trực tuyến:} Hỗ trợ đăng nhập tài khoản và quản lý hồ sơ cơ
+        bản, cho phép người chơi chọn chế độ đấu thường, đấu hạng (ghép trận tự động) hoặc tạo
+        và tham gia phòng tùy chỉnh bằng mã $6$ ký tự (bao gồm tùy chọn vào làm khán giả). Trong
+        phòng chờ, giao diện hiển thị danh sách thành viên, trạng thái xác nhận đội hình, nút
+        sẵn sàng và khung trò chuyện trực tiếp.
+    \item \textbf{Bảng thông số trong trận:} Hiển thị thanh điểm hành động hiện tại cùng lượng
+        điểm dự kiến hồi ở lượt kế tiếp cho cả hai phe, nút bỏ lượt kèm số lượt bỏ còn lại, thẻ
+        xem nhanh kỹ năng của quân cờ đang chọn, danh sách lịch sử nước đi cho phép xem lại thế
+        cờ trước đó và bảng thông báo khi kết thúc trận; riêng khung giao diện cho danh sách
+        quân cờ đã bị tiêu diệt đã được bố trí sẵn nhưng chưa nối dữ liệu thực tế trong Giai
+        đoạn 1. Bối cảnh sàn đấu đồng thời được hoàn thiện ánh sáng, bầu trời 3D và hiệu ứng
+        chuyển cảnh mờ.
 \end{itemize}
 
 \subsubsection{Đánh giá ưu và nhược điểm của tầng hiển thị hướng sự kiện}
 \begin{itemize}
-    \item \textbf{Ưu điểm:} Tách biệt hoàn toàn nhịp diễn hoạt 3D khỏi phần tính toán logic; bảo đảm chuỗi hiệu ứng nhiều bước phát đúng thứ tự, không chồng chéo; cho phép tắt toàn bộ tầng hiển thị khi chạy huấn luyện AI và dễ thay đổi tạo hình quân cờ hoặc hiệu ứng mà không đụng tới luật chơi.
-    \item \textbf{Nhược điểm và đánh đổi:} Cần cân chỉnh kỹ thời lượng từng bước diễn hoạt để tránh cảm giác chờ lâu khi chuỗi sự kiện dài; phải quản lý chặt việc hủy hàng đợi an toàn nếu người chơi thoát trận đột ngột giữa lúc hiệu ứng đang chạy; đồng thời tăng thêm khối lượng công việc đồng bộ hiển thị mỗi khi bổ sung cơ chế luật mới.
+    \item \textbf{Ưu điểm:} Tách biệt hoàn toàn nhịp diễn hoạt 3D khỏi phần tính toán logic; bảo
+        đảm chuỗi hiệu ứng nhiều bước phát đúng thứ tự, không chồng chéo; cho phép tắt toàn bộ
+        tầng hiển thị khi chạy huấn luyện AI và dễ thay đổi tạo hình quân cờ hoặc hiệu ứng mà
+        không đụng tới luật chơi.
+    \item \textbf{Nhược điểm và đánh đổi:} Cần cân chỉnh kỹ thời lượng từng bước diễn hoạt để
+        tránh cảm giác chờ lâu khi chuỗi sự kiện dài; phải quản lý chặt việc hủy hàng đợi an
+        toàn nếu người chơi thoát trận đột ngột giữa lúc hiệu ứng đang chạy; đồng thời tăng thêm
+        khối lượng công việc đồng bộ hiển thị mỗi khi bổ sung cơ chế luật mới.
 \end{itemize}

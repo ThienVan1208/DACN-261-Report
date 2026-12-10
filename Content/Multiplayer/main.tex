@@ -1,47 +1,139 @@
 \subsection{Thiết kế và hiện thực hệ thống nhiều người chơi}
 
-Hệ thống nhiều người chơi của \textit{Convergence Chess} hỗ trợ hai chế độ độc lập là \textbf{đấu hai người trên cùng máy (PvP Offline)} và \textbf{đấu trực tuyến qua máy chủ chuyên dụng (PvP Online)}, được thiết kế sao cho tái sử dụng trọn vẹn khối logic cốt lõi mà không làm thay đổi bất kỳ quy tắc trò chơi nào.
+Hệ thống nhiều người chơi của \textit{Convergence Chess} hỗ trợ hai chế độ độc lập là
+\textbf{đấu hai người trên cùng máy (PvP Offline)} và \textbf{đấu trực tuyến qua Dedicated Server (PvP Online)}, được thiết kế sao cho tái sử dụng trọn vẹn khối logic cốt lõi mà không làm
+thay đổi bất kỳ quy tắc trò chơi nào.
 
 \subsubsection{Chế độ đấu hai người trên cùng máy (PvP Offline)}
-Trong chế độ hai người chơi luân phiên trên cùng một thiết bị, hệ thống gắn hai nguồn điều khiển cục bộ độc lập vào bộ điều phối trận đấu và kết hợp hai cơ chế hỗ trợ:
+Trong chế độ hai người chơi luân phiên trên cùng một thiết bị, hệ thống gắn hai nguồn điều khiển
+cục bộ độc lập vào bộ điều phối trận đấu và kết hợp hai cơ chế hỗ trợ:
 \begin{itemize}
-    \item \textbf{Nạp đội hình độc lập cho từng phe:} Mỗi người chơi được cấp riêng một bộ quân cờ trong hạn mức ngân sách $12$ điểm (lấy từ cấu hình đội hình đã lưu hoặc thiết lập trực tiếp trước trận) để khởi tạo đúng trên hai hàng sân nhà tương ứng.
-    \item \textbf{Xoay góc nhìn bàn cờ tự động:} Sau mỗi lần đổi lượt, tầng hiển thị chèn một bước diễn hoạt xoay mượt bàn cờ $180^\circ$ về đúng phía người chơi đang tới lượt. Trong lúc bàn cờ đang xoay hoặc hoạt họa nước đi đang chạy, thao tác chọn ô tạm thời bị khóa để tránh bấm nhầm sang lượt đối thủ.
+    \item \textbf{Nạp đội hình độc lập cho từng phe:} Mỗi người chơi được cấp riêng một bộ quân
+        cờ trong hạn mức ngân sách $12$ điểm (lấy từ cấu hình đội hình đã lưu hoặc thiết lập
+        trực tiếp trước trận) để khởi tạo đúng trên hai hàng sân nhà tương ứng.
+    \item \textbf{Xoay góc nhìn bàn cờ tự động:} Sau mỗi lần đổi lượt, tầng hiển thị chèn một
+        bước diễn hoạt xoay mượt bàn cờ $180^\circ$ về đúng phía người chơi đang tới lượt. Trong
+        lúc bàn cờ đang xoay hoặc hoạt họa nước đi đang chạy, thao tác chọn ô tạm thời bị khóa
+        để tránh bấm nhầm sang lượt đối thủ.
 \end{itemize}
 
-\subsubsection{Kiến trúc máy chủ chuyên dụng giữ toàn quyền xử lý (ASP.NET Core trên Render)}
-Từ phân tích lựa chọn công nghệ ở Mục 3.3, hệ thống đấu trực tuyến được xây dựng theo mô hình \textbf{máy chủ chuyên dụng giữ toàn quyền xử lý (authoritative server)} viết bằng \textbf{ASP.NET Core (.NET 10)} \cite{aspnet_websockets}, đóng gói bằng Docker và triển khai trên nền tảng \textbf{Render} \cite{render}. Trọng tâm của kiến trúc này nằm ở bốn nguyên tắc thiết kế:
+\subsubsection{Kiến trúc Dedicated Server giữ toàn quyền xử lý (ASP.NET Core trên Render)}
+Từ phân tích lựa chọn công nghệ ở Mục 3.3, hệ thống đấu trực tuyến được xây dựng theo mô hình
+\textbf{Dedicated Server giữ toàn quyền xử lý (authoritative server)} viết bằng
+\textbf{ASP.NET Core (.NET 10)} \cite{aspnet_websockets}, đóng gói bằng Docker và triển khai
+trên nền tảng \textbf{Render} \cite{render}. Trọng tâm của kiến trúc này nằm ở bốn nguyên tắc
+thiết kế:
 \begin{itemize}
-    \item \textbf{Tái sử dụng trực tiếp lõi logic C\# thuần:} Vì toàn bộ khối logic cốt lõi (trạng thái bàn cờ, kiểm định đội hình, kiểm định nước đi và xử lý sự kiện trò chơi) đã được viết bằng C\# thuần không phụ thuộc Unity, máy chủ ASP.NET Core sử dụng trực tiếp chính khối logic đó để thẩm định và chạy trận đấu. Cách làm này bảo đảm luật chơi giữa máy khách và máy chủ đồng nhất tuyệt đối và tránh phải bảo trì hai phiên bản luật khác nhau.
-    \item \textbf{Hàng đợi xử lý tuần tự cho từng phòng đấu:} Mọi yêu cầu gửi vào một phòng (như gửi đội hình, đánh cờ, đầu hàng hay tin nhắn) đều được đưa vào hàng đợi xử lý tuần tự từng lệnh một. Nhờ vậy, hệ thống loại bỏ hoàn toàn tình trạng tranh chấp dữ liệu khi hai người chơi gửi thao tác cùng lúc.
-    \item \textbf{Toàn quyền khởi tạo và thẩm định trên máy chủ:} Khi cả hai người chơi đã gửi đội hình và xác nhận sẵn sàng, máy chủ tự kiểm định hạn mức $12$ điểm, tự sinh $1$--$2$ vật cản ngẫu nhiên ở vùng trung tuyến, đặt hai quân Vua và khởi tạo bàn cờ. Trong suốt trận đấu, máy chủ kiểm tra đúng phe đang tới lượt, thẩm định luật chơi rồi mới cập nhật bàn cờ.
-    \item \textbf{Phát tán chuỗi sự kiện kèm bản sao trạng thái đầy đủ:} Sau mỗi nước đi hợp lệ, máy chủ tăng số thứ tự sự kiện và gửi đồng thời cả \textit{chuỗi sự kiện chi tiết} lẫn \textit{bản sao trạng thái đầy đủ của bàn cờ (state snapshot)} tới hai người chơi và khán giả. Chuỗi sự kiện giúp máy khách diễn hoạt tuần tự từng hành động (di chuyển, hợp thể, vỡ khiên, tấn công), còn bản sao trạng thái đầy đủ giúp đối chiếu và chốt lại kết quả cuối cùng để tuyệt đối không lệch dữ liệu; số thứ tự sự kiện đóng vai trò tránh xử lý lặp và phát hiện thiếu gói khi kết nối lại. Ở phía máy khách, vì trò chơi theo lượt và độ trễ mạng thấp (khoảng $76$ mili-giây), máy khách chỉ chạy bộ kiểm tra cục bộ để tô sáng các ô gợi ý cho người chơi xem trước rồi chờ phản hồi chính thức từ máy chủ mới diễn hoạt, không cần cơ chế dự đoán phức tạp như trò chơi hành động thời gian thực.
+    \item \textbf{Tái sử dụng trực tiếp lõi logic C\# thuần:} Vì toàn bộ khối logic cốt lõi
+        (trạng thái bàn cờ, kiểm định đội hình, kiểm định nước đi và xử lý sự kiện trò chơi) đã
+        được viết bằng C\# thuần không phụ thuộc Unity, máy chủ ASP.NET Core sử dụng trực tiếp
+        chính khối logic đó để thẩm định và chạy trận đấu. Cách làm này bảo đảm luật chơi giữa
+        máy khách và máy chủ đồng nhất tuyệt đối và tránh phải bảo trì hai phiên bản luật khác
+        nhau.
+    \item \textbf{Hàng đợi xử lý tuần tự cho từng phòng đấu:} Mọi yêu cầu gửi vào một phòng (như
+        gửi đội hình, đánh cờ, đầu hàng hay tin nhắn) đều được đưa vào hàng đợi xử lý tuần tự
+        từng lệnh một. Nhờ vậy, hệ thống loại bỏ hoàn toàn tình trạng tranh chấp dữ liệu khi hai
+        người chơi gửi thao tác cùng lúc.
+    \item \textbf{Toàn quyền khởi tạo và thẩm định trên máy chủ:} Khi cả hai người chơi đã gửi
+        đội hình và xác nhận sẵn sàng, máy chủ tự kiểm định hạn mức $12$ điểm, tự sinh $1$--$2$
+        vật cản ngẫu nhiên ở vùng trung tuyến, đặt hai quân Vua và khởi tạo bàn cờ. Trong suốt
+        trận đấu, máy chủ kiểm tra đúng phe đang tới lượt, thẩm định luật chơi rồi mới cập nhật
+        bàn cờ.
+    \item \textbf{Phát tán chuỗi sự kiện kèm bản sao trạng thái đầy đủ:} Sau mỗi nước đi hợp lệ,
+        máy chủ tăng số thứ tự sự kiện và gửi đồng thời cả \textit{chuỗi sự kiện chi tiết} lẫn
+        \textit{bản sao trạng thái đầy đủ của bàn cờ (state snapshot)} tới hai người chơi và
+        khán giả. Chuỗi sự kiện giúp máy khách diễn hoạt tuần tự từng hành động (di chuyển, hợp
+        thể, vỡ khiên, tấn công), còn bản sao trạng thái đầy đủ giúp đối chiếu và chốt lại kết
+        quả cuối cùng để tuyệt đối không lệch dữ liệu; số thứ tự sự kiện đóng vai trò tránh xử
+        lý lặp và phát hiện thiếu gói khi kết nối lại. Ở phía máy khách, vì trò chơi theo lượt
+        và độ trễ mạng thấp (khoảng $76$ mili-giây), máy khách chỉ chạy bộ kiểm tra cục bộ để tô
+        sáng các ô gợi ý cho người chơi xem trước rồi chờ phản hồi chính thức từ máy chủ mới
+        diễn hoạt, không cần cơ chế dự đoán phức tạp như trò chơi hành động thời gian thực.
 \end{itemize}
 
 \subsubsection{Quản lý phiên kết nối, phòng đấu, ghép trận và xử lý sự cố mạng}
-Kênh giao tiếp thời gian thực giữa máy khách Unity và máy chủ chuyên dụng sử dụng giao thức \textbf{WebSockets thuần} \cite{rfc6455} với định dạng bản tin văn bản \textbf{JSON} có cấu trúc tường minh. Các cơ chế vận hành cốt lõi đã triển khai trong Giai đoạn 1 bao gồm:
+Kênh giao tiếp thời gian thực giữa máy khách Unity và Dedicated Server sử dụng giao thức
+\textbf{WebSockets thuần} \cite{rfc6455} với định dạng bản tin văn bản \textbf{JSON} có cấu trúc
+tường minh. Các cơ chế vận hành cốt lõi đã triển khai trong Giai đoạn 1 bao gồm:
 \begin{itemize}
-    \item \textbf{Quản lý phiên kết nối và đo kiểm độ trễ:} Máy chủ duy trì tín hiệu kiểm tra kết nối định kỳ (heartbeat) mỗi $5$ giây và tự ngắt phiên nếu quá $15$ giây không phản hồi. Tại tầng kết nối WebSocket, máy chủ theo dõi các phiên đang mở trong bộ nhớ để bảo đảm mỗi tài khoản chỉ có duy nhất một phiên hoạt động (nếu đăng nhập từ thiết bị khác, phiên cũ sẽ tự ngắt), hỗ trợ làm mới mã xác thực định kỳ và cung cấp bản tin phản hồi tức thời chuyên dùng để đo độ trễ khứ hồi cùng biến động độ trễ.
-    \item \textbf{Phòng tùy chỉnh theo mã và chế độ khán giả:} Người chơi có thể tạo phòng riêng với mã $6$ ký tự (chủ phòng mặc định cầm Trắng, người chơi thứ hai nhập mã sẽ vào cầm Đen). Người xem có thể tham gia bằng mã phòng ở vai trò khán giả ngay cả khi ván đấu đang diễn ra; khi vào giữa trận, máy chủ lập tức gửi bản sao trạng thái đầy đủ của bàn cờ, số thứ tự sự kiện và thời gian lượt còn lại để khán giả theo dõi đồng bộ ngay lập tức. Ghi nhận trung thực: ở bản hiện tại, phòng tùy chỉnh chưa có chức năng đổi phe Trắng/Đen trong phòng chờ.
-    \item \textbf{Ghép trận tự động theo điểm xếp hạng Elo:} Hệ thống hỗ trợ hàng đợi ghép trận tự động cho hai chế độ \textit{Đấu thường} và \textit{Đấu hạng}. Máy chủ đọc trực tiếp điểm Elo của người chơi từ cơ sở dữ liệu và quét ghép cặp mỗi $1$ giây với biên độ chênh lệch ban đầu là $\pm 100$ điểm Elo, tự động nới rộng thêm $+50$ điểm sau mỗi $10$ giây chờ để cân bằng giữa độ tương xứng trình độ và thời gian tìm trận. Khi ghép thành công, máy chủ tự phân ngẫu nhiên phe Trắng và Đen.
-    \item \textbf{Kiểm soát đồng hồ lượt và đầu hàng:} Máy chủ quản lý đồng hồ đếm ngược mặc định $60$ giây cho mỗi lượt đi. Nếu hết giờ, máy chủ tự động thực hiện bỏ lượt trong trường hợp người chơi vẫn còn quyền bỏ lượt (tối đa $3$ lần mỗi trận như quy định ở Chương 1) hoặc đang ở giai đoạn đòn bồi Surge; nếu đã hết quyền bỏ lượt thì lập tức xử thua. Người chơi cũng có thể chủ động đầu hàng để kết thúc ván sớm, đồng thời hành động rời phòng khi đang thi đấu được tính tương đương đầu hàng.
-    \item \textbf{Tạm dừng chờ kết nối lại khi mất mạng (Reconnect):} Khi một người chơi rớt kết nối giữa trận, phòng đấu chuyển sang trạng thái tạm dừng, bật đồng hồ chờ kết nối lại trong $60$ giây và thông báo cho đối thủ. Nếu người chơi kết nối lại kịp thời hạn, máy chủ hủy đồng hồ chờ và gửi gói đồng bộ lại toàn bộ trạng thái bàn cờ, số thứ tự sự kiện, thời gian lượt còn lại cùng tối đa $50$ tin nhắn trò chuyện gần nhất để tiếp tục trận đấu. Quá $60$ giây không quay lại sẽ bị xử thua do ngắt kết nối; nếu cả hai bên cùng mất kết nối quá hạn, ván đấu được hủy.
-    \item \textbf{Trò chuyện trong phòng tách kênh khán giả:} Hệ thống hỗ trợ gửi tin nhắn văn bản (tối đa $250$ ký tự) kèm biểu cảm, áp dụng giới hạn tốc độ tối đa $5$ tin trong mỗi $10$ giây để chống gửi dồn dập và chỉ giữ tối đa $50$ tin nhắn gần nhất trong bộ nhớ phòng. Đặc biệt, kênh trò chuyện của khán giả được tách riêng hoàn toàn khỏi hai người chơi chính nhằm ngăn việc khán giả gợi ý nước đi.
-    \item \textbf{Đặc tính hạ tầng thử nghiệm trên Render:} Do Giai đoạn 1 triển khai trên gói miễn phí của Render, máy chủ tự đưa về trạng thái ngủ sau $15$ phút không có truy cập và cần khoảng $30$--$60$ giây để khởi động lại khi có kết nối mới. Nhóm giảm thiểu tác động này bằng cách gửi yêu cầu kiểm tra hoạt động (health check) sớm ngay khi người chơi mở sảnh chờ để đánh thức máy chủ trước khi vào phòng, đồng thời quy hoạch chuyển sang gói máy chủ chạy thường trực ở Giai đoạn 2.
+    \item \textbf{Quản lý phiên kết nối và đo kiểm độ trễ:} Máy chủ duy trì tín hiệu kiểm tra
+        kết nối định kỳ (heartbeat) mỗi $5$ giây và tự ngắt phiên nếu quá $15$ giây không phản
+        hồi. Tại tầng kết nối WebSocket, máy chủ theo dõi các phiên đang mở trong bộ nhớ để bảo
+        đảm mỗi tài khoản chỉ có duy nhất một phiên hoạt động (nếu đăng nhập từ thiết bị khác,
+        phiên cũ sẽ tự ngắt), hỗ trợ làm mới mã xác thực định kỳ và cung cấp bản tin phản hồi
+        tức thời chuyên dùng để đo độ trễ khứ hồi cùng biến động độ trễ.
+    \item \textbf{Phòng tùy chỉnh theo mã và chế độ khán giả:} Người chơi có thể tạo phòng riêng
+        với mã $6$ ký tự (chủ phòng mặc định cầm Trắng, người chơi thứ hai nhập mã sẽ vào cầm
+        Đen). Người xem có thể tham gia bằng mã phòng ở vai trò khán giả ngay cả khi ván đấu
+        đang diễn ra; khi vào giữa trận, máy chủ lập tức gửi bản sao trạng thái đầy đủ của bàn
+        cờ, số thứ tự sự kiện và thời gian lượt còn lại để khán giả theo dõi đồng bộ ngay lập
+        tức. Ghi nhận trung thực: ở bản hiện tại, phòng tùy chỉnh chưa có chức năng đổi phe
+        Trắng/Đen trong phòng chờ.
+    \item \textbf{Ghép trận tự động theo điểm xếp hạng Elo:} Hệ thống hỗ trợ hàng đợi ghép trận
+        tự động cho hai chế độ \textit{Đấu thường} và \textit{Đấu hạng}. Máy chủ đọc trực tiếp
+        điểm Elo của người chơi từ cơ sở dữ liệu và quét ghép cặp mỗi $1$ giây với biên độ chênh
+        lệch ban đầu là $\pm 100$ điểm Elo, tự động nới rộng thêm $+50$ điểm sau mỗi $10$ giây
+        chờ để cân bằng giữa độ tương xứng trình độ và thời gian tìm trận. Khi ghép thành công,
+        máy chủ tự phân ngẫu nhiên phe Trắng và Đen.
+    \item \textbf{Kiểm soát đồng hồ lượt và đầu hàng:} Máy chủ quản lý đồng hồ đếm ngược mặc
+        định $60$ giây cho mỗi lượt đi. Nếu hết giờ, máy chủ tự động thực hiện bỏ lượt trong
+        trường hợp người chơi vẫn còn quyền bỏ lượt (tối đa $3$ lần mỗi trận như quy định ở
+        Chương 1) hoặc đang ở giai đoạn đòn bồi Surge; nếu đã hết quyền bỏ lượt thì lập tức xử
+        thua. Người chơi cũng có thể chủ động đầu hàng để kết thúc ván sớm, đồng thời hành động
+        rời phòng khi đang thi đấu được tính tương đương đầu hàng.
+    \item \textbf{Tạm dừng chờ kết nối lại khi mất mạng (Reconnect):} Khi một người chơi rớt kết
+        nối giữa trận, phòng đấu chuyển sang trạng thái tạm dừng, bật đồng hồ chờ kết nối lại
+        trong $60$ giây và thông báo cho đối thủ. Nếu người chơi kết nối lại kịp thời hạn, máy
+        chủ hủy đồng hồ chờ và gửi gói đồng bộ lại toàn bộ trạng thái bàn cờ, số thứ tự sự kiện,
+        thời gian lượt còn lại cùng tối đa $50$ tin nhắn trò chuyện gần nhất để tiếp tục trận
+        đấu. Quá $60$ giây không quay lại sẽ bị xử thua do ngắt kết nối; nếu cả hai bên cùng mất
+        kết nối quá hạn, ván đấu được hủy.
+    \item \textbf{Trò chuyện trong phòng tách kênh khán giả:} Hệ thống hỗ trợ gửi tin nhắn văn
+        bản (tối đa $250$ ký tự) kèm biểu cảm, áp dụng giới hạn tốc độ tối đa $5$ tin trong mỗi
+        $10$ giây để chống gửi dồn dập và chỉ giữ tối đa $50$ tin nhắn gần nhất trong bộ nhớ
+        phòng. Đặc biệt, kênh trò chuyện của khán giả được tách riêng hoàn toàn khỏi hai người
+        chơi chính nhằm ngăn việc khán giả gợi ý nước đi.
+    \item \textbf{Đặc tính hạ tầng thử nghiệm trên Render:} Do Giai đoạn 1 triển khai trên gói
+        miễn phí của Render, máy chủ tự đưa về trạng thái ngủ sau $15$ phút không có truy cập và
+        cần khoảng $30$--$60$ giây để khởi động lại khi có kết nối mới. Nhóm giảm thiểu tác động
+        này bằng cách gửi yêu cầu kiểm tra hoạt động (health check) sớm ngay khi người chơi mở
+        sảnh chờ để đánh thức máy chủ trước khi vào phòng, đồng thời quy hoạch chuyển sang gói
+        máy chủ chạy thường trực ở Giai đoạn 2.
 \end{itemize}
 
 \subsubsection{Tích hợp tài khoản, cơ sở dữ liệu và lưu trữ trên Supabase}
-Song song với máy chủ trận đấu trên Render, hệ thống kết nối ba dịch vụ của \textbf{Supabase} \cite{supabase} để cung cấp hạ tầng dữ liệu bền vững:
+Song song với máy chủ trận đấu trên Render, hệ thống kết nối ba dịch vụ của \textbf{Supabase}
+\cite{supabase} để cung cấp hạ tầng dữ liệu bền vững:
 \begin{itemize}
-    \item \textbf{Xác thực người dùng (Supabase Auth):} Hỗ trợ đăng nhập qua tài khoản Google và Facebook theo chuẩn OAuth 2.0 PKCE để nhận mã xác thực JWT. Khi máy khách kết nối WebSockets hoặc gọi giao diện hồ sơ, máy chủ ASP.NET Core tự xác thực mã JWT bằng khóa công khai JWKS (lưu đệm $15$ phút) mà không cần truy vấn lặp lại sang dịch vụ xác thực, tách biệt rõ ràng với việc quản lý phiên WebSocket đang mở trong bộ nhớ máy chủ.
-    \item \textbf{Cơ sở dữ liệu quan hệ (Supabase PostgreSQL):} Lưu trữ và cập nhật đầy đủ hồ sơ người chơi (tự khởi tạo hồ sơ khi đăng nhập lần đầu, đổi tên hiển thị, cập nhật đường dẫn ảnh đại diện, thống kê số trận thắng/thua/hòa và tự động tính điểm Elo theo hệ số $K = 32$ cho các trận Đấu hạng). Kết quả từng trận đấu (chế độ chơi, hai người tham gia, người thắng, lý do kết thúc, tổng số lượt và thời điểm diễn ra) cũng được tự động ghi nhận xuống cơ sở dữ liệu ngay khi ván đấu khép lại.
-    \item \textbf{Lưu trữ tệp tin (Supabase Storage):} Quản lý kho ảnh đại diện người chơi thông qua giao diện tải ảnh lên máy chủ, kiểm tra định dạng hợp lệ (PNG hoặc WebP) với dung lượng tối đa $512\text{ KB}$ trước khi lưu trữ và cập nhật vào hồ sơ.
+    \item \textbf{Xác thực người dùng (Supabase Auth):} Hỗ trợ đăng nhập qua tài khoản Google và
+        Facebook theo chuẩn OAuth 2.0 PKCE để nhận mã xác thực JWT. Khi máy khách kết nối
+        WebSockets hoặc gọi giao diện hồ sơ, máy chủ ASP.NET Core tự xác thực mã JWT bằng khóa
+        công khai JWKS (lưu đệm $15$ phút) mà không cần truy vấn lặp lại sang dịch vụ xác thực,
+        tách biệt rõ ràng với việc quản lý phiên WebSocket đang mở trong bộ nhớ máy chủ.
+    \item \textbf{Cơ sở dữ liệu quan hệ (Supabase PostgreSQL):} Lưu trữ và cập nhật đầy đủ hồ sơ
+        người chơi (tự khởi tạo hồ sơ khi đăng nhập lần đầu, đổi tên hiển thị, cập nhật đường
+        dẫn ảnh đại diện, thống kê số trận thắng/thua/hòa và tự động tính điểm Elo theo hệ số
+        $K = 32$ cho các trận Đấu hạng). Kết quả từng trận đấu (chế độ chơi, hai người tham gia,
+        người thắng, lý do kết thúc, tổng số lượt và thời điểm diễn ra) cũng được tự động ghi
+        nhận xuống cơ sở dữ liệu ngay khi ván đấu khép lại.
+    \item \textbf{Lưu trữ tệp tin (Supabase Storage):} Quản lý kho ảnh đại diện người chơi thông
+        qua giao diện tải ảnh lên máy chủ, kiểm tra định dạng hợp lệ (PNG hoặc WebP) với dung
+        lượng tối đa $512\text{ KB}$ trước khi lưu trữ và cập nhật vào hồ sơ.
 \end{itemize}
 
-Về định hướng mở rộng, cơ sở dữ liệu đã được thiết kế mở rộng sẵn cho các tính năng Giai đoạn 2 như lưu trữ đội hình trên đám mây, truy vấn lịch sử trận đấu và bảng xếp hạng toàn cục. Ở Giai đoạn 1 hiện tại, đội hình vẫn được lưu cục bộ trên máy người chơi và gửi lên máy chủ để kiểm định trước mỗi trận; các tính năng xem lịch sử đấu, bảng xếp hạng, đấu lại ngay sau trận, cầu hòa và lưu lịch sử trò chuyện lâu dài sẽ được hoàn thiện ở Giai đoạn 2.
+Về định hướng mở rộng, cơ sở dữ liệu đã được thiết kế mở rộng sẵn cho các tính năng Giai đoạn 2
+như lưu trữ đội hình trên đám mây, truy vấn lịch sử trận đấu và bảng xếp hạng toàn cục. Ở Giai
+đoạn 1 hiện tại, đội hình vẫn được lưu cục bộ trên máy người chơi và gửi lên máy chủ để kiểm
+định trước mỗi trận; các tính năng xem lịch sử đấu, bảng xếp hạng, đấu lại ngay sau trận, cầu
+hòa và lưu lịch sử trò chuyện lâu dài sẽ được hoàn thiện ở Giai đoạn 2.
 
 \subsubsection{Lịch sử khảo sát Photon Fusion 2 và đánh giá đối chiếu ba phương án mạng}
-Trước khi chốt kiến trúc máy chủ chuyên dụng trên Render và Supabase, nhóm từng xây dựng và thử nghiệm hai cơ chế của \textbf{Photon Fusion 2} \cite{photon_fusion} ở chế độ chia sẻ phòng gồm \textbf{Đồng bộ đối tượng mạng} (Network Object) và \textbf{Luồng dữ liệu tin cậy} (Reliable Data). Bảng \ref{tab:network_arch_compare} đối chiếu ba phương án theo bốn tiêu chí kiến trúc, và Bảng \ref{tab:network_bench_summary} tổng hợp kết quả đo đạc thực nghiệm qua $10$ lần gửi gói thăm dò phản hồi liên tiếp cho mỗi phương pháp.
+Trước khi chốt kiến trúc Dedicated Server trên Render và Supabase, nhóm từng xây dựng và thử
+nghiệm hai cơ chế của \textbf{Photon Fusion 2} \cite{photon_fusion} ở chế độ chia sẻ phòng gồm
+\textbf{Đồng bộ đối tượng mạng} (Network Object) và \textbf{Luồng dữ liệu tin cậy} (Reliable
+Data). Bảng \ref{tab:network_arch_compare} đối chiếu ba phương án theo bốn tiêu chí kiến trúc,
+và Bảng \ref{tab:network_bench_summary} tổng hợp kết quả đo đạc thực nghiệm qua $10$ lần gửi gói
+thăm dò phản hồi liên tiếp cho mỗi phương pháp.
 
 \begin{table}[H]
     \centering
@@ -50,20 +142,50 @@ Trước khi chốt kiến trúc máy chủ chuyên dụng trên Render và Supa
     \label{tab:network_arch_compare}
     \begin{tabularx}{\textwidth}{|L{2.5cm}|Y|Y|Y|}
         \hline
-        \textbf{Tiêu chí đánh giá} & \textbf{Photon Fusion -- Đồng bộ đối tượng mạng} & \textbf{Photon Fusion -- Luồng dữ liệu tin cậy} & \textbf{Máy chủ chuyên dụng -- WebSockets (Render + Supabase)} \\
+        \textbf{Tiêu chí đánh giá} &
+            \textbf{Photon Fusion -- Đồng bộ đối tượng mạng} &
+            \textbf{Photon Fusion -- Luồng dữ liệu tin cậy} &
+            \textbf{Dedicated Server -- WebSockets (Render + Supabase)} \\
         \hline
-        Phương thức đồng bộ & Đồng bộ trạng thái từng đối tượng mạng liên tục theo chu kỳ khung hình. & Chỉ gửi gói nhị phân gọn nhẹ khi phát sinh sự kiện (chọn chỗ, đánh cờ). & Truyền nhận bản tin JSON theo sự kiện qua WebSockets; máy chủ phát chuỗi sự kiện kèm bản sao trạng thái đầy đủ. \\
+        Phương thức đồng bộ &
+            Đồng bộ trạng thái từng đối tượng mạng liên tục theo chu kỳ khung hình. &
+            Chỉ gửi gói nhị phân gọn nhẹ khi phát sinh sự kiện (chọn chỗ, đánh cờ). &
+            Truyền nhận bản tin JSON theo sự kiện qua WebSockets; máy chủ phát chuỗi sự kiện kèm
+            bản sao trạng thái đầy đủ. \\
         \hline
-        Thẩm quyền và chống gian lận & Thấp ở chế độ chia sẻ phòng vì máy khách tự chạy luật chơi. & Thấp ở chế độ chia sẻ phòng vì máy khách tự tính kết quả và chuyển tiếp nước đi. & Cao; máy chủ chạy trực tiếp lõi C\# thuần để kiểm định toàn bộ đội hình, nước đi, đồng hồ lượt và điểm Elo. \\
+        Thẩm quyền và chống gian lận &
+            Thấp ở chế độ chia sẻ phòng vì máy khách tự chạy luật chơi. &
+            Thấp ở chế độ chia sẻ phòng vì máy khách tự tính kết quả và chuyển tiếp nước đi. &
+            Cao; máy chủ chạy trực tiếp lõi C\# thuần để kiểm định toàn bộ đội hình, nước đi,
+            đồng hồ lượt và điểm Elo. \\
         \hline
-        Mức độ tách rời đồ họa & Kém; buộc gắn thành phần mạng lên quân cờ 3D, phá vỡ kiến trúc tách logic. & Tốt; quân cờ tách rời mạng và chỉ giao tiếp ở biên cổng nhập nước đi. & Rất cao; tái sử dụng nguyên lõi C\# thuần không phụ thuộc Unity lên máy chủ ASP.NET Core. \\
+        Mức độ tách rời đồ họa &
+            Kém; buộc gắn thành phần mạng lên quân cờ 3D, phá vỡ kiến trúc tách logic. &
+            Tốt; quân cờ tách rời mạng và chỉ giao tiếp ở biên cổng nhập nước đi. &
+            Rất cao; tái sử dụng nguyên lõi C\# thuần không phụ thuộc Unity lên máy chủ ASP.NET
+            Core. \\
         \hline
-        Hạ tầng tài khoản và độ ổn định & Không có sẵn tài khoản hay CSDL; giới hạn $20$ người dùng đồng thời ở gói miễn phí. & Độ trễ và biến động cao; không có sẵn tài khoản, CSDL hay kết nối lại trọn vẹn. & Tích hợp trọn gói Supabase (Auth, PostgreSQL, Storage), hỗ trợ ghép trận Elo và kết nối lại $60$ giây; riêng gói miễn phí Render có trễ khởi động nguội $30$--$60$ giây. \\
+        Hạ tầng tài khoản và độ ổn định &
+            Không có sẵn tài khoản hay CSDL; giới hạn $20$ người dùng đồng thời ở gói miễn phí.
+            &
+            Độ trễ và biến động cao; không có sẵn tài khoản, CSDL hay kết nối lại trọn vẹn. &
+            Tích hợp trọn gói Supabase (Auth, PostgreSQL, Storage), hỗ trợ ghép trận Elo và kết
+            nối lại $60$ giây; riêng gói miễn phí Render có trễ khởi động nguội $30$--$60$ giây.
+            \\
         \hline
     \end{tabularx}
 \end{table}
 
-\textbf{Bối cảnh và giới hạn phép đo thực nghiệm:} Cả ba phương pháp đều được đo bằng chuỗi $10$ lần gửi gói thăm dò phản hồi (echo/probe) liên tiếp trên kết nối Internet thực tế khi máy chủ đã ở trạng thái hoạt động sẵn sàng (tách biệt với thời gian khởi động nguội ban đầu của gói miễn phí Render). Vì kích thước mẫu là $n = 10$ phục vụ thăm dò sơ bộ, Bảng \ref{tab:network_bench_summary} chỉ báo cáo các chỉ số thống kê phù hợp gồm độ trễ nhỏ nhất, trung bình, trung vị (P50), lớn nhất, biến động độ trễ (Jitter) và tổng dung lượng tải trọng đo được, không báo cáo phân vị đuôi cao như P99 vốn không có ý nghĩa thống kê trên $10$ mẫu. Đồng thời cần lưu ý phép đo phản ánh gói thăm dò nhẹ và chịu ảnh hưởng một phần bởi vị trí địa lý giữa cụm máy chủ Render và Photon Cloud; dung lượng của một bản tin nước đi thật kèm bản sao trạng thái bàn cờ sẽ lớn hơn gói thăm dò nhưng vẫn nằm gọn ở mức vài kilobyte.
+\textbf{Bối cảnh và giới hạn phép đo thực nghiệm:} Cả ba phương pháp đều được đo bằng chuỗi $10$
+lần gửi gói thăm dò phản hồi (echo/probe) liên tiếp trên kết nối Internet thực tế khi máy chủ đã
+ở trạng thái hoạt động sẵn sàng (tách biệt với thời gian khởi động nguội ban đầu của gói miễn
+phí Render). Vì kích thước mẫu là $n = 10$ phục vụ thăm dò sơ bộ, Bảng
+\ref{tab:network_bench_summary} chỉ báo cáo các chỉ số thống kê phù hợp gồm độ trễ nhỏ nhất,
+trung bình, trung vị (P50), lớn nhất, biến động độ trễ (Jitter) và tổng dung lượng tải trọng đo
+được, không báo cáo phân vị đuôi cao như P99 vốn không có ý nghĩa thống kê trên $10$ mẫu. Đồng
+thời cần lưu ý phép đo phản ánh gói thăm dò nhẹ và chịu ảnh hưởng một phần bởi vị trí địa lý
+giữa cụm máy chủ Render và Photon Cloud; dung lượng của một bản tin nước đi thật kèm bản sao
+trạng thái bàn cờ sẽ lớn hơn gói thăm dò nhưng vẫn nằm gọn ở mức vài kilobyte.
 
 \begin{table}[H]
     \centering
@@ -72,23 +194,53 @@ Trước khi chốt kiến trúc máy chủ chuyên dụng trên Render và Supa
     \label{tab:network_bench_summary}
     \begin{tabularx}{\textwidth}{|L{4.2cm}|C{3.0cm}|C{3.0cm}|Y|}
         \hline
-        \textbf{Chỉ số đo lường ($n = 10$)} & \textbf{Photon Fusion -- Đồng bộ đối tượng} & \textbf{Photon Fusion -- Dữ liệu tin cậy} & \textbf{Máy chủ chuyên dụng -- WebSockets (Render)} \\
+        \textbf{Chỉ số đo lường ($n = 10$)} &
+            \textbf{Photon Fusion -- Đồng bộ đối tượng} &
+            \textbf{Photon Fusion -- Dữ liệu tin cậy} &
+            \textbf{Dedicated Server -- WebSockets (Render)} \\
         \hline
         Số gói thăm dò hợp lệ & $10 / 10$ & $10 / 10$ & $10 / 10$ \\
         \hline
-        Độ trễ nhỏ nhất (Min RTT) & $157\text{ ms}$ & $512\text{ ms}$ & \textbf{$72\text{ ms}$} \\
+        Độ trễ nhỏ nhất (Min RTT) &
+            $157\text{ ms}$ &
+            $512\text{ ms}$ &
+            \textbf{$72\text{ ms}$} \\
         \hline
-        Độ trễ trung bình (Avg RTT) & $194{,}60\text{ ms}$ & $728{,}80\text{ ms}$ & \textbf{$75{,}80\text{ ms}$} \\
+        Độ trễ trung bình (Avg RTT) &
+            $194{,}60\text{ ms}$ &
+            $728{,}80\text{ ms}$ &
+            \textbf{$75{,}80\text{ ms}$} \\
         \hline
-        Độ trễ trung vị (P50 RTT) & $199\text{ ms}$ & $841\text{ ms}$ & \textbf{$74\text{ ms}$} \\
+        Độ trễ trung vị (P50 RTT) &
+            $199\text{ ms}$ &
+            $841\text{ ms}$ &
+            \textbf{$74\text{ ms}$} \\
         \hline
-        Độ trễ lớn nhất (Max RTT) & $201\text{ ms}$ & $1{.}234\text{ ms}$ & \textbf{$85\text{ ms}$} \\
+        Độ trễ lớn nhất (Max RTT) &
+            $201\text{ ms}$ &
+            $1{.}234\text{ ms}$ &
+            \textbf{$85\text{ ms}$} \\
         \hline
-        Biến động độ trễ (Jitter) & $5{,}89\text{ ms}$ & $271{,}11\text{ ms}$ & \textbf{$4{,}78\text{ ms}$} \\
+        Biến động độ trễ (Jitter) &
+            $5{,}89\text{ ms}$ &
+            $271{,}11\text{ ms}$ &
+            \textbf{$4{,}78\text{ ms}$} \\
         \hline
-        Tổng dung lượng ($10$ gói thăm dò) & $320\text{ bytes}$ & \textbf{$70\text{ bytes}$} & $1{.}472\text{ bytes}$ \\
+        Tổng dung lượng ($10$ gói thăm dò) &
+            $320\text{ bytes}$ &
+            \textbf{$70\text{ bytes}$} &
+            $1{.}472\text{ bytes}$ \\
         \hline
     \end{tabularx}
 \end{table}
 
-Kết quả tại Bảng \ref{tab:network_bench_summary} cho thấy phương án \textbf{Máy chủ chuyên dụng -- WebSockets} vượt trội rõ rệt về tốc độ phản hồi và độ ổn định: độ trễ trung bình chỉ $75{,}80\text{ ms}$ (dao động rất hẹp từ $72$ đến $85\text{ ms}$, biến động $4{,}78\text{ ms}$), thấp hơn đáng kể so với hai cơ chế Photon Fusion 2. Đổi lại, do sử dụng định dạng văn bản JSON có tên trường tường minh để dễ đọc và bảo trì thay vì luồng nhị phân nén chặt, tổng dung lượng $10$ lần thăm dò là $1{.}472\text{ bytes}$ (khoảng $147\text{ bytes}$ mỗi lần), cao hơn mức $320\text{ bytes}$ và $70\text{ bytes}$ của Photon. Trong bối cảnh trò chơi chiến thuật theo lượt chỉ trao đổi vài chục nước đi mỗi ván, dung lượng ở mức vài kilobyte là hoàn toàn không đáng kể, trong khi lợi ích về độ trễ thấp, thẩm quyền tuyệt đối phía máy chủ và hệ sinh thái tài khoản/dữ liệu là quyết định.
+Kết quả tại Bảng \ref{tab:network_bench_summary} cho thấy phương án \textbf{Dedicated Server
+-- WebSockets} vượt trội rõ rệt về tốc độ phản hồi và độ ổn định: độ trễ trung bình chỉ
+$75{,}80\text{ ms}$ (dao động rất hẹp từ $72$ đến $85\text{ ms}$, biến động $4{,}78\text{ ms}$),
+thấp hơn đáng kể so với hai cơ chế Photon Fusion 2. Đổi lại, do sử dụng định dạng văn bản JSON
+có tên trường tường minh để dễ đọc và bảo trì thay vì luồng nhị phân nén chặt, tổng dung lượng
+$10$ lần thăm dò là $1{.}472\text{ bytes}$ (khoảng $147\text{ bytes}$ mỗi lần), cao hơn mức
+$320\text{ bytes}$ và $70\text{ bytes}$ của Photon. Trong bối cảnh trò chơi chiến thuật theo
+lượt chỉ trao đổi vài chục nước đi mỗi ván, dung lượng ở mức vài kilobyte là hoàn toàn không
+đáng kể, trong khi lợi ích về độ trễ thấp, thẩm quyền tuyệt đối phía máy chủ và hệ sinh thái tài
+khoản/dữ liệu là quyết định.
