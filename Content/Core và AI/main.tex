@@ -128,39 +128,39 @@ gồm ba thành phần:
         \Delta V_{\text{NNUE}} = \lambda \cdot \left(\gamma \Phi_{\text{NNUE}}(s_{t+1}, p) -
         \Phi_{\text{NNUE}}(s_t, p)\right)
     \]
-    trong đó $\Phi_{\text{NNUE}}(s, p)$ là điểm đánh giá thế cờ $s$ theo góc nhìn phe đi $p$,
-    $\gamma$ là hệ số chiết khấu và $\lambda$ là trọng số điều chỉnh biên độ phần thưởng dẫn
-    hướng. Trong trận đấu, mạng chính sách cung cấp phân phối xác suất ưu tiên nước đi: bộ tìm
-    kiếm duyệt đủ độ sâu với nước tốt nhất từ bảng hoán vị, toàn bộ nước ăn quân hoặc hợp thể và
-    nhóm khoảng $5$ nước đi được ưu tiên (hoặc nhóm đạt ngưỡng xác suất tích lũy $90\%$); các
-    nước đi tĩnh còn lại chỉ được thăm dò ở độ sâu giảm $2$ tầng và được kiểm chứng lại ở độ sâu
-    đầy đủ nếu xuất hiện điểm vượt trội.
-    \item \textbf{Mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE):} Chấm điểm nhanh các
-        thế cờ ở nút lá \cite{nnue} khai thác tính thưa của bàn cờ $6 \times 6$ bằng mạng ba
-        tầng có sử dụng BatchNorm và Dropout trong giai đoạn huấn luyện:
-    \[
-    \begin{aligned}
-        &\text{Linear}(654 \to 128) \to \text{BN} \to \text{ReLU} \to \text{Dropout} \\
-        &\quad \to \text{Linear}(128 \to 64) \to \text{BN} \to \text{ReLU} \to \text{Dropout} \to \text{Linear}(64 \to 1)
-    \end{aligned}
-    \]
-    Điểm đánh giá viết tay $V_{\text{base}}(s)$ đóng vai trò điểm nền (baseline), còn mạng
-    nơ-ron $f_\theta(x)$ chỉ học phần hiệu chỉnh chuẩn hóa $y_{\text{res}} \in [-1, 1]$ bằng hàm
-    mất mát sai số bình phương trung bình (MSE):
-    \[
-        y_{\text{res}} = \text{clip}\!\left(\frac{V_{\text{target}} - V_{\text{base}}}{3.0},\;
-        -1,\; 1\right), \qquad
-        \mathcal{L}_{\text{NNUE}} = \frac{1}{N} \sum_{i=1}^{N} \left(f_\theta(x_i) -
-        y_{\text{res}, i}\right)^2
-    \]
-    Mạng được huấn luyện bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin) và chia tập huấn
-    luyện -- kiểm định theo từng ván đấu độc lập nhằm tránh rò rỉ các trạng thái cùng một trận.
-    Khi xuất tệp trọng số nhị phân cho C\#, các tầng BatchNorm được hợp nhất trực tiếp vào trọng
-    số tầng tuyến tính liền trước (BatchNorm folding) để tăng tốc suy luận SIMD trên CPU; điểm
-    đánh giá nút lá thực tế có dạng $V(s) = V_{\text{base}}(s) + \text{clip}\!\left(3.0 \cdot
-    f_\theta(x), -3.0, +3.0\right)$. Giữa mạng chính sách (sinh dữ liệu tự đấu qua nhiều thế hệ)
-    và mạng đánh giá (định hình phần thưởng ngược lại cho mạng chính sách) hình thành vòng lặp
-    đồng huấn luyện nâng dần sức mạnh qua từng thế hệ.
+    trong đó $\Phi_{\text{NNUE}}(s, p)$ là điểm đánh giá thế cờ $s$ theo góc nhìn phe đi $p$, $\gamma$ là hệ số chiết khấu và $\lambda$ là trọng số điều chỉnh biên độ phần thưởng dẫn hướng. Trong trận đấu, mạng chính sách cung cấp phân phối xác suất ưu tiên nước đi: bộ tìm kiếm duyệt đủ độ sâu với nước tốt nhất từ bảng hoán vị, toàn bộ nước ăn quân hoặc hợp thể và nhóm khoảng $5$ nước đi được ưu tiên (hoặc nhóm đạt ngưỡng xác suất tích lũy $90\%$); các nước đi tĩnh còn lại chỉ được thăm dò ở độ sâu giảm $2$ tầng và được kiểm chứng lại ở độ sâu đầy đủ nếu xuất hiện điểm vượt trội.
+    \item \textbf{Mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE):} Thay vì dự đoán toàn bộ điểm thế cờ từ đầu, mạng giữ điểm đánh giá viết tay $V_{\text{base}}(s)$ làm điểm nền (\textit{baseline}) và học phần hiệu chỉnh nhỏ cho các tình huống chiến thuật tinh tế mà luật viết tay khó mô tả \cite{nnue}. Kiến trúc mạng ba tầng gọn nhẹ được tóm tắt tại Bảng \ref{tab:nnue_arch}:
+    \begin{table}[H]
+        \centering
+        \caption{Tóm tắt kiến trúc mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE)}
+        \label{tab:nnue_arch}
+        \begin{tabularx}{\linewidth}{|L{2.6cm}|C{2.8cm}|Y|}
+            \hline
+            \textbf{Khối} & \textbf{Chiều dữ liệu} & \textbf{Thành phần xử lý} \\
+            \hline
+            Đầu vào & $654$ & $648$ đặc trưng ô bàn cờ (mã hóa dấu $\{-1, 0, +1\}$) và $6$ biến toàn cục (AP, lượt bỏ lượt, tiến độ trận, Surge) \\
+            \hline
+            Tầng ẩn 1 & $654 \to 128$ & Tầng tuyến tính, BatchNorm, kích hoạt ReLU và Dropout (chỉ dùng lúc học) \\
+            \hline
+            Tầng ẩn 2 & $128 \to 64$ & Tầng tuyến tính, BatchNorm, kích hoạt ReLU và Dropout (chỉ dùng lúc học) \\
+            \hline
+            Đầu ra & $64 \to 1$ & Tầng tuyến tính xuất $1$ giá trị hiệu chỉnh phần dư \\
+            \hline
+        \end{tabularx}
+    \end{table}
+    \begin{itemize}
+        \item \textbf{Giai đoạn huấn luyện:} Dữ liệu được sinh từ các trận tự đấu bằng tìm kiếm Minimax (thế hệ đầu dùng điểm nền viết tay; các thế hệ sau dùng mạng đánh giá thế hệ trước kết hợp mạng chính sách dẫn hướng). Nhãn mục tiêu $V_{\text{target}}$ là trung bình tỷ lệ $0{,}5 : 0{,}5$ giữa điểm tìm kiếm Minimax và kết quả thắng--thua cuối trận quy đổi theo thang đo $15{,}0$. Mạng được huấn luyện bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin) trên dữ liệu tách theo từng ván đấu độc lập để tránh rò rỉ mẫu giữa tập huấn luyện và kiểm định, tối ưu theo sai số bình phương trung bình (MSE):
+        \[
+            y_{\text{res}} = \text{clip}\!\left(\frac{V_{\text{target}} - V_{\text{base}}}{3{,}0},\; -1,\; 1\right), \qquad
+            \mathcal{L}_{\text{NNUE}} = \frac{1}{N} \sum_{i=1}^{N} \left(f_\theta(x_i) - y_{\text{res}, i}\right)^2
+        \]
+        trong đó ngưỡng chia $3{,}0$ giới hạn mức hiệu chỉnh tối đa ở khoảng $\pm 3{,}0$ điểm (tương đương ba quân Tốt hoặc một quân nhẹ bậc thấp), giúp mạng tinh chỉnh thế trận mà không làm sai lệch thang điểm chênh lệch quân cờ lớn của $V_{\text{base}}$.
+        \item \textbf{Khi chạy thực tế trong trận đấu:} Các tầng BatchNorm được gộp thẳng vào trọng số và độ lệch (\textit{bias}) của tầng tuyến tính liền trước (\textit{BatchNorm folding}), đồng thời loại bỏ Dropout. Khi tính tầng đầu tiên bằng mã C\# thuần trên CPU (có tăng tốc SIMD), hệ thống chỉ cộng hoặc trừ các cột trọng số tại những ô có quân hoặc vật cản (bỏ qua ô trống) rồi cộng tiếp $6$ biến toàn cục khi khác $0$. Điểm đánh giá cuối cùng ở mỗi nút lá là:
+        \[
+            V(s) = V_{\text{base}}(s) + \text{clip}\!\left(3{,}0 \cdot f_\theta(x),\; -3{,}0,\; +3{,}0\right)
+        \]
+    \end{itemize}
+    Giữa quá trình tìm kiếm tự đấu (sinh dữ liệu cho Residual NNUE) và chính mạng Residual NNUE (định hình phần thưởng dẫn hướng lại cho mạng chính sách) tạo thành vòng lặp đồng huấn luyện qua từng thế hệ.
 \end{enumerate}
 Kết quả thực nghiệm (Chương 6) cho thấy phần đóng góp rõ rệt nhất đến từ Residual NNUE kết hợp
 tìm kiếm; riêng phần mạng chính sách trong Hybrid Bot hiện chưa mang lại lợi ích vượt trội so
@@ -171,20 +171,21 @@ Song song với Hybrid Bot dựa trên mạng nơ-ron, nhóm phát triển \text
 tuệ nhân tạo ký hiệu (Symbolic AI) có thể giải thích được (lấy cảm hứng từ FunSearch
 \cite{funsearch}):
 \begin{itemize}
-    \item Toàn bộ trạng thái bàn cờ $6 \times 6$ được biểu diễn siêu gọn trên lưới $36$ ô, cho
-        phép Gemini API sinh và tiến hóa từng mô-đun quy tắc đánh giá ngắn gọn ứng với $8$ ngữ
-        cảnh chiến thuật riêng biệt: luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp
-        thể, tàn cuộc ít quân, tranh chấp khiên hộ mệnh, Vua bị đe dọa, đua phong cấp Tốt và
-        trạng thái tích trữ AP cao. Mỗi mô-đun đều được bọc cơ chế đánh giá đối xứng giữa hai
-        phe để bảo đảm công bằng.
+    \item Toàn bộ trạng thái bàn cờ $6 \times 6$ được biểu diễn siêu gọn trên lưới $36$ ô, cho phép Gemini API sinh và tiến hóa từng mô-đun quy tắc đánh giá ngắn gọn ứng với $8$ ngữ cảnh chiến thuật riêng biệt: luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp thể, tàn cuộc ít quân, tranh chấp khiên hộ mệnh, Vua bị đe dọa, đua phong cấp Tốt và trạng thái tích trữ AP cao. Mỗi mô-đun đều được bọc cơ chế đánh giá đối xứng giữa hai phe để bảo đảm công bằng.
     \item Mỗi quy tắc mới do LLM đề xuất đều phải vượt qua \textbf{4 cổng kiểm định tự động}:
-        (1) kiểm tra tính an toàn cú pháp và hiệu năng bộ nhớ; (2) biên dịch thực tế kèm tối đa
-        $1$ lượt tự sửa lỗi nếu biên dịch thất bại; (3) đo tốc độ thực thi và kiểm chứng tính
-        đối xứng phản chiếu giữa hai phe; (4) thi đấu đối chứng cặp (đảo vai đi trước/đi sau
-        trên cùng bố cục bàn cờ) kết hợp lọc loại trừ để giữ lại các mô-đun thực sự mang lại lợi
-        ích. Sau cắt tỉa, tập luật hiện tại giữ lại $4$ mô-đun: tận dụng đòn bồi Surge cùng AP
-        dư để tạo mối đe dọa lên Vua và quân giá trị cao, tiến Tốt kiểm soát trung tâm, đánh giá
-        an toàn vùng quanh Vua, và săn quân giá trị cao đang không được bảo vệ.
+    \begin{enumerate}
+        \item Kiểm tra tính an toàn cú pháp và hiệu năng bộ nhớ;
+        \item Biên dịch thực tế kèm tối đa $1$ lượt tự sửa lỗi nếu biên dịch thất bại;
+        \item Đo tốc độ thực thi và kiểm chứng tính đối xứng phản chiếu giữa hai phe;
+        \item Thi đấu đối chứng cặp (đảo vai đi trước/đi sau trên cùng bố cục bàn cờ) kết hợp lọc loại trừ để giữ lại các mô-đun thực sự mang lại lợi ích.
+    \end{enumerate}
+    \item Sau cắt tỉa, tập luật hiện tại giữ lại $4$ mô-đun:
+    \begin{itemize}
+        \item Tận dụng đòn bồi Surge cùng AP dư để tạo mối đe dọa lên Vua và quân giá trị cao;
+        \item Tiến Tốt kiểm soát trung tâm;
+        \item Đánh giá an toàn vùng quanh Vua;
+        \item Săn quân giá trị cao đang không được bảo vệ.
+    \end{itemize}
 \end{itemize}
 
 \subsubsection{Đánh giá ưu và nhược điểm của Hybrid Bot và LLM Bot}
@@ -328,16 +329,8 @@ hóa tầng (LN), hàm kích hoạt SiLU và Dropout.
 
 Đầu ra của mạng tách thành hai nhánh (Hình \ref{fig:sc_stage2_student}):
 \begin{itemize}
-    \item \textbf{Nhánh chính (giữ lại khi vận hành):} Dự đoán $108$ trọng số hình thái qua hàm
-        chặn biên độ an toàn $\hat{w} = \alpha \cdot \tanh(\text{Linear}(512 \to 108))$, gồm
-        $60$ thông số được tinh chỉnh ($9$ sọ--trán, $3$ cung mày, $11$ mắt--mí, $20$ mũi, $4$
-        gò má, $5$ môi khép và $8$ hàm--cằm) và $48$ thông số cố định về mặt giải phẫu (khóa
-        dáng môi khép tự nhiên để tránh hở khe răng). Việc giữ đủ $108$ đầu ra giúp đồng nhất
-        định dạng vector với bộ thanh trượt chỉnh tay của MPFB v2 trong Unity 6 và thuận tiện
-        khi mở khóa thêm kênh ở Giai đoạn 2.
-    \item \textbf{Nhánh phụ (chỉ dùng lúc huấn luyện):} Dự đoán $3$ góc quay đầu
-        $[\text{pitch}, \text{yaw}, \text{roll}]$ nhằm ép mạng tách biệt góc chụp camera khỏi
-        cấu trúc xương mặt 3D.
+    \item \textbf{Nhánh chính:} Dự đoán $108$ trọng số hình thái qua hàm chặn biên độ an toàn $\hat{w} = \alpha \cdot \tanh(\text{Linear}(512 \to 108))$, gồm $60$ thông số được tinh chỉnh ($9$ sọ--trán, $3$ cung mày, $11$ mắt--mí, $20$ mũi, $4$ gò má, $5$ môi khép và $8$ hàm--cằm) và $48$ thông số cố định về mặt giải phẫu (khóa dáng môi khép tự nhiên để tránh hở khe răng). Việc giữ đủ $108$ đầu ra giúp đồng nhất định dạng vector với bộ thanh trượt chỉnh tay của MPFB v2 trong Unity 6 và thuận tiện khi mở khóa thêm kênh ở Giai đoạn 2.
+    \item \textbf{Nhánh phụ (chỉ dùng lúc huấn luyện):} Dự đoán $3$ góc quay đầu $[\text{pitch}, \text{yaw}, \text{roll}]$ nhằm ép mạng tách biệt góc chụp camera khỏi cấu trúc xương mặt 3D.
 \end{itemize}
 
 Mạng được huấn luyện trong $60$ vòng (epoch) bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm

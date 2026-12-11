@@ -37,6 +37,7 @@
 \usepackage{listings}
 \usepackage{tikz}
 \usepackage{pdflscape}
+\usepackage[titles]{tocloft}
 \usepackage{hyperref}
 
 \hypersetup{
@@ -55,6 +56,17 @@
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
 \renewcommand{\refname}{Tài liệu tham khảo}
+
+% In đậm nhãn chú thích hình và bảng (bao gồm dấu hai chấm)
+\captionsetup{labelfont=bf}
+
+% Định dạng Danh mục hình ảnh và Danh mục bảng biểu theo mẫu "Hình 1 ..." và "Bảng 1 ..."
+\renewcommand{\cftfigpresnum}{Hình }
+\renewcommand{\cftfigaftersnum}{ }
+\setlength{\cftfignumwidth}{4.5em}
+\renewcommand{\cfttabpresnum}{Bảng }
+\renewcommand{\cfttabaftersnum}{ }
+\setlength{\cfttabnumwidth}{4.5em}
 
 % Khung hộp ghi chú và khung chừa chỗ ảnh chụp màn hình in-game
 \newtcolorbox{notebox}[1]{
