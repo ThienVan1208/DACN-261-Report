@@ -259,11 +259,13 @@ Giai đoạn 2:
 \end{notebox}
 
 \subsection{Kết quả giao diện bản thử nghiệm các màn hình trò chơi}
-Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã kết nối
-hoàn chỉnh các màn hình điều hướng chính trong Unity 6, bao gồm màn hình chính (Hình
-\ref{fig:ui_mainmenu}), màn hình xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), sảnh
-chờ trực tuyến (Hình \ref{fig:ui_lobby_custom} và Hình \ref{fig:ui_lobby_placeholder}) và bàn cờ
-3D $6 \times 6$ trong trận đấu (Hình \ref{fig:ui_ingame_placeholder}):
+Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã hoàn thiện
+luồng giao diện tương tác giữa các màn hình chính trong Unity 6, gồm màn hình chính (Hình
+\ref{fig:ui_mainmenu}), màn hình xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), luồng
+đăng nhập OAuth 2.0 qua Supabase Auth (Hình \ref{fig:ui_oauth_flow}), luồng ghép trận tự động
+(Hình \ref{fig:ui_lobby_matchmaking_flow}), luồng tạo và vào phòng tùy chỉnh bằng mã $6$ ký tự
+(Hình \ref{fig:ui_lobby_custom_flow}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình
+\ref{fig:ui_ingame_placeholder}):
 
 \begin{figure}[H]
     \centering
@@ -281,16 +283,68 @@ chờ trực tuyến (Hình \ref{fig:ui_lobby_custom} và Hình \ref{fig:ui_lobb
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
-    \caption{Giao diện sảnh chờ trực tuyến hỗ trợ chọn chế độ đấu thường, đấu hạng hoặc tạo và vào phòng tùy chỉnh bằng mã phòng}
-    \label{fig:ui_lobby_custom}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[height=6.2cm,keepaspectratio]{Content/Thực nghiệm và đánh giá/images/ui_lobby_signin.png}
+        \caption{Yêu cầu đăng nhập bằng Google hoặc Facebook tại sảnh chờ trực tuyến}
+        \label{fig:ui_lobby_signin}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[height=6.2cm,keepaspectratio]{Content/Thực nghiệm và đánh giá/images/ui_oauth_google.png}
+        \caption{Trang xác thực Google OAuth 2.0 trên trình duyệt qua Supabase Auth}
+        \label{fig:ui_oauth_google}
+    \end{subfigure}
+
+    \vspace{0.4cm}
+
+    \begin{subfigure}[b]{0.72\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_oauth_facebook.png}
+        \caption{Trang xác thực Facebook OAuth 2.0 trên trình duyệt cho Convergence Chess}
+        \label{fig:ui_oauth_facebook}
+    \end{subfigure}
+    \caption{Luồng giao diện đăng nhập tài khoản trực tuyến theo chuẩn OAuth 2.0 với Google và Facebook thông qua dịch vụ Supabase Auth}
+    \label{fig:ui_oauth_flow}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
-    \caption{Giao diện phòng chờ trực tuyến hiển thị mã phòng $6$ ký tự, thành viên và trạng thái Sẵn sàng}
-    \label{fig:ui_lobby_placeholder}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_signed_in.png}
+        \caption{Trạng thái đã đăng nhập (\textit{Signed in!}), sẵn sàng nhấn \textit{Play} hoặc \textit{Log Out}}
+        \label{fig:ui_lobby_signed_in}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_matchmaking.png}
+        \caption{Đang ghép trận tự động (\textit{Searching for Normal match...}) kèm bộ đếm thời gian và nút \textit{Cancel}}
+        \label{fig:ui_lobby_matchmaking}
+    \end{subfigure}
+    \caption{Giao diện sảnh chờ trực tuyến sau khi đăng nhập và trong quá trình ghép trận tự động}
+    \label{fig:ui_lobby_matchmaking_flow}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
+        \caption{Tạo phòng (\textit{Create Room}) hoặc nhập mã phòng tùy chỉnh (\textit{Join Room})}
+        \label{fig:ui_lobby_custom}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
+        \caption{Phòng chờ hiển thị mã phòng $6$ ký tự và trạng thái sẵn sàng (\textit{Ready})}
+        \label{fig:ui_lobby_placeholder}
+    \end{subfigure}
+    \caption{Giao diện tạo, tham gia và chờ sẵn sàng trong phòng đấu tùy chỉnh bằng mã $6$ ký tự}
+    \label{fig:ui_lobby_custom_flow}
 \end{figure}
 
 \begin{figure}[H]
