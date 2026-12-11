@@ -191,7 +191,7 @@ Tập $5{,}000$ mẫu từ Giai đoạn 1 được tách theo tỷ lệ $90\%$ h
     \item \textbf{Nhánh phụ (chỉ dùng lúc huấn luyện):} Dự đoán $3$ góc quay đầu $[\text{pitch}, \text{yaw}, \text{roll}]$ nhằm ép mạng tách biệt góc chụp camera khỏi cấu trúc xương mặt 3D.
 \end{itemize}
 
-Mạng được huấn luyện trong $60$ vòng (epoch) bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin, kèm tăng cường lật gương và nhiễu nhỏ tọa độ điểm mốc) theo hàm mất mát tổng hợp sáu thành phần:
+Mạng được huấn luyện trong $60$ vòng (epoch) bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin) theo hàm mất mát tổng hợp sáu thành phần:
 \[
     \mathcal{L}_{\text{SC}} = \lambda_{w}\,\mathcal{L}_{w} + \lambda_{3\text{D}}\,\mathcal{L}_{3\text{D}} + \lambda_{\text{cos}}\,\mathcal{L}_{\text{cos}} + \lambda_{\text{mag}}\,\mathcal{L}_{\text{mag}} + \lambda_{\text{lock}}\,\mathcal{L}_{\text{lock}} + \lambda_{\text{pose}}\,\mathcal{L}_{\text{pose}}
 \]

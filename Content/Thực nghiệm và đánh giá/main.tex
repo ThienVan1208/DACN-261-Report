@@ -79,12 +79,48 @@ Hình \ref{fig:chart_net_bench} trực quan hóa sự đánh đổi giữa băng
 \end{figure}
 
 \subsection{Đánh giá thực nghiệm hệ thống tùy biến nhân vật 3D (Smart Customization)}
-Trên máy trạm có GPU NVIDIA GeForce RTX 4050 Laptop (bộ nhớ đồ họa 6 GB), quy trình tùy biến nhân vật 3D tự xây dựng trên màn hình thử nghiệm trong Unity (chạy độc lập cục bộ) đã đạt được các kết quả kiểm chứng thực tế sau:
-\begin{itemize}
-    \item \textbf{Độ chính xác hình học khuôn mặt và hiệu năng mô hình:} Tổ hợp mô hình Teacher (Google GNM Head v3.0 kết hợp Depth Anything V2 Small) sinh $5{,}000$ mẫu nhãn từ ảnh thật FairFace ở tốc độ trung bình $10{,}6$ mẫu/giây (sai số quy đổi sang $60$ thông số MPFB v2 trung bình $1{,}61\text{ mm}$ ở Nam và $1{,}47\text{ mm}$ ở Nữ). Sau bước hiệu chỉnh độ lệch trung bình theo giới tính và huấn luyện $60$ vòng (epoch), mạng Student gọn nhẹ chỉ dùng điểm mốc 2D ($2{,}28$ triệu tham số) đạt sai số chưng cất hình học 3D trên tập kiểm định ($250$ ảnh Nam và $250$ ảnh Nữ tách cố định) là \textbf{0,583 mm} ở Nam (nhóm chính diện $< 12^\circ$: $0{,}573\text{ mm}$, góc nghiêng $\ge 25^\circ$: $0{,}599\text{ mm}$) và \textbf{0,518 mm} ở Nữ (nhóm chính diện $< 12^\circ$: $0{,}573\text{ mm}$, góc nghiêng $\ge 25^\circ$: $0{,}470\text{ mm}$) so với nhãn Teacher (lưu ý đây là sai số tái lập nhãn Teacher chứ không phải sai số so với dữ liệu quét 3D người thật). Mỗi tệp ONNX xuất ra chỉ nặng \textbf{8,71 MB} và thời gian suy luận trên CPU chỉ khoảng \textbf{0,18 -- 0,19 mili-giây}.
-    \item \textbf{Chất lượng bề mặt da, bản đồ pháp tuyến và thời gian xử lý:} Trên tập ảnh chân dung thực tế, quy trình xử lý bề mặt da ở Mục 5.3 cho kết quả màu da tự nhiên, xóa rõ viền ghép vùng cổ và tạo bề mặt pháp tuyến mịn không bị sần vỏ cam. Tổng thời gian xử lý toàn bộ quy trình cho một ảnh chân dung đạt khoảng \textbf{3,1 -- 6,7 giây} trên máy tính cục bộ (đáp ứng yêu cầu dưới $10$ giây của NFR-04). Hạn chế còn tồn tại là các bóng tự che khuất đối xứng cả hai bên (như bóng chiếu thẳng từ trên xuống dưới đáy mũi hoặc hốc mắt sâu) chưa thể triệt tiêu hoàn toàn bằng cơ chế đối xứng nhẹ và sẽ tiếp tục tối ưu ở Giai đoạn 2.
-    \item \textbf{Hiệu quả hiển thị 3D trong Unity 6:} Hệ thống $14$ kiểu tóc 3D cùng chế độ không tóc và vật liệu mắt tạo đốm sáng tự nhiên trên giác mạc hiển thị ổn định trong trò chơi; kết quả đối chiếu định tính giữa ảnh chân dung đầu vào với mô hình tái tạo 3D ở hai góc nhìn chính diện và nghiêng $3/4$ trên 8 mẫu đa dạng (4 Nam, 4 Nữ) được minh họa tại Hình \ref{fig:sc_results} và Hình \ref{fig:sc_results_female}.
-\end{itemize}
+
+\subsubsection{Phương pháp đánh giá}
+Toàn bộ thực nghiệm được thực hiện cục bộ trên máy trạm có GPU NVIDIA GeForce RTX 4050 Laptop (6 GB VRAM) cùng môi trường thử nghiệm trong Unity 6. Vì đồ án không có bộ dữ liệu quét 3D người thật làm chuẩn tuyệt đối (ground truth), nhóm đánh giá hệ thống qua ba mức kiểm chứng nối tiếp theo đúng luồng xử lý:
+\begin{enumerate}
+    \item \textbf{Độ chính xác quy đổi của bộ nhãn huấn luyện (Teacher $\to$ MPFB v2):} Cho tổ hợp mô hình Teacher (Google GNM Head v3.0 kết hợp Depth Anything V2 Small) tái tạo khối mặt 3D từ $5.000$ ảnh chân dung thật của tập FairFace ($2.500$ Nam, $2.500$ Nữ), sau đó quy đổi sang $60$ thông số hình thái của nhân vật MPFB v2. Sai số được đo bằng căn bậc hai sai số toàn phương trung bình (RMSE, đơn vị mili-mét) giữa lưới 3D dựng lại từ $60$ thông số này với lưới 3D gốc do Teacher tạo ra, tính riêng trên vùng mặt trước (không tính hộp sọ hay cổ để tránh làm loãng sai số).
+    \item \textbf{Độ chính xác tái lập của mạng Student (Student $\to$ bộ nhãn $60$ thông số):} Với mỗi giới tính, tập $2.500$ mẫu được tách cố định thành $2.250$ mẫu huấn luyện ($90\%$) và $250$ mẫu kiểm định ($10\%$). Ở bước tiền xử lý trước khi huấn luyện, hệ thống trừ đi độ lệch trung bình giữa đầu mẫu GNM và đầu mẫu MPFB v2 theo từng giới tính. Hai mô hình Student riêng biệt (Nam và Nữ, mỗi mô hình $2{,}28$ triệu tham số, chỉ nhận đầu vào là điểm mốc khuôn mặt 2D) được huấn luyện trong $60$ chu kỳ huấn luyện (epoch) và xuất ra định dạng ONNX. Sai số kiểm định cũng được đo bằng RMSE (mili-mét) trên các đỉnh vùng mặt giữa lưới 3D do Student dự đoán và lưới 3D dựng lại từ bộ nhãn $60$ thông số đã quy đổi từ Teacher.
+    \item \textbf{Hiệu năng toàn quy trình và kiểm chứng trực quan trong Unity 6:} Đo tổng thời gian xử lý trọn vẹn một ảnh chân dung trên máy cục bộ (từ lúc nạp ảnh, dò điểm mốc 2D, dự đoán hình học, chiếu kết cấu và khử bóng đối xứng bề mặt da đến tạo bản đồ pháp tuyến); đồng thời đối chiếu trực quan giữa ảnh chân dung đầu vào với nhân vật 3D (kèm vật liệu mắt và hệ thống $14$ kiểu tóc 3D) ở hai góc nhìn chính diện và nghiêng $3/4$ trên $8$ mẫu chân dung thực tế ($4$ Nam, $4$ Nữ), kiểm tra các lỗi thị giác thường gặp như đường ranh giới ghép vùng cổ hoặc bề mặt da bị sần vỏ cam.
+\end{enumerate}
+
+Cần lưu ý về phạm vi kết luận: hai phép đo định lượng ở mức $1$ và mức $2$ phản ánh mức độ thất thoát hình học khi chuyển đổi và nén mô hình so với tổ hợp Teacher, không phải sai số tuyệt đối so với khuôn mặt 3D người thật ngoài đời. Ngoài ra, tập $250$ ảnh kiểm định mỗi giới tính được dùng để chọn trọng số tốt nhất trong $60$ epoch nên chưa thay thế cho một tập kiểm thử độc lập ở Giai đoạn 2.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Kết quả định lượng của quy trình tùy biến nhân vật 3D (Smart Customization)}
+    \label{tab:sc_benchmark}
+    \begin{tabularx}{\textwidth}{|L{4.1cm}|Y|C{2.5cm}|C{2.5cm}|}
+        \hline
+        \textbf{Hạng mục đo} & \textbf{Cách đo và ngữ cảnh} & \textbf{Mô hình Nam} & \textbf{Mô hình Nữ} \\
+        \hline
+        Tốc độ sinh nhãn Teacher & Chạy trên GPU RTX 4050 Laptop cho $5.000$ ảnh FairFace & \multicolumn{2}{c|}{$10{,}6$ mẫu/giây (cả hai giới)} \\
+        \hline
+        Sai số quy đổi Teacher $\to$ MPFB v2 & RMSE trên vùng mặt ($2.500$ mẫu/giới), kèm độ lệch chuẩn & $1{,}61 \pm 0{,}45\text{ mm}$ & $1{,}47 \pm 0{,}44\text{ mm}$ \\
+        \hline
+        Sai số tái lập Student $\to$ nhãn $60$ thông số & RMSE trên vùng mặt ($250$ ảnh kiểm định/giới, $60$ epoch) & $0{,}583 \pm 0{,}271\text{ mm}$ (P90: $0{,}910\text{ mm}$) & $0{,}518 \pm 0{,}225\text{ mm}$ (P90: $0{,}810\text{ mm}$) \\
+        \hline
+        Dung lượng mô hình ONNX & Tệp mạng Student xuất ra cho từng giới tính & $8{,}71\text{ MB}$ & $8{,}71\text{ MB}$ \\
+        \hline
+        Thời gian suy luận riêng mạng ONNX & Chạy trên CPU (chưa tính dò điểm mốc và xử lý da) & $0{,}18\text{ ms}$ & $0{,}19\text{ ms}$ \\
+        \hline
+        Tổng thời gian xử lý toàn quy trình & Chạy cục bộ từ ảnh đầu vào đến khi xuất lưới, da và bản đồ pháp tuyến & \multicolumn{2}{c|}{$3{,}1$ -- $6{,}7$ giây/ảnh (yêu cầu NFR-04: $< 10$ giây)} \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Nhận xét}
+Từ Bảng \ref{tab:sc_benchmark} cùng đối chiếu trực quan trên $8$ mẫu chân dung thực tế tại Hình \ref{fig:sc_results} và Hình \ref{fig:sc_results_female}, nhóm rút ra ba nhận xét chính:
+\begin{enumerate}
+    \item \textbf{Mạng Student bám sát bộ nhãn quy đổi và đủ nhẹ để nhúng trực tiếp:} Sai số tái lập của mạng Student đạt trung bình $0{,}583\text{ mm}$ ở Nam (90\% mẫu dưới $0{,}910\text{ mm}$) và $0{,}518\text{ mm}$ ở Nữ (90\% mẫu dưới $0{,}810\text{ mm}$), nhỏ hơn đáng kể so với sai số ở khâu quy đổi từ Teacher sang $60$ thông số MPFB v2 ($1{,}61\text{ mm}$ và $1{,}47\text{ mm}$). Điều này cho thấy nút thắt sai số trong khâu chuyển đổi và nén mô hình hiện nằm ở không gian biểu diễn $60$ thông số MPFB v2 chứ không phải do mạng Student quá nhỏ. Mỗi tệp ONNX chỉ nặng $8{,}71\text{ MB}$ và chạy riêng khâu dự đoán hình học trên CPU dưới $0{,}2\text{ ms}$.
+    \item \textbf{Thời gian toàn quy trình đạt yêu cầu nhưng phần lớn chi phí nằm ở xử lý bề mặt da:} Dù mạng ONNX dự đoán hình học gần như tức thời, tổng thời gian xử lý toàn quy trình trên máy cục bộ vẫn dao động khoảng $3{,}1$ -- $6{,}7$ giây mỗi ảnh (tùy độ phân giải ảnh đầu vào và chi phí khởi tạo), do phần lớn thời gian nằm ở khâu chiếu kết cấu lên lưới 3D, khử bóng đối xứng và tạo bản đồ pháp tuyến ở độ phân giải cao. Mức này vẫn đáp ứng ngưỡng dưới $10$ giây của NFR-04. Bề mặt da sau hòa trộn làm mờ hiệu quả đường ranh giới ghép vùng cổ và không bị sần vỏ cam; tuy nhiên, các vùng bóng đổ đối xứng cả hai bên (như bóng chiếu thẳng từ trên xuống dưới đáy mũi hoặc hốc mắt sâu) chưa thể khử hoàn toàn và sẽ tiếp tục tối ưu ở Giai đoạn 2.
+    \item \textbf{Hiển thị ổn định trong Unity 6 nhưng cần bổ sung đánh giá độc lập:} Hệ thống $14$ kiểu tóc 3D (cùng chế độ không tóc) và vật liệu mắt tạo điểm phản chiếu ánh sáng hợp lý trên bề mặt giác mạc hiển thị ổn định ở cả góc chính diện lẫn góc nghiêng $3/4$ (Hình \ref{fig:sc_results} và Hình \ref{fig:sc_results_female}). Ở Giai đoạn 2, nhóm cần bổ sung một tập kiểm thử độc lập và đánh giá định lượng trên bộ dữ liệu chuẩn hoặc khảo sát người chơi để xác thực mức độ giống người thật một cách khách quan hơn.
+\end{enumerate}
 
 \begin{figure}[H]
     \centering
@@ -100,15 +136,7 @@ Trên máy trạm có GPU NVIDIA GeForce RTX 4050 Laptop (bộ nhớ đồ họa
     \label{fig:sc_results_female}
 \end{figure}
 
-\begin{notebox}{Các hướng tiếp cận đã khảo sát và loại bỏ khỏi luồng sản phẩm}
-Một giá trị thực nghiệm quan trọng của giai đoạn Đồ án chuyên ngành là sớm phát hiện và loại bỏ các phương án kém hiệu quả hoặc không phù hợp định hướng kỹ thuật để tránh lãng phí nguồn lực ở Giai đoạn 2:
-\begin{enumerate}
-    \item \textbf{Dùng trực tiếp chiều sâu ước lượng từ MediaPipe:} Gây sai số bình phương trung bình tới $0{,}1415$ theo khoảng cách hai mắt (gấp $2{,}5$ lần sai số chiều ngang), nên không dùng chiều sâu này làm đầu vào hình học.
-    \item \textbf{Mạng hình học thế hệ đầu ($25$ thông số, huấn luyện từ ảnh tổng hợp):} Đã được thay bằng mạng Student gọn nhẹ chỉ dùng điểm mốc 2D huấn luyện trên nhãn 3D sinh từ ảnh chân dung thật để mở rộng lên $60$ thông số 3D và bám sát phân bố khuôn mặt thực.
-    \item \textbf{Huấn luyện mạng sinh kết cấu da trên dữ liệu tổng hợp:} Gây hiện tượng loang màu hồng nhân tạo quanh miệng và làm bề mặt da mất chi tiết, mịn giả như tượng sáp; đã loại bỏ khỏi quy trình chính.
-    \item \textbf{Gắn trực tiếp mô hình tóc rời bằng khung xương mặc định hoặc dịch tọa độ thủ công:} Gây lệch tư thế gốc khiến tóc bị rơi xuống thấp hoặc chìm vào trong hộp sọ; đã chuẩn hóa bằng cách gắn tóc theo từng giới tính trực tiếp vào đầu nhân vật.
-\end{enumerate}
-\end{notebox}
+
 
 \subsection{Kết quả giao diện bản thử nghiệm các màn hình trò chơi}
 Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã kết nối hoàn chỉnh các màn hình điều hướng chính trong Unity 6, bao gồm màn hình chính (Hình \ref{fig:ui_mainmenu}), màn hình xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), sảnh chờ trực tuyến (Hình \ref{fig:ui_lobby_custom} và Hình \ref{fig:ui_lobby_placeholder}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình \ref{fig:ui_ingame_placeholder}):

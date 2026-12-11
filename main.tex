@@ -37,6 +37,7 @@
 \usepackage{listings}
 \usepackage{tikz}
 \usepackage{pdflscape}
+\usepackage{enumitem}
 \usepackage[titles]{tocloft}
 \usepackage{hyperref}
 
@@ -128,6 +129,10 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlength{\extrarowheight}{3pt}
+
+% Danh sách gọn dùng trong ô bảng, tránh khoảng trắng thừa phía trên/dưới
+\newlist{tabitemize}{itemize}{1}
+\setlist[tabitemize]{label=\textbullet, nosep, leftmargin=1.2em, before=\leavevmode\vspace*{-1.1\baselineskip}, after=\vspace*{2pt}}
 
 % Cấu hình Header & Footer
 \setlength{\headheight}{42pt}
