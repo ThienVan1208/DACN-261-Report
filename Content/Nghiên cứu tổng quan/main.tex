@@ -454,10 +454,9 @@ Trong quá trình khảo sát, nhóm đã xem xét bốn hướng tiếp cận c
 kháng trực tuyến cho \textit{Convergence Chess}: ba thư viện mạng phổ biến trong hệ sinh thái
 Unity (Unity Netcode for GameObjects -- NGO, Mirror Networking và Photon Fusion 2
 \cite{photon_fusion}) và hướng tự xây dựng Dedicated Server bằng ASP.NET Core giao tiếp qua
-giao thức WebSockets chuẩn \cite{aspnet_websockets, rfc6455} kết hợp dịch vụ hạ tầng Supabase
-\cite{supabase} và Render \cite{render}. Bảng \ref{tab:net_solutions} đối chiếu bốn phương án
-theo hệ sinh thái hạ tầng và mức độ phù hợp khi triển khai Dedicated Server cho trò chơi cờ theo
-lượt.
+giao thức WebSockets chuẩn \cite{aspnet_websockets, rfc6455}, triển khai trên nền tảng Render
+\cite{render}. Bảng \ref{tab:net_solutions} đối chiếu bốn phương án theo hệ sinh thái hạ tầng
+và mức độ phù hợp khi triển khai Dedicated Server cho trò chơi cờ theo lượt.
 
 \begin{table}[H]
     \centering
@@ -512,26 +511,44 @@ rất nhẹ ($70$ byte) nhưng lại trễ và biến động quá lớn ($728{,
 $271{,}11$ mili-giây). Cộng thêm những giới hạn sẵn có của chế độ chia sẻ phòng như khó chống
 gian lận hay thiếu cơ chế kết nối lại hoàn chỉnh, hướng này không đủ đáp ứng yêu cầu thực tế.
 
-Khi buộc phải chuyển sang Dedicated Server, vấn đề cốt lõi là chọn cách dựng máy chủ nào gọn
-nhất cho một trò chơi cờ theo lượt. Nếu dùng NGO, Mirror hay chế độ Dedicated Server của
-Photon, máy chủ thực tế vẫn là một bản game Unity bị tắt đồ họa và âm thanh, nhưng vẫn chạy
-vòng lặp khung hình và quản lý cảnh của bộ máy trò chơi. Cách làm này rất cần cho game hành
-động 3D có vật lý trên máy chủ, nhưng lại thừa thãi với một trò chơi cờ theo lượt vốn đã tách
-sạch phần luật chơi ra khỏi Unity. Hơn nữa, vì không phải máy chủ web chuyên dụng, việc gộp
-luôn các tác vụ nền như xác thực tài khoản, lưu cơ sở dữ liệu, ghép trận theo điểm Elo và quản
-lý nhiều phòng cùng lúc trên cùng một tiến trình sẽ cồng kềnh hơn nhiều.
+Khi buộc phải chuyển sang Dedicated Server để có một bên thứ ba trung lập kiểm định mọi nước đi
+và trạng thái trận đấu, vấn đề cốt lõi là chọn cách dựng máy chủ nào gọn nhất cho một trò chơi
+cờ theo lượt. Nếu dùng NGO, Mirror hay chế độ Dedicated Server của Photon, máy chủ thực tế vẫn
+là một bản game Unity bị tắt đồ họa và âm thanh, nhưng vẫn chạy vòng lặp khung hình và quản lý
+cảnh của bộ máy trò chơi. Cách làm này rất cần cho game hành động 3D có vật lý trên máy chủ,
+nhưng lại thừa thãi với một trò chơi cờ theo lượt vốn đã tách sạch phần luật chơi ra khỏi
+Unity; đồng thời việc quản lý nhiều phòng đấu cùng lúc và triển khai trên hạ tầng web chuẩn sẽ
+nặng nề hơn đáng kể.
 
-Ngược lại, vì toàn bộ luật chơi đã được viết bằng C\# thuần độc lập với Unity, nhóm nhận ra có
-thể tự viết \textbf{một Dedicated Server nhỏ gọn bằng ASP.NET Core (.NET 10)}
-\cite{aspnet_websockets} giao tiếp qua \textbf{WebSockets thuần} \cite{rfc6455}. Máy chủ này
-đóng gói bằng Docker trên \textbf{Render} \cite{render} và kết nối trực tiếp với xác thực, cơ
-sở dữ liệu trên \textbf{Supabase} \cite{supabase}, giúp toàn bộ logic trận đấu lẫn tác vụ nền
-nằm gọn trong một máy chủ duy nhất. Nhờ dùng lại trực tiếp lõi C\# thuần, công sức viết máy chủ
-nhẹ hơn nhiều so với dự tính, giữ toàn quyền kiểm tra luật chơi và đạt độ trễ $75{,}80$
-mili-giây trên máy chủ triển khai thực tế tại Render trong cùng bài đo sơ bộ (đáp ứng tốt
-NFR-03); phần đánh đổi là nhóm phải tự cài đặt quản lý phiên, kiểm tra mất kết nối và khôi phục
-ván đấu. Chi tiết thiết kế và bảng đối chiếu ba cấu hình đo thực nghiệm sẽ được trình bày ở
-Chương 5 và Chương 6.
+Ngược lại, vì toàn bộ luật chơi đã được viết bằng C\# thuần độc lập với Unity, nhóm tận dụng
+lợi thế này để xây dựng \textbf{một Dedicated Server nhỏ gọn bằng ASP.NET Core (.NET 10)}
+\cite{aspnet_websockets} giao tiếp qua \textbf{WebSockets} \cite{rfc6455} và đóng gói bằng
+Docker trên \textbf{Render} \cite{render}. Tầng máy chủ trận đấu này chỉ tập trung vào điều
+phối phòng và thẩm định luật chơi, tách biệt với các dịch vụ tài khoản, cơ sở dữ liệu và lưu
+trữ trên \textbf{Supabase} \cite{supabase}. Nhờ dùng lại trực tiếp lõi C\# thuần, nhóm giảm
+đáng kể khối lượng cài đặt phía máy chủ, tránh trùng lặp logic với máy khách, đồng thời bảo đảm
+vai trò bên thứ ba trung lập chống gian lận. Trong bài đo thăm dò sơ bộ tại cụm máy chủ triển
+khai trên Render, giải pháp này đạt độ trễ khứ hồi trung bình $75{,}80\text{ ms}$ (đáp ứng
+ngưỡng NFR-03; lưu ý độ trễ thực tế còn phụ thuộc vị trí địa lý của vùng đặt máy chủ). Phần
+đánh đổi là nhóm phải tự cài đặt quản lý phiên, kiểm tra mất kết nối và khôi phục ván đấu. Chi
+tiết thiết kế và bảng đối chiếu ba cấu hình đo thực nghiệm sẽ được trình bày ở Chương 5 và
+Chương 6.
+
+\subsubsection{Tách bạch dịch vụ tài khoản và cơ sở dữ liệu bằng Supabase}
+Bên cạnh tầng máy chủ trận đấu xử lý giao tiếp thời gian thực qua WebSockets, hệ thống trực
+tuyến còn cần các chức năng lưu trữ dữ liệu lâu dài gồm đăng nhập tài khoản, quản lý hồ sơ, lưu
+trữ ảnh đại diện, điểm xếp hạng Elo và lịch sử kết quả trận đấu. Thay vì tự xây dựng quy trình
+xác thực từ đầu và tự vận hành thêm máy chủ cơ sở dữ liệu riêng, nhóm tách riêng mảng này sang
+nền tảng \textbf{Supabase} \cite{supabase}.
+
+Cách tách biệt hai tầng mang lại ba lợi ích thiết thực. Thứ nhất, việc tận dụng sẵn dịch vụ xác
+thực theo chuẩn OAuth 2.0/JWT giúp giảm đáng kể rủi ro bảo mật so với tự cài đặt đăng nhập. Thứ
+hai, Supabase gom sẵn cơ sở dữ liệu quan hệ PostgreSQL, xác thực và kho lưu trữ tệp tin trên
+cùng một nền tảng với mức miễn phí phù hợp giai đoạn thử nghiệm và dễ nâng cấp khi mở rộng quy
+mô, giúp giảm công sức bảo trì hạ tầng cơ sở dữ liệu. Thứ ba, việc tách rời giữ cho Dedicated
+Server trên Render gọn nhẹ, tập trung hoàn toàn vào điều phối phòng đấu và kiểm định luật chơi;
+máy khách đăng nhập qua Supabase để nhận mã JWT gửi kèm khi kết nối trận đấu, còn Dedicated
+Server xác thực mã này và chịu trách nhiệm ghi nhận kết quả, điểm Elo sau khi ván đấu kết thúc.
 
 \subsection{Cơ sở lý thuyết và khảo sát các hướng tiếp cận trí tuệ nhân tạo}
 Mặc dù bàn cờ $6 \times 6$ của \textit{Convergence Chess} nhỏ hơn bàn cờ vua $8 \times 8$, độ

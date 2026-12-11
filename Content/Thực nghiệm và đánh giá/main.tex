@@ -155,20 +155,23 @@ nghiệm (dựa trên dữ liệu tại Bảng \ref{tab:network_bench_summary}, 
 dò phản hồi khi máy chủ đã sẵn sàng hoạt động). Từ số liệu thực nghiệm và quá trình kiểm thử
 chức năng, nhóm rút ra ba nhận xét chính:
 \begin{enumerate}
-    \item \textbf{Độ trễ và độ ổn định vượt trội của Dedicated Server WebSockets:} Phương án
-        máy chủ ASP.NET Core trên Render đạt độ trễ khứ hồi trung bình \textbf{$75{,}80$
-        mili-giây} và biến động độ trễ chỉ \textbf{$4{,}78$ mili-giây}, phản hồi nhanh gấp
-        \textbf{$2{,}57$ lần} so với đồng bộ đối tượng trên Photon Fusion ($194{,}60$ mili-giây;
-        biến động $5{,}89$ mili-giây) và nhanh gấp \textbf{$9{,}61$ lần} so với luồng dữ liệu
-        tin cậy trên Photon Fusion ($728{,}80$ mili-giây; biến động $271{,}11$ mili-giây), đáp
-        ứng tốt yêu cầu dưới $150$ mili-giây của NFR-03.
-    \item \textbf{Đánh đổi hợp lý về dung lượng bản tin JSON:} Tổng dung lượng cho $10$ lần thăm
-        dò trên WebSockets đạt $1{.}472$ bytes (trung bình khoảng $147$ bytes/lần), lớn hơn mức
-        $320$ bytes và $70$ bytes của hai cơ chế Photon do sử dụng khung văn bản JSON có tên
-        trường tường minh giúp dễ mở rộng và gỡ lỗi. Với trò chơi cờ chiến thuật theo lượt có
-        tần suất gửi lệnh thấp, chi phí vài kilobyte mỗi ván đấu là rất nhỏ so với lợi ích giữ
-        toàn quyền kiểm định luật chơi phía máy chủ và tích hợp trọn gói tài khoản, ghép trận
-        Elo, lưu trữ kết quả trên Supabase.
+    \item \textbf{Độ trễ và độ ổn định đo được trong cấu hình thử nghiệm:} Ở phép đo thăm dò
+        bước đầu từ Việt Nam trong điều kiện tải thấp, máy chủ ASP.NET Core trên Render đạt độ
+        trễ khứ hồi trung bình \textbf{$75{,}80\text{ ms}$} và biến động độ trễ (jitter)
+        \textbf{$4{,}78\text{ ms}$}, thấp hơn mức $194{,}60\text{ ms}$ (jitter $5{,}89\text{ ms}$)
+        của đồng bộ đối tượng và $728{,}80\text{ ms}$ (jitter $271{,}11\text{ ms}$) của luồng dữ
+        liệu tin cậy trên Photon Fusion (Shared Mode), đáp ứng ngưỡng dưới $150\text{ ms}$ của
+        NFR-03. Cần lưu ý sự chênh lệch này chịu ảnh hưởng trực tiếp từ khoảng cách địa lý tới
+        vùng đặt máy chủ thử nghiệm (cùng khả năng kết nối trực tiếp Client--Server ít chặng
+        trung chuyển hơn), nên độ trễ thực tế sẽ thay đổi tùy vị trí triển khai máy chủ chứ
+        không mặc định thấp hơn Photon trong mọi kịch bản.
+    \item \textbf{Đánh đổi hợp lý về dung lượng bản tin JSON:} Tổng dung lượng $10$ lần thăm dò
+        trên WebSockets đạt $1{.}472\text{ bytes}$ (trung bình khoảng $147\text{ bytes}$/lần),
+        cao hơn mức $320\text{ bytes}$ và $70\text{ bytes}$ của hai cơ chế Photon do dùng định
+        dạng văn bản JSON có tên trường tường minh giúp dễ mở rộng và gỡ lỗi. Với trò chơi cờ
+        chiến thuật theo lượt có tần suất gửi lệnh thấp, chi phí vài kilobyte mỗi ván là đánh
+        đổi nhỏ để có một bên thứ ba trung lập nằm ngoài máy người chơi kiểm định chính xác mọi
+        nước đi và trạng thái trận đấu, ngăn gian lận từ phía máy khách.
     \item \textbf{Kiểm chứng luồng chức năng và ghi nhận giới hạn thực nghiệm:} Các kịch bản
         kiểm thử giữa hai máy khách và khán giả đã xác nhận hoạt động ổn định cho đăng nhập
         OAuth 2.0, tạo/vào phòng mã $6$ ký tự, ghép trận tự động theo điểm Elo, kiểm định đội
