@@ -1,36 +1,105 @@
 \section{Kết quả thực nghiệm và đánh giá giai đoạn 1}
 
-Đúng với tính chất của Đồ án chuyên ngành (Giai đoạn 1), thay vì chỉ trình bày giao diện tĩnh, nhóm tập trung chạy các bộ thực nghiệm định lượng tự động trên hệ thống thực tế để kiểm chứng tính khả thi kỹ thuật của ba trụ cột cốt lõi: (i) sức mạnh và tốc độ phản hồi của hệ thống AI, được đánh giá tách biệt từng thành phần (ablation study) so với các mốc truyền thống; (ii) hiệu quả băng thông và độ trễ của kiến trúc Multiplayer; và (iii) độ chính xác tái tạo khuôn mặt cùng tóc 3D của Smart Customization.
+Ở phần này, nhóm tập trung chạy các bộ thực nghiệm định lượng tự động trên hệ thống thực tế để kiểm chứng
+tính khả thi kỹ thuật của ba trụ cột cốt lõi: (i) sức mạnh và tốc độ phản hồi của hệ thống AI,
+được đánh giá tách biệt từng thành phần (ablation study) so với các mốc truyền thống; (ii) hiệu
+quả băng thông và độ trễ của kiến trúc Multiplayer; và (iii) độ chính xác tái tạo khuôn mặt cùng
+tóc 3D của Smart Customization.
 
 \subsection{Thực nghiệm đối kháng và đánh giá hệ thống AI}
 \subsubsection{Phương pháp đánh giá}
-Toàn bộ phép đo đối kháng AI được thực thi tự động ở chế độ mô phỏng không hiển thị đồ họa nhằm bảo đảm tốc độ và tính khách quan, ghi nhận tỷ lệ thắng, hòa, thua và thời gian suy nghĩ trung bình mỗi nước đi. Đối thủ chuẩn là \textbf{Minimax thuần} (không dùng mạng nơ-ron) ở các độ sâu khác nhau. Để làm rõ đóng góp của từng thành phần, nhóm đối chiếu bốn cấu hình với hai mốc truyền thống: mạng chính sách thuần (mạng tự quyết định nước đi, không tìm kiếm) và Minimax thuần.
+Toàn bộ phép đo đối kháng AI được thực thi tự động ở chế độ mô phỏng không hiển thị đồ họa nhằm
+bảo đảm tốc độ và tính khách quan, ghi nhận tỷ lệ thắng, hòa, thua và thời gian suy nghĩ trung
+bình mỗi nước đi. Đối thủ chuẩn là \textbf{Minimax thuần} (không dùng mạng nơ-ron) ở các độ sâu
+khác nhau. Để làm rõ đóng góp của từng thành phần, nhóm đối chiếu bốn cấu hình với hai mốc truyền thống: mạng
+chính sách thuần (mạng tự quyết định nước đi, không tìm kiếm) và Minimax thuần. Các mốc
+``thế hệ 7'' và ``thế hệ 8'' thể hiện những chu kỳ đồng huấn luyện tự đấu tích lũy dữ liệu nối
+tiếp nhau trên cùng kiến trúc Residual NNUE ($654 \to 128 \to 64 \to 1$); còn trong Hybrid Bot,
+mạng chính sách PPO dẫn hướng cắt tỉa bằng cách giữ nguyên độ sâu đầy đủ cho các nước chiến thuật
+và nhóm ưu tiên, chỉ giảm độ sâu thăm dò cho các nước đi tĩnh còn lại.
 
-Cần lưu ý về độ tin cậy: với $100$ trận, khoảng tin cậy $95\%$ của một tỷ lệ thắng xấp xỉ $\pm 10$ điểm phần trăm, còn với $20$ trận khoảng này xấp xỉ $\pm 22$ điểm; do đó chênh lệch vài điểm phần trăm giữa hai cấu hình không có ý nghĩa thống kê. Thời gian mỗi nước đi được ghi nhận ở các đợt chạy khác nhau nên chỉ mang tính tham khảo.
+% Cần lưu ý về độ tin cậy: với $100$ trận, khoảng tin cậy $95\%$ của một tỷ lệ thắng xấp xỉ
+% $\pm 10$ điểm phần trăm, còn với $20$ trận khoảng này xấp xỉ $\pm 22$ điểm; do đó chênh lệch vài
+% điểm phần trăm giữa hai cấu hình chưa đủ ý nghĩa thống kê. Ngoài ra, các đợt đo diễn ra ở những
+% ngày khác nhau chịu ảnh hưởng bởi tải hệ thống nền tại thời điểm chạy (ví dụ Minimax độ sâu 4
+% dao động từ $4\text{ ms}$ ở đợt chạy sớm lên $10$--$11\text{ ms}$ ở các đợt chạy sau), nên chỉ
+% so sánh trực tiếp thời gian phản hồi giữa hai đối thủ nằm trong cùng một cặp đối đầu.
 
 \begin{table}[H]
     \centering
     \footnotesize
-    \caption{Kết quả đối kháng của các cấu hình AI trước Minimax thuần và giữa LLM Bot với Residual NNUE}
+    \caption{Kết quả đối kháng của các cấu hình AI trước Minimax thuần và giữa LLM Bot với các cấu hình AI khác}
     \label{tab:ai_benchmark_full}
     \begin{tabularx}{\textwidth}{|L{4.6cm}|L{2.8cm}|C{0.9cm}|C{1.1cm}|C{1.0cm}|C{1.1cm}|Y|}
         \hline
-        \textbf{Cấu hình thử nghiệm (P1)} & \textbf{Đối thủ (P2)} & \textbf{Số trận} & \textbf{P1 thắng} & \textbf{Hòa} & \textbf{P2 thắng} & \textbf{Thời gian/nước (P1 vs P2)} \\
+        \textbf{Cấu hình thử nghiệm (P1)} &
+            \textbf{Đối thủ (P2)} &
+            \textbf{Số trận} &
+            \textbf{P1 thắng} &
+            \textbf{Hòa} &
+            \textbf{P2 thắng} &
+            \textbf{Thời gian/nước (P1 vs P2)} \\
         \hline
-        Mạng chính sách thuần, thế hệ 7 (không tìm kiếm) & Minimax độ sâu 3 & 100 & 9,00\% & 9,00\% & 82,00\% & 21 ms vs 11 ms \\
+        Mạng chính sách thuần, thế hệ 7 (không tìm kiếm) &
+            Minimax độ sâu 3 &
+            100 &
+            9.00\% &
+            9.00\% &
+            82.00\% &
+            21 ms vs 11 ms \\
         \hline
-        Minimax kết hợp Residual NNUE, thế hệ 7 (độ sâu 4) & Minimax độ sâu 4 & 100 & \textbf{51,00\%} & 28,00\% & 21,00\% & 66 ms vs 4 ms \\
+        Minimax kết hợp Residual NNUE, thế hệ 7 (độ sâu 4) &
+            Minimax độ sâu 4 &
+            100 &
+            \textbf{51.00\%} &
+            28.00\% &
+            21.00\% &
+            66 ms vs 4 ms \\
         \hline
-        Hybrid Bot, thế hệ 8 (chính sách + Residual NNUE, độ sâu 4) & Minimax độ sâu 4 & 100 & 45,00\% & 27,00\% & 28,00\% & 202 ms vs 11 ms \\
+        Minimax kết hợp Residual NNUE, thế hệ 8 (độ sâu 4) &
+            Minimax độ sâu 4 &
+            100 &
+            48.00\% &
+            31.00\% &
+            21.00\% &
+            195 ms vs 11 ms \\
         \hline
-        LLM Bot, 4 mô-đun (độ sâu 4) & Minimax độ sâu 4 & 100 & 42,00\% & 34,00\% & 24,00\% & 13 ms vs 10 ms \\
+        Hybrid Bot, thế hệ 8 (chính sách + Residual NNUE, độ sâu 4) &
+            Minimax độ sâu 4 &
+            100 &
+            45.00\% &
+            27.00\% &
+            28.00\% &
+            202 ms vs 11 ms \\
         \hline
-        LLM Bot, 4 mô-đun (độ sâu 4) & Minimax + Residual NNUE thế hệ 8 (độ sâu 4) & 100 & 31,00\% & 23,00\% & 46,00\% & 16 ms vs 214 ms \\
+        LLM Bot, 4 mô-đun (độ sâu 4) &
+            Minimax độ sâu 4 &
+            100 &
+            42.00\% &
+            34.00\% &
+            24.00\% &
+            13 ms vs 10 ms \\
+        \hline
+        LLM Bot, 4 mô-đun (độ sâu 4) &
+            Minimax + Residual NNUE thế hệ 8 (độ sâu 4) &
+            100 &
+            31.00\% &
+            23.00\% &
+            46.00\% &
+            16 ms vs 214 ms \\
+        \hline
+        LLM Bot, 4 mô-đun (độ sâu 4) &
+            Hybrid Bot, thế hệ 8 (độ sâu 4) &
+            100 &
+            25.00\% &
+            25.00\% &
+            50.00\% &
+            14 ms vs 208 ms \\
         \hline
     \end{tabularx}
 \end{table}
 
-Ghi chú: nhóm chưa đo mạng chính sách thuần ở độ sâu 4 và chưa tổ chức đối đầu trực tiếp giữa LLM Bot với Hybrid Bot (cấu hình đầy đủ có mạng chính sách); hai phép đo này nằm trong kế hoạch Giai đoạn 2.
+Ghi chú: nhóm chưa đo cấu hình mạng chính sách thuần trước Minimax ở độ sâu 4; phép đo này nằm trong kế hoạch Giai đoạn 2.
 
 \begin{figure}[H]
     \centering
@@ -39,7 +108,9 @@ Ghi chú: nhóm chưa đo mạng chính sách thuần ở độ sâu 4 và chưa
     \label{fig:chart_ai_bench}
 \end{figure}
 
-Để kiểm tra riêng phần đóng góp của mạng chính sách, nhóm cho Hybrid Bot thế hệ 8 đấu trực tiếp với cấu hình chỉ gồm Minimax và Residual NNUE thế hệ 8 ở cùng độ sâu (Bảng \ref{tab:ai_depth_compare}).
+Để kiểm tra riêng phần đóng góp của mạng chính sách, nhóm cho Hybrid Bot thế hệ 8 đấu trực tiếp
+với cấu hình chỉ gồm Minimax và Residual NNUE thế hệ 8 ở cùng độ sâu (Bảng
+\ref{tab:ai_depth_compare}).
 
 \begin{table}[H]
     \centering
@@ -48,47 +119,122 @@ Ghi chú: nhóm chưa đo mạng chính sách thuần ở độ sâu 4 và chưa
     \label{tab:ai_depth_compare}
     \begin{tabularx}{\textwidth}{|C{2.0cm}|C{1.4cm}|C{2.2cm}|C{1.4cm}|C{2.6cm}|Y|}
         \hline
-        \textbf{Độ sâu} & \textbf{Số trận} & \textbf{Hybrid Bot thắng} & \textbf{Hòa} & \textbf{Residual NNUE thuần thắng} & \textbf{Thời gian/nước (Hybrid vs thuần)} \\
+        \textbf{Độ sâu} &
+            \textbf{Số trận} &
+            \textbf{Hybrid Bot thắng} &
+            \textbf{Hòa} &
+            \textbf{Residual NNUE thuần thắng} &
+            \textbf{Thời gian/nước (Hybrid vs thuần)} \\
         \hline
-        4 & 100 & 31,00\% & 26,00\% & 43,00\% & 206 ms vs 204 ms \\
+        4 & 100 & 31.00\% & 26.00\% & 43.00\% & 206 ms vs 204 ms \\
         \hline
-        5 & 20 & 20,00\% & 35,00\% & 45,00\% & 377 ms vs 368 ms \\
+        5 & 20 & 20.00\% & 35.00\% & 45.00\% & 377 ms vs 368 ms \\
         \hline
-        6 & 20 & 15,00\% & 45,00\% & 40,00\% & 1,90 s vs 1,70 s \\
+        6 & 20 & 15.00\% & 45.00\% & 40.00\% & 1.90 s vs 1.70 s \\
         \hline
     \end{tabularx}
 \end{table}
 
 \subsubsection{Nhận xét}
-Từ Bảng \ref{tab:ai_benchmark_full}, Bảng \ref{tab:ai_depth_compare} và Hình \ref{fig:chart_ai_bench}, nhóm rút ra bốn nhận xét:
+Từ Bảng \ref{tab:ai_benchmark_full}, Bảng \ref{tab:ai_depth_compare} và Hình
+\ref{fig:chart_ai_bench}, nhóm rút ra bốn nhận xét:
 \begin{enumerate}
-    \item \textbf{Mạng tự quyết định nước đi không đủ mạnh khi đứng một mình:} Mạng chính sách thuần chỉ thắng $9{,}00\%$ và thua $82{,}00\%$ trước Minimax độ sâu 3 dù phản hồi nhanh (khoảng $21$ mili-giây). Nguyên nhân phù hợp với phân tích ở Chương 3: mạng chỉ nhìn một nước đi nên dễ mắc sai lầm trước các chuỗi ăn quân nhiều bước do luật hợp thể và Surge tạo ra. Kết quả này khẳng định cần có tìm kiếm cây đi kèm.
-    \item \textbf{Đóng góp rõ rệt nhất là Residual NNUE kết hợp tìm kiếm:} Cấu hình Minimax cùng Residual NNUE thế hệ 7 thắng $51{,}00\%$ và chỉ thua $21{,}00\%$ trước Minimax độ sâu 4 với khoảng $66$ mili-giây mỗi nước. Ở các đợt đo riêng, Residual NNUE thế hệ 8 thắng thế hệ 7 với tỷ số $43\%$ so với $33\%$ ($100$ trận, độ sâu 4, hòa $24\%$), cho thấy dữ liệu nhiều thế hệ giúp mạng đánh giá tiếp tục cải thiện.
-    \item \textbf{Mạng chính sách trong Hybrid Bot hiện chưa chứng minh được lợi ích:} Hybrid Bot thế hệ 8 thắng $45{,}00\%$ trước Minimax độ sâu 4 nhưng khi đấu trực tiếp với cấu hình Minimax cùng Residual NNUE thuần ở cùng độ sâu và thời gian suy nghĩ gần bằng nhau, Hybrid Bot thua ở cả độ sâu 4, 5 và 6 (Bảng \ref{tab:ai_depth_compare}; hai độ sâu sau chỉ có $20$ trận nên chưa đủ chắc chắn). Nhóm ghi nhận đây là kết quả thực nghiệm trung thực và là hướng cải thiện trọng tâm của Hybrid Bot ở Giai đoạn 2, ví dụ điều chỉnh cách mạng chính sách giảm độ sâu thăm dò.
-    \item \textbf{LLM Bot đạt hiệu quả cao trên mỗi đơn vị thời gian:} LLM Bot với $4$ mô-đun thắng $42{,}00\%$ và thua $24{,}00\%$ trước Minimax độ sâu 4 chỉ với khoảng $13$ mili-giây mỗi nước, trong khi tri thức đánh giá nằm ở dạng luật đọc hiểu được. Khi đấu trực tiếp với cấu hình Minimax kết hợp Residual NNUE thế hệ 8 ở cùng độ sâu 4 ($100$ trận), LLM Bot thắng $31{,}00\%$, hòa $23{,}00\%$ và thua $46{,}00\%$, cho thấy Residual NNUE thế hệ 8 nhỉnh hơn về sức mạnh cờ nhưng đổi lại LLM Bot phản hồi nhanh hơn gấp hơn $13$ lần ($16$ mili-giây so với $214$ mili-giây mỗi nước). Riêng cặp đối đầu trực tiếp giữa LLM Bot và Hybrid Bot đầy đủ (có mạng chính sách) vẫn nằm trong kế hoạch Giai đoạn 2.
+    \item \textbf{Mạng tự quyết định nước đi không đủ mạnh khi đứng một mình:} Mạng chính sách
+        thuần chỉ thắng $9.00\%$ và thua $82.00\%$ trước Minimax độ sâu 3 dù phản hồi nhanh
+        (khoảng $21$ mili-giây). Nguyên nhân phù hợp với phân tích ở Chương 3: mạng chỉ nhìn một
+        nước đi nên dễ mắc sai lầm trước các chuỗi ăn quân nhiều bước do luật hợp thể và Surge
+        tạo ra. Kết quả này khẳng định cần có tìm kiếm cây đi kèm.
+    \item \textbf{Đóng góp rõ rệt nhất là Residual NNUE kết hợp tìm kiếm:} Cấu hình Minimax cùng
+        Residual NNUE thế hệ 7 thắng $51.00\%$, hòa $28.00\%$ và thua $21.00\%$ trước
+        Minimax độ sâu 4 ($66\text{ ms}$ so với $4\text{ ms}$); sang thế hệ 8, cấu hình này
+        thắng $48.00\%$, hòa $31.00\%$ và thua $21.00\%$ trước Minimax độ sâu 4
+        ($195\text{ ms}$ so với $11\text{ ms}$). Khi cho hai thế hệ đấu trực tiếp trong cùng một
+        phiên chạy ($100$ trận, độ sâu 4), thế hệ 8 thắng $43\%$, hòa $24\%$ và thế hệ 7 thắng
+        $33\%$ với thời gian mỗi nước tương đương nhau ($190\text{ ms}$ so với $203\text{ ms}$).
+        Kết quả này cho thấy dữ liệu nhiều thế hệ tiếp tục cải thiện sức mạnh đánh giá, đồng
+        thời khẳng định mức $66\text{ ms}$ của thế hệ 7 ở Bảng \ref{tab:ai_benchmark_full} chỉ
+        phản ánh điều kiện tải khác biệt của đợt chạy trước đó chứ không phải thế hệ 8 chậm hơn
+        gấp $3$ lần.
+    \item \textbf{Mạng chính sách trong Hybrid Bot hiện chưa chứng minh được lợi ích:} Hybrid
+        Bot thế hệ 8 thắng $45.00\%$ trước Minimax độ sâu 4 nhưng khi đấu trực tiếp với cấu
+        hình Minimax cùng Residual NNUE thuần ở cùng độ sâu và thời gian suy nghĩ gần bằng nhau,
+        Hybrid Bot thua ở cả độ sâu 4, 5 và 6 (Bảng \ref{tab:ai_depth_compare}; hai độ sâu sau
+        chỉ có $20$ trận nên chưa đủ chắc chắn). Nhóm ghi nhận đây là kết quả thực nghiệm trung
+        thực và là hướng cải thiện trọng tâm của Hybrid Bot ở Giai đoạn 2, ví dụ điều chỉnh cách
+        mạng chính sách giảm độ sâu thăm dò.
+    \item \textbf{LLM Bot đạt hiệu quả cao trên mỗi đơn vị thời gian:} LLM Bot với $4$ mô-đun
+        thắng $42.00\%$, hòa $34.00\%$ và thua $24.00\%$ trước Minimax độ sâu 4 chỉ với
+        khoảng $13$ mili-giây mỗi nước, trong khi tri thức đánh giá nằm ở dạng luật đọc hiểu
+        được. Trong cùng phiên đối đầu trực tiếp với Minimax kết hợp Residual NNUE thế hệ 8 ở
+        độ sâu 4 ($100$ trận), LLM Bot thắng $31.00\%$, hòa $23.00\%$ và thua $46.00\%$,
+        nhưng phản hồi nhanh hơn gấp $13.4$ lần ($16\text{ ms}$ so với $214\text{ ms}$ mỗi
+        nước). Trong cùng phiên đối đầu với Hybrid Bot thế hệ 8 ở độ sâu 4 ($100$ trận), LLM
+        Bot thắng $25.00\%$, hòa $25.00\%$ và thua $50.00\%$, với thời gian phản hồi nhanh
+        hơn gấp $14.9$ lần ($14\text{ ms}$ so với $208\text{ ms}$ mỗi nước). Chênh lệch $4$
+        đến $6$ điểm phần trăm giữa hai cặp đối đầu này nằm gọn trong biên độ dao động mẫu
+        $\pm 10$ điểm phần trăm ($N = 100$), nên không đủ căn cứ kết luận Hybrid Bot mạnh hơn
+        Residual NNUE thuần khi gặp LLM Bot.
 \end{enumerate}
 
-\subsection{Đánh giá thực nghiệm hệ thống Multiplayer (Photon Fusion)}
-Hình \ref{fig:chart_net_bench} trực quan hóa sự đánh đổi giữa băng thông và độ trễ từ phép đo 10 lần thăm dò trên Photon Fusion. Giao thức nhị phân tùy biến \texttt{OnlineDataBroadcastNetwork} trên kênh \texttt{Fusion Reliable Data} cắt giảm \textbf{78.1\%} tổng lưu lượng truyền tải (chỉ $70$ bytes so với $320$ bytes của \texttt{NetworkObject}) trong khi giữ tách biệt hoàn toàn với Core Domain. Các kịch bản kiểm thử đồng bộ giữa 2 máy khách và Khán giả (Spectator) đã xác nhận đồng bộ chính xác tên người chơi, danh sách slot, đội hình (\texttt{SquadData}), trạng thái sẵn sàng, hạt giống vật cản trung tuyến và luồng nước đi 4 bytes.
+\subsection{Đánh giá thực nghiệm hệ thống nhiều người chơi trực tuyến}
+Hình \ref{fig:chart_net_bench} trực quan hóa kết quả đo thăm dò bước đầu giữa ba phương án mạng
+(dựa trên dữ liệu tại Bảng \ref{tab:network_bench_summary}, đo qua $n = 10$ lần gửi gói tin
+thăm dò kết nối echo/ping qua WebSockets khi máy chủ đã sẵn sàng hoạt động; trong đó hai cơ chế
+Photon Fusion Shared Mode chỉ đóng vai trò mốc đối chứng thử nghiệm ban đầu ở Chương 3 chứ không
+nằm trong kiến trúc sản phẩm cuối). Lưu ý do cỡ mẫu còn nhỏ ($n = 10$) và phép đo dùng gói tin
+thăm dò nhẹ thay cho bản tin nước đi thực tế, kết quả dưới đây chỉ mang ý nghĩa khảo sát tính
+khả thi ban đầu chứ chưa đủ căn cứ thống kê để khẳng định đạt chuẩn NFR-03 trong mọi điều kiện
+tải thực tế. Từ số liệu thực nghiệm và quá trình kiểm thử chức năng, nhóm rút ra ba nhận xét
+chính:
+\begin{enumerate}
+    \item \textbf{Độ trễ và độ ổn định đo được trong cấu hình thử nghiệm:} Ở phép đo thăm dò
+        bước đầu từ Việt Nam trong điều kiện tải thấp, máy chủ ASP.NET Core trên Render đạt độ
+        trễ khứ hồi trung bình \textbf{$75.80\text{ ms}$} và biến động độ trễ (jitter)
+        \textbf{$4.78\text{ ms}$}, thấp hơn mức $194.60\text{ ms}$ (jitter $5.89\text{ ms}$)
+        của đồng bộ đối tượng và $728.80\text{ ms}$ (jitter $271.11\text{ ms}$) của luồng dữ
+        liệu tin cậy trên Photon Fusion (Shared Mode), nằm trong vùng mục tiêu dưới $150\text{ ms}$
+        khi phiên đấu đã kết nối của NFR-03. Cần lưu ý sự chênh lệch này chịu ảnh hưởng trực tiếp
+        từ khoảng cách địa lý tới vùng đặt máy chủ thử nghiệm (cùng khả năng kết nối trực tiếp
+        Client--Server ít chặng trung chuyển hơn), nên độ trễ thực tế sẽ thay đổi tùy vị trí triển
+        khai máy chủ chứ không mặc định thấp hơn Photon trong mọi kịch bản.
+    \item \textbf{Đánh đổi hợp lý về dung lượng bản tin JSON:} Tổng dung lượng $10$ lần thăm dò
+        trên WebSockets đạt $1{.}472\text{ bytes}$ (trung bình khoảng $147\text{ bytes}$/lần),
+        cao hơn mức $320\text{ bytes}$ và $70\text{ bytes}$ của hai cơ chế Photon do dùng định
+        dạng văn bản JSON có tên trường tường minh giúp dễ mở rộng và gỡ lỗi. Với trò chơi cờ
+        chiến thuật theo lượt có tần suất gửi lệnh thấp, chi phí vài kilobyte mỗi ván là đánh
+        đổi nhỏ để có một bên thứ ba trung lập nằm ngoài máy người chơi kiểm định chính xác mọi
+        nước đi và trạng thái trận đấu, ngăn gian lận từ phía máy khách.
+    \item \textbf{Kiểm chứng luồng chức năng và ghi nhận giới hạn thực nghiệm:} Các kịch bản
+        kiểm thử giữa hai máy khách và khán giả đã xác nhận hoạt động ổn định cho đăng nhập
+        OAuth 2.0, tạo/vào phòng mã $6$ ký tự, ghép trận tự động theo điểm Elo, kiểm định đội
+        hình $12$ điểm và thực thi nước đi trên máy chủ thẩm quyền, khán giả vào giữa trận, xử
+        lý hết giờ $60$ giây, đầu hàng, kết nối lại trong $60$ giây và trò chuyện tách riêng
+        kênh khán giả. Hai hạn chế thực nghiệm được ghi nhận trung thực là độ trễ khởi động
+        nguội $30$--$60$ giây sau $15$ phút nhàn rỗi trên gói miễn phí Render, và kích thước mẫu
+        đo mạng hiện mới dừng ở mức thăm dò sơ bộ ($n = 10$ gói tin ping) nên cần mở rộng đo
+        trên nước đi thực tế với số mẫu lớn hơn cùng kịch bản mô phỏng rớt gói $5\%$--$10\%$ ở
+        Giai đoạn 2.
+\end{enumerate}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{Diagrams/images/chart_network_benchmark.png}
-    \caption{So sánh định lượng băng thông tiêu thụ và Average RTT giữa hai cơ chế Photon Fusion}
+    \caption{So sánh định lượng độ trễ trung bình, biến động độ trễ và tổng dung lượng truyền tải giữa ba phương án mạng (Photon Fusion Network Object, Photon Fusion Reliable Data và Dedicated Server WebSockets trên Render)}
     \label{fig:chart_net_bench}
 \end{figure}
 
 \subsection{Đánh giá thực nghiệm hệ thống tùy biến nhân vật 3D (Smart Customization)}
 
 \subsubsection{Phương pháp đánh giá}
-Toàn bộ thực nghiệm được thực hiện cục bộ trên máy trạm có GPU NVIDIA GeForce RTX 4050 Laptop (6 GB VRAM) cùng môi trường thử nghiệm trong Unity 6. Vì đồ án không có bộ dữ liệu quét 3D người thật làm chuẩn tuyệt đối (ground truth), nhóm đánh giá hệ thống qua ba mức kiểm chứng nối tiếp theo đúng luồng xử lý:
+Toàn bộ thực nghiệm được thực hiện cục bộ trên máy có GPU NVIDIA GeForce RTX 4050 Laptop (6 GB VRAM) cùng môi trường thử nghiệm trong Unity 6. Vì đồ án không có bộ dữ liệu quét 3D người thật làm chuẩn tuyệt đối (ground truth), nhóm đánh giá hệ thống qua ba mức kiểm chứng nối tiếp theo đúng luồng xử lý:
 \begin{enumerate}
-    \item \textbf{Độ chính xác quy đổi của bộ nhãn huấn luyện (Teacher $\to$ MPFB v2):} Cho tổ hợp mô hình Teacher (Google GNM Head v3.0 kết hợp Depth Anything V2 Small) tái tạo khối mặt 3D từ $5.000$ ảnh chân dung thật của tập FairFace ($2.500$ Nam, $2.500$ Nữ), sau đó quy đổi sang $60$ thông số hình thái của nhân vật MPFB v2. Sai số được đo bằng căn bậc hai sai số toàn phương trung bình (RMSE, đơn vị mili-mét) giữa lưới 3D dựng lại từ $60$ thông số này với lưới 3D gốc do Teacher tạo ra, tính riêng trên vùng mặt trước (không tính hộp sọ hay cổ để tránh làm loãng sai số).
-    \item \textbf{Độ chính xác tái lập của mạng Student (Student $\to$ bộ nhãn $60$ thông số):} Với mỗi giới tính, tập $2.500$ mẫu được tách cố định thành $2.250$ mẫu huấn luyện ($90\%$) và $250$ mẫu kiểm định ($10\%$). Ở bước tiền xử lý trước khi huấn luyện, hệ thống trừ đi độ lệch trung bình giữa đầu mẫu GNM và đầu mẫu MPFB v2 theo từng giới tính. Hai mô hình Student riêng biệt (Nam và Nữ, mỗi mô hình $2{,}28$ triệu tham số, chỉ nhận đầu vào là điểm mốc khuôn mặt 2D) được huấn luyện trong $60$ chu kỳ huấn luyện (epoch) và xuất ra định dạng ONNX. Sai số kiểm định cũng được đo bằng RMSE (mili-mét) trên các đỉnh vùng mặt giữa lưới 3D do Student dự đoán và lưới 3D dựng lại từ bộ nhãn $60$ thông số đã quy đổi từ Teacher.
-    \item \textbf{Hiệu năng toàn quy trình và kiểm chứng trực quan trong Unity 6:} Đo tổng thời gian xử lý trọn vẹn một ảnh chân dung trên máy cục bộ (từ lúc nạp ảnh, dò điểm mốc 2D, dự đoán hình học, chiếu kết cấu và khử bóng đối xứng bề mặt da đến tạo bản đồ pháp tuyến); đồng thời đối chiếu trực quan giữa ảnh chân dung đầu vào với nhân vật 3D (kèm vật liệu mắt và hệ thống $14$ kiểu tóc 3D) ở hai góc nhìn chính diện và nghiêng $3/4$ trên $8$ mẫu chân dung thực tế ($4$ Nam, $4$ Nữ), kiểm tra các lỗi thị giác thường gặp như đường ranh giới ghép vùng cổ hoặc bề mặt da bị sần vỏ cam.
+    \item \textbf{Độ chính xác quy đổi của bộ nhãn huấn luyện (Teacher $\to$ MPFB v2):} Cho tổ hợp mô hình Teacher (Google GNM Head v3.0 kết hợp Depth Anything V2 Small) tái tạo khối mặt 3D từ $5.000$ ảnh chân dung thật của tập FairFace ($2.500$ Nam, $2.500$ Nữ), sau đó quy đổi sang $60$ thông số hình thái của nhân vật MPFB v2. Sai số được đo bằng căn bậc hai sai số toàn phương trung bình (RMSE, đơn vị mili-mét) giữa lưới 3D dựng lại từ $60$ thông số này với lưới 3D gốc do Teacher tạo ra, tính riêng trên vùng mặt trước.
+    \item \textbf{Độ chính xác tái lập của mạng Student (Student $\to$ bộ nhãn $60$ thông số):} Với mỗi giới tính, tập $2.500$ mẫu được tách cố định thành $2.250$ mẫu huấn luyện ($90\%$) và $250$ mẫu kiểm định ($10\%$). Ở bước tiền xử lý trước khi huấn luyện, hệ thống trừ đi độ lệch trung bình giữa đầu mẫu GNM và đầu mẫu MPFB v2 theo từng giới tính. Hai mô hình Student riêng biệt (Nam và Nữ, mỗi mô hình $2.28$ triệu tham số, chỉ nhận đầu vào là điểm mốc khuôn mặt 2D) được huấn luyện trong $60$ chu kỳ huấn luyện (epoch) và xuất ra định dạng ONNX. Sai số kiểm định cũng được đo bằng RMSE (mili-mét) trên các đỉnh vùng mặt giữa lưới 3D do Student dự đoán và lưới 3D dựng lại từ bộ nhãn $60$ thông số đã quy đổi từ Teacher.
+    \item \textbf{Hiệu năng toàn quy trình và kiểm chứng trực quan trong Unity 6:} Đo tổng thời gian xử lý trọn vẹn một ảnh chân dung trên máy cục bộ (từ lúc nạp ảnh, dò điểm mốc 2D, dự đoán hình học, chiếu kết cấu và khử bóng đối xứng bề mặt da đến tạo bản đồ pháp tuyến); đồng thời đối chiếu trực quan giữa ảnh chân dung đầu vào với nhân vật 3D (kèm vật liệu mắt và hệ thống $14$ kiểu tóc 3D) ở hai góc nhìn chính diện và nghiêng $3/4$ trên $8$ mẫu chân dung thực tế ($4$ Nam, $4$ Nữ), kiểm tra các lỗi thị giác thường gặp như đường ranh giới ghép vùng cổ hoặc bề mặt da bị sần sùi.
 \end{enumerate}
 
-Cần lưu ý về phạm vi kết luận: hai phép đo định lượng ở mức $1$ và mức $2$ phản ánh mức độ thất thoát hình học khi chuyển đổi và nén mô hình so với tổ hợp Teacher, không phải sai số tuyệt đối so với khuôn mặt 3D người thật ngoài đời. Ngoài ra, tập $250$ ảnh kiểm định mỗi giới tính được dùng để chọn trọng số tốt nhất trong $60$ epoch nên chưa thay thế cho một tập kiểm thử độc lập ở Giai đoạn 2.
+Lưu ý về phạm vi kết luận: hai phép đo định lượng ở mức $1$ và mức $2$ phản ánh mức độ thất thoát hình học khi chuyển đổi và nén mô hình so với tổ hợp Teacher, không phải sai số tuyệt đối so với khuôn mặt 3D người thật ngoài đời. 
+% Ngoài ra, tập $250$ ảnh kiểm định mỗi giới tính được dùng để chọn trọng số tốt nhất trong $60$ epoch nên chưa thay thế cho một tập kiểm thử độc lập ở Giai đoạn 2.
 
 \begin{table}[H]
     \centering
@@ -99,17 +245,17 @@ Cần lưu ý về phạm vi kết luận: hai phép đo định lượng ở m�
         \hline
         \textbf{Hạng mục đo} & \textbf{Cách đo và ngữ cảnh} & \textbf{Mô hình Nam} & \textbf{Mô hình Nữ} \\
         \hline
-        Tốc độ sinh nhãn Teacher & Chạy trên GPU RTX 4050 Laptop cho $5.000$ ảnh FairFace & \multicolumn{2}{c|}{$10{,}6$ mẫu/giây (cả hai giới)} \\
+        Tốc độ sinh nhãn Teacher & Chạy trên GPU RTX 4050 Laptop cho $5.000$ ảnh FairFace & \multicolumn{2}{c|}{$10.6$ mẫu/giây (cả hai giới)} \\
         \hline
-        Sai số quy đổi Teacher $\to$ MPFB v2 & RMSE trên vùng mặt ($2.500$ mẫu/giới), kèm độ lệch chuẩn & $1{,}61 \pm 0{,}45\text{ mm}$ & $1{,}47 \pm 0{,}44\text{ mm}$ \\
+        Sai số quy đổi Teacher $\to$ MPFB v2 & RMSE trên vùng mặt ($2.500$ mẫu/giới), kèm độ lệch chuẩn & $1.61 \pm 0.45\text{ mm}$ & $1.47 \pm 0.44\text{ mm}$ \\
         \hline
-        Sai số tái lập Student $\to$ nhãn $60$ thông số & RMSE trên vùng mặt ($250$ ảnh kiểm định/giới, $60$ epoch) & $0{,}583 \pm 0{,}271\text{ mm}$ (P90: $0{,}910\text{ mm}$) & $0{,}518 \pm 0{,}225\text{ mm}$ (P90: $0{,}810\text{ mm}$) \\
+        Sai số tái lập lưới 3D (Student $\to$ lưới từ nhãn $60$ thông số) & RMSE khoảng cách đỉnh lưới 3D vùng mặt ($250$ ảnh kiểm định mỗi giới tính dùng để chọn trọng số qua $60$ epoch; chưa phải tập kiểm thử độc lập) & $0.583 \pm 0.271\text{ mm}$ (P90: $0.910\text{ mm}$) & $0.518 \pm 0.225\text{ mm}$ (P90: $0.810\text{ mm}$) \\
         \hline
-        Dung lượng mô hình ONNX & Tệp mạng Student xuất ra cho từng giới tính & $8{,}71\text{ MB}$ & $8{,}71\text{ MB}$ \\
+        Dung lượng mô hình ONNX & Tệp mạng Student xuất ra cho từng giới tính & $8.71\text{ MB}$ & $8.71\text{ MB}$ \\
         \hline
-        Thời gian suy luận riêng mạng ONNX & Chạy trên CPU (chưa tính dò điểm mốc và xử lý da) & $0{,}18\text{ ms}$ & $0{,}19\text{ ms}$ \\
+        Thời gian suy luận riêng mạng ONNX & Chạy trên CPU (chưa tính dò điểm mốc và khâu chiếu kết cấu da trên GPU) & $0.18\text{ ms}$ & $0.19\text{ ms}$ \\
         \hline
-        Tổng thời gian xử lý toàn quy trình & Chạy cục bộ từ ảnh đầu vào đến khi xuất lưới, da và bản đồ pháp tuyến & \multicolumn{2}{c|}{$3{,}1$ -- $6{,}7$ giây/ảnh (yêu cầu NFR-04: $< 10$ giây)} \\
+        Tổng thời gian xử lý toàn quy trình & Chạy cục bộ trên máy tính cá nhân có GPU RTX 4050 Laptop (chiếu kết cấu PyTorch3D dùng GPU; từ ảnh đầu vào đến xuất lưới 3D, kết cấu da và bản đồ pháp tuyến) & \multicolumn{2}{c|}{$3.1$ -- $6.7$ giây/ảnh (yêu cầu NFR-04: $< 10$ giây)} \\
         \hline
     \end{tabularx}
 \end{table}
@@ -117,8 +263,8 @@ Cần lưu ý về phạm vi kết luận: hai phép đo định lượng ở m�
 \subsubsection{Nhận xét}
 Từ Bảng \ref{tab:sc_benchmark} cùng đối chiếu trực quan trên $8$ mẫu chân dung thực tế tại Hình \ref{fig:sc_results} và Hình \ref{fig:sc_results_female}, nhóm rút ra ba nhận xét chính:
 \begin{enumerate}
-    \item \textbf{Mạng Student bám sát bộ nhãn quy đổi và đủ nhẹ để nhúng trực tiếp:} Sai số tái lập của mạng Student đạt trung bình $0{,}583\text{ mm}$ ở Nam (90\% mẫu dưới $0{,}910\text{ mm}$) và $0{,}518\text{ mm}$ ở Nữ (90\% mẫu dưới $0{,}810\text{ mm}$), nhỏ hơn đáng kể so với sai số ở khâu quy đổi từ Teacher sang $60$ thông số MPFB v2 ($1{,}61\text{ mm}$ và $1{,}47\text{ mm}$). Điều này cho thấy nút thắt sai số trong khâu chuyển đổi và nén mô hình hiện nằm ở không gian biểu diễn $60$ thông số MPFB v2 chứ không phải do mạng Student quá nhỏ. Mỗi tệp ONNX chỉ nặng $8{,}71\text{ MB}$ và chạy riêng khâu dự đoán hình học trên CPU dưới $0{,}2\text{ ms}$.
-    \item \textbf{Thời gian toàn quy trình đạt yêu cầu nhưng phần lớn chi phí nằm ở xử lý bề mặt da:} Dù mạng ONNX dự đoán hình học gần như tức thời, tổng thời gian xử lý toàn quy trình trên máy cục bộ vẫn dao động khoảng $3{,}1$ -- $6{,}7$ giây mỗi ảnh (tùy độ phân giải ảnh đầu vào và chi phí khởi tạo), do phần lớn thời gian nằm ở khâu chiếu kết cấu lên lưới 3D, khử bóng đối xứng và tạo bản đồ pháp tuyến ở độ phân giải cao. Mức này vẫn đáp ứng ngưỡng dưới $10$ giây của NFR-04. Bề mặt da sau hòa trộn làm mờ hiệu quả đường ranh giới ghép vùng cổ và không bị sần vỏ cam; tuy nhiên, các vùng bóng đổ đối xứng cả hai bên (như bóng chiếu thẳng từ trên xuống dưới đáy mũi hoặc hốc mắt sâu) chưa thể khử hoàn toàn và sẽ tiếp tục tối ưu ở Giai đoạn 2.
+    \item \textbf{Mạng Student bám sát bộ nhãn quy đổi và đủ nhẹ để nhúng trực tiếp:} Sai số tái lập lưới 3D của mạng Student đạt trung bình $0.583\text{ mm}$ ở Nam (90\% mẫu dưới $0.910\text{ mm}$) và $0.518\text{ mm}$ ở Nữ (90\% mẫu dưới $0.810\text{ mm}$), nhỏ hơn đáng kể so với sai số ở khâu quy đổi từ Teacher sang $60$ thông số MPFB v2 ($1.61\text{ mm}$ và $1.47\text{ mm}$). Điều này cho thấy nút thắt sai số trong khâu chuyển đổi và nén mô hình hiện nằm ở không gian biểu diễn $60$ thông số MPFB v2 chứ không phải do mạng Student quá nhỏ. Mỗi tệp ONNX chỉ nặng $8.71\text{ MB}$ và chạy riêng khâu dự đoán hình học trên CPU dưới $0.2\text{ ms}$. Lưu ý rằng báo cáo hiện mới đo tách rời hai chặng sai số trên cùng không gian khoảng cách đỉnh lưới 3D (đơn vị milimét), chưa đo trực tiếp sai số tổng hợp từ lưới 3D do Student dự đoán so với lưới 3D gốc của Teacher; theo bất đẳng thức tam giác, sai số tổng hợp bị chặn trên bởi tổng hai chặng (khoảng $2.19\text{ mm}$ ở Nam và $1.99\text{ mm}$ ở Nữ), và phép đo trực tiếp trên một tập kiểm thử độc lập hoàn toàn sẽ được thực hiện ở Giai đoạn 2.
+    \item \textbf{Thời gian toàn quy trình đạt yêu cầu nhưng phần lớn chi phí nằm ở xử lý bề mặt da:} Dù mạng ONNX dự đoán hình học gần như tức thời, tổng thời gian xử lý toàn quy trình trên máy cục bộ vẫn dao động khoảng $3.1$ -- $6.7$ giây mỗi ảnh (tùy độ phân giải ảnh đầu vào và chi phí khởi tạo), do phần lớn thời gian nằm ở khâu chiếu kết cấu lên lưới 3D, khử bóng đối xứng và tạo bản đồ pháp tuyến. Mức này vẫn đáp ứng ngưỡng dưới $10$ giây của NFR-04. Bề mặt da sau hòa trộn làm mờ hiệu quả đường ranh giới ghép vùng cổ và không bị sần sùi; tuy nhiên, các vùng bóng đổ đối xứng cả hai bên (như bóng chiếu thẳng từ trên xuống dưới đáy mũi hoặc hốc mắt sâu) chưa thể khử hoàn toàn và sẽ tiếp tục tối ưu ở Giai đoạn 2.
     \item \textbf{Hiển thị ổn định trong Unity 6 nhưng cần bổ sung đánh giá độc lập:} Hệ thống $14$ kiểu tóc 3D (cùng chế độ không tóc) và vật liệu mắt tạo điểm phản chiếu ánh sáng hợp lý trên bề mặt giác mạc hiển thị ổn định ở cả góc chính diện lẫn góc nghiêng $3/4$ (Hình \ref{fig:sc_results} và Hình \ref{fig:sc_results_female}). Ở Giai đoạn 2, nhóm cần bổ sung một tập kiểm thử độc lập và đánh giá định lượng trên bộ dữ liệu chuẩn hoặc khảo sát người chơi để xác thực mức độ giống người thật một cách khách quan hơn.
 \end{enumerate}
 
@@ -137,9 +283,14 @@ Từ Bảng \ref{tab:sc_benchmark} cùng đối chiếu trực quan trên $8$ m�
 \end{figure}
 
 
-
 \subsection{Kết quả giao diện bản thử nghiệm các màn hình trò chơi}
-Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã kết nối hoàn chỉnh các màn hình điều hướng chính trong Unity 6, bao gồm màn hình chính (Hình \ref{fig:ui_mainmenu}), màn hình xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), sảnh chờ trực tuyến (Hình \ref{fig:ui_lobby_custom} và Hình \ref{fig:ui_lobby_placeholder}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình \ref{fig:ui_ingame_placeholder}):
+Bên cạnh các kết quả định lượng về AI, mạng và Smart Customization, bản thử nghiệm đã hoàn thiện
+luồng giao diện tương tác giữa các màn hình chính trong Unity 6, gồm màn hình chính (Hình
+\ref{fig:ui_mainmenu}), màn hình xây dựng đội hình (Hình \ref{fig:ui_squad_placeholder}), luồng
+đăng nhập OAuth 2.0 qua Supabase Auth (Hình \ref{fig:ui_oauth_flow}), luồng ghép trận tự động
+(Hình \ref{fig:ui_lobby_matchmaking_flow}), luồng tạo và vào phòng tùy chỉnh bằng mã $6$ ký tự
+(Hình \ref{fig:ui_lobby_custom_flow}) và bàn cờ 3D $6 \times 6$ trong trận đấu (Hình
+\ref{fig:ui_ingame_placeholder}):
 
 \begin{figure}[H]
     \centering
@@ -157,16 +308,68 @@ Bên cạnh các kết quả định lượng về AI, mạng và Smart Customiz
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
-    \caption{Giao diện sảnh chờ PvP Online cho phép chọn khu vực Photon và tạo hoặc vào phòng}
-    \label{fig:ui_lobby_custom}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[height=6.2cm,keepaspectratio]{Content/Thực nghiệm và đánh giá/images/ui_lobby_signin.png}
+        \caption{Yêu cầu đăng nhập bằng Google hoặc Facebook tại sảnh chờ trực tuyến}
+        \label{fig:ui_lobby_signin}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[height=6.2cm,keepaspectratio]{Content/Thực nghiệm và đánh giá/images/ui_oauth_google.png}
+        \caption{Trang xác thực Google OAuth 2.0 trên trình duyệt qua Supabase Auth}
+        \label{fig:ui_oauth_google}
+    \end{subfigure}
+
+    \vspace{0.4cm}
+
+    \begin{subfigure}[b]{0.72\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_oauth_facebook.png}
+        \caption{Trang xác thực Facebook OAuth 2.0 trên trình duyệt cho Convergence Chess}
+        \label{fig:ui_oauth_facebook}
+    \end{subfigure}
+    \caption{Luồng giao diện đăng nhập tài khoản trực tuyến theo chuẩn OAuth 2.0 với Google và Facebook thông qua dịch vụ Supabase Auth}
+    \label{fig:ui_oauth_flow}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
-    \caption{Giao diện phòng chờ trực tuyến hiển thị mã phòng và trạng thái Sẵn sàng}
-    \label{fig:ui_lobby_placeholder}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_signed_in.png}
+        \caption{Trạng thái đã đăng nhập (\textit{Signed in!}), sẵn sàng nhấn \textit{Play} hoặc \textit{Log Out}}
+        \label{fig:ui_lobby_signed_in}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_matchmaking.png}
+        \caption{Đang ghép trận tự động (\textit{Searching for Normal match...}) kèm bộ đếm thời gian và nút \textit{Cancel}}
+        \label{fig:ui_lobby_matchmaking}
+    \end{subfigure}
+    \caption{Giao diện sảnh chờ trực tuyến sau khi đăng nhập và trong quá trình ghép trận tự động}
+    \label{fig:ui_lobby_matchmaking_flow}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_custom.png}
+        \caption{Tạo phòng (\textit{Create Room}) hoặc nhập mã phòng tùy chỉnh (\textit{Join Room})}
+        \label{fig:ui_lobby_custom}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Content/Thực nghiệm và đánh giá/images/ui_lobby_online_ready.png}
+        \caption{Phòng chờ hiển thị mã phòng $6$ ký tự và trạng thái sẵn sàng (\textit{Ready})}
+        \label{fig:ui_lobby_placeholder}
+    \end{subfigure}
+    \caption{Giao diện tạo, tham gia và chờ sẵn sàng trong phòng đấu tùy chỉnh bằng mã $6$ ký tự}
+    \label{fig:ui_lobby_custom_flow}
 \end{figure}
 
 \begin{figure}[H]

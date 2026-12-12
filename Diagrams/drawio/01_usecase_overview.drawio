@@ -26,16 +26,16 @@
         <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;UC03: Tùy biến nhân vật 3D từ ảnh&lt;/b&gt;&lt;br/&gt;(Màn thử nghiệm độc lập)" vertex="1">
           <mxGeometry height="62" width="490" x="336" y="242" as="geometry"/>
         </mxCell>
-        <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;UC04: Chọn khu vực máy chủ&lt;/b&gt;&lt;br/&gt;(Photon Region)" vertex="1">
+        <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;UC04: Đăng nhập tài khoản&lt;/b&gt;&lt;br/&gt;và quản lý phiên" vertex="1">
           <mxGeometry height="62" width="490" x="336" y="370" as="geometry"/>
         </mxCell>
-        <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;UC05: Tạo / Tham gia phòng chơi&lt;/b&gt;&lt;br/&gt;(Photon GameMode.Shared)" vertex="1">
+        <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;UC05: Tạo phòng tùy chỉnh&lt;/b&gt;&lt;br/&gt;và ghép trận tự động" vertex="1">
           <mxGeometry height="62" width="490" x="336" y="440" as="geometry"/>
         </mxCell>
         <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;UC06: Chọn vai trò và đồng bộ Sẵn sàng&lt;/b&gt;&lt;br/&gt;(Trắng / Đen / Khán giả)" vertex="1">
           <mxGeometry height="62" width="490" x="336" y="510" as="geometry"/>
         </mxCell>
-        <mxCell id="uc9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17;" value="&lt;b&gt;UC09: Đấu PvP Online&lt;/b&gt;&lt;br/&gt;(Photon Fusion)" vertex="1">
+        <mxCell id="uc9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17;" value="&lt;b&gt;UC09: Đấu PvP Online&lt;/b&gt;&lt;br/&gt;(Dedicated Server)" vertex="1">
           <mxGeometry height="68" width="274" x="284" y="640" as="geometry"/>
         </mxCell>
         <mxCell id="uc8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.3;fontSize=17;" value="&lt;b&gt;UC08: Đấu PvP Offline&lt;/b&gt;&lt;br/&gt;(Cùng máy)" vertex="1">

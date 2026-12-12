@@ -23,7 +23,7 @@
         <mxCell id="raycast" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=20.5;" value="&lt;b&gt;Điều khiển chuột&lt;/b&gt;&lt;br/&gt;(Người chơi cục bộ)" vertex="1">
           <mxGeometry height="147" width="218" x="23" y="248" as="geometry"/>
         </mxCell>
-        <mxCell id="netctrl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=20.5;" value="&lt;b&gt;Tầng mạng trực tuyến&lt;/b&gt;&lt;br/&gt;(Photon Fusion Shared)" vertex="1">
+        <mxCell id="netctrl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=19.5;" value="&lt;b&gt;Tầng mạng trực tuyến&lt;/b&gt;&lt;br/&gt;(Dedicated Server +&lt;br/&gt;WebSockets)" vertex="1">
           <mxGeometry height="147" width="218" x="23" y="407" as="geometry"/>
         </mxCell>
         <mxCell id="hybrid" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=20.5;" value="&lt;b&gt;Hybrid Bot&lt;/b&gt;&lt;br/&gt;(Minimax + PPO + Residual NNUE)" vertex="1">

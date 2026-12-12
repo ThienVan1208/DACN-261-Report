@@ -1,10 +1,14 @@
 \section{Nghiên cứu tổng quan và cơ sở lý thuyết}
 
 \subsection{Quy trình phát triển phần mềm, công cụ quản lý và nền tảng hỗ trợ}
-Do đặc thù của đề tài kết hợp đồng thời phát triển trò chơi 3D, thử nghiệm mạng trực tuyến và nghiên cứu có độ bất định cao, việc lựa chọn đúng quy trình phát triển và hệ sinh thái công cụ đóng vai trò quyết định đến khả năng kiểm soát tiến độ và chất lượng sản phẩm.
+Do đặc thù của đề tài kết hợp đồng thời phát triển trò chơi 3D, thử nghiệm mạng trực tuyến và
+nghiên cứu có độ bất định cao, việc lựa chọn đúng quy trình phát triển và hệ sinh thái công cụ
+đóng vai trò quyết định đến khả năng kiểm soát tiến độ và chất lượng sản phẩm.
 
 \subsubsection{Nghiên cứu và lựa chọn mô hình phát triển phần mềm}
-Việc lựa chọn quy trình phát triển phần mềm phù hợp quyết định trực tiếp đến khả năng quản lý rủi ro, phân chia công việc và thích nghi với các thay đổi kỹ thuật trong quá trình triển khai. Nhóm đã khảo sát ba mô hình phổ biến sau:
+Việc lựa chọn quy trình phát triển phần mềm phù hợp quyết định trực tiếp đến khả năng quản lý
+rủi ro, phân chia công việc và thích nghi với các thay đổi kỹ thuật trong quá trình triển khai.
+Nhóm đã khảo sát ba mô hình phổ biến sau:
 
 \subsubsubsection{Mô hình thác nước (Waterfall)}
 \begin{figure}[H]
@@ -13,7 +17,12 @@ Việc lựa chọn quy trình phát triển phần mềm phù hợp quyết đ�
     \caption{Mô hình Waterfall}
     \label{fig:waterfall_model}
 \end{figure}
-Mô hình thác nước (Waterfall) được xem là mô hình phát triển phần mềm cổ điển và sớm nhất (Hình \ref{fig:waterfall_model}). Quy trình này được đặt tên là thác nước vì các giai đoạn phát triển (thu thập yêu cầu, thiết kế, hiện thực, kiểm thử và bảo trì) diễn ra tuần tự và nối tiếp nhau theo một chiều cố định, tương tự một dòng nước chảy. Mỗi giai đoạn phải hoàn thành dứt điểm trước khi giai đoạn tiếp theo bắt đầu và rất khó quay ngược lại để sửa đổi. Do tính chất đó, toàn bộ yêu cầu và kiến trúc hệ thống phải được xác định chính xác ngay từ đầu.
+Mô hình thác nước (Waterfall) được xem là mô hình phát triển phần mềm cổ điển và sớm nhất (Hình
+\ref{fig:waterfall_model}). Quy trình này được đặt tên là thác nước vì các giai đoạn phát triển
+(thu thập yêu cầu, thiết kế, hiện thực, kiểm thử và bảo trì) diễn ra tuần tự và nối tiếp nhau
+theo một chiều cố định, tương tự một dòng nước chảy. Mỗi giai đoạn phải hoàn thành dứt điểm
+trước khi giai đoạn tiếp theo bắt đầu và rất khó quay ngược lại để sửa đổi. Do tính chất đó,
+toàn bộ yêu cầu và kiến trúc hệ thống phải được xác định chính xác ngay từ đầu.
 
 \subsubsubsection{Mô hình Agile}
 \begin{figure}[H]
@@ -22,7 +31,13 @@ Mô hình thác nước (Waterfall) được xem là mô hình phát triển ph�
     \caption{Mô hình Agile}
     \label{fig:agile_model}
 \end{figure}
-Mô hình Agile là phương pháp phát triển phần mềm linh hoạt, được xây dựng dựa trên hai nguyên lý cốt lõi là phát triển lặp lại (Iterative) và tăng dần (Incremental) (Hình \ref{fig:agile_model}). Thay vì chờ hoàn thiện toàn bộ sản phẩm ở cuối dự án, Agile tập trung bàn giao các phiên bản hoạt động được thông qua nhiều chu kỳ ngắn liên tiếp, đồng thời thường xuyên tiếp nhận phản hồi từ người dùng hoặc giảng viên hướng dẫn để hiệu chỉnh kịp thời. Nhờ đó, nhóm phát triển dễ dàng thích nghi với các thay đổi về yêu cầu và cải thiện chất lượng sản phẩm liên tục qua từng vòng lặp.
+Mô hình Agile là phương pháp phát triển phần mềm linh hoạt, được xây dựng dựa trên hai nguyên lý
+cốt lõi là phát triển lặp lại (Iterative) và tăng dần (Incremental) (Hình
+\ref{fig:agile_model}). Thay vì chờ hoàn thiện toàn bộ sản phẩm ở cuối dự án, Agile tập trung
+bàn giao các phiên bản hoạt động được thông qua nhiều chu kỳ ngắn liên tiếp, đồng thời thường
+xuyên tiếp nhận phản hồi từ người dùng hoặc giảng viên hướng dẫn để hiệu chỉnh kịp thời. Nhờ đó,
+nhóm phát triển dễ dàng thích nghi với các thay đổi về yêu cầu và cải thiện chất lượng sản phẩm
+liên tục qua từng vòng lặp.
 
 \subsubsubsection{Quy trình Scrum}
 \begin{figure}[H]
@@ -31,10 +46,18 @@ Mô hình Agile là phương pháp phát triển phần mềm linh hoạt, đư�
     \caption{Quy trình Scrum}
     \label{fig:scrum_process}
 \end{figure}
-Scrum là một khung quản lý dự án theo tinh thần Agile được áp dụng rộng rãi từ các nhóm phát triển nhỏ đến những dự án phức tạp đòi hỏi khung thời gian cố định (Hình \ref{fig:scrum_process}). Trong Scrum, công việc được tổ chức thành kho đầu việc sản phẩm (Product Backlog) và chia nhỏ thành các giai đoạn ngắn gọi là Sprint (thường kéo dài từ 1 đến 4 tuần). Đầu mỗi Sprint, nhóm lựa chọn các hạng mục ưu tiên đưa vào Sprint Backlog để tiến hành thiết kế, lập trình và kiểm thử; cuối mỗi Sprint sẽ cho ra một phần sản phẩm gia tăng hoàn chỉnh có thể chạy thử và trình diễn.
+Scrum là một khung quản lý dự án theo tinh thần Agile được áp dụng rộng rãi từ các nhóm phát
+triển nhỏ đến những dự án phức tạp đòi hỏi khung thời gian cố định (Hình
+\ref{fig:scrum_process}). Trong Scrum, công việc được tổ chức thành kho đầu việc sản phẩm
+(Product Backlog) và chia nhỏ thành các giai đoạn ngắn gọi là Sprint (thường kéo dài từ 1 đến 4
+tuần). Đầu mỗi Sprint, nhóm lựa chọn các hạng mục ưu tiên đưa vào Sprint Backlog để tiến hành
+thiết kế, lập trình và kiểm thử; cuối mỗi Sprint sẽ cho ra một phần sản phẩm gia tăng hoàn chỉnh
+có thể chạy thử và trình diễn.
 
 \subsubsubsection{So sánh các mô hình phát triển dự án phần mềm}
-Mỗi mô hình phát triển đều có ưu thế và giới hạn riêng tùy thuộc quy mô nhân sự và mức độ ổn định của yêu cầu. Bảng \ref{tab:dev_models_compare} đối chiếu các điểm mạnh và điểm yếu của ba mô hình trên.
+Mỗi mô hình phát triển đều có ưu thế và giới hạn riêng tùy thuộc quy mô nhân sự và mức độ ổn
+định của yêu cầu. Bảng \ref{tab:dev_models_compare} đối chiếu các điểm mạnh và điểm yếu của ba
+mô hình trên.
 
 \begin{table}[H]
     \centering
@@ -84,67 +107,120 @@ Qua bảng phân tích trên, nhóm nhận thấy các đặc điểm của mô 
 dự án của nhóm nhất. Do đó nhóm quyết định sử dụng mô hình Scrum để phát triển dự án.
 
 \subsubsection{Nghiên cứu và lựa chọn các công cụ hỗ trợ quản lý dự án}
-Trong quy trình Scrum theo tuần, việc quản lý phiên bản mã nguồn, phân chia công việc và theo dõi tiến độ là yêu cầu bắt buộc. Nhóm sử dụng ba công cụ chính sau:
+Trong quy trình Scrum theo tuần, việc quản lý phiên bản mã nguồn, phân chia công việc và theo
+dõi tiến độ là yêu cầu bắt buộc. Nhóm sử dụng ba công cụ chính sau:
 
 \subsubsubsection{Git}
 \begin{center}
     \includegraphics[height=2.2cm]{Content/Nghiên cứu tổng quan/images/logo_git.png}
 \end{center}
-Git là hệ thống quản lý phiên bản phân tán mã nguồn mở, được Linus Torvalds phát triển từ năm 2005 nhằm đáp ứng nhu cầu quản lý mã nguồn hiệu quả cho các dự án phần mềm. Cho đến nay, Git đã trở thành công cụ quản lý phiên bản phổ biến nhất nhờ khả năng theo dõi toàn bộ lịch sử thay đổi và hỗ trợ nhiều lập trình viên làm việc đồng thời trên cùng một dự án.
+Git là hệ thống quản lý phiên bản phân tán mã nguồn mở, được Linus Torvalds phát triển từ năm
+2005 nhằm đáp ứng nhu cầu quản lý mã nguồn hiệu quả cho các dự án phần mềm. Cho đến nay, Git đã
+trở thành công cụ quản lý phiên bản phổ biến nhất nhờ khả năng theo dõi toàn bộ lịch sử thay đổi
+và hỗ trợ nhiều lập trình viên làm việc đồng thời trên cùng một dự án.
 
-Một trong những ưu điểm nổi bật của Git là tốc độ xử lý nhanh và tính phân tán hoàn toàn: mỗi thành viên đều sở hữu một bản sao đầy đủ của lịch sử dự án trên máy cục bộ, cho phép kiểm tra thay đổi và làm việc ngoại tuyến trước khi đồng bộ. Ngoài ra, Git sử dụng cơ chế kiểm tra toàn vẹn bằng hàm băm mật mã giúp phát hiện nhanh các thay đổi sai lệch.
+Một trong những ưu điểm nổi bật của Git là tốc độ xử lý nhanh và tính phân tán hoàn toàn: mỗi
+thành viên đều sở hữu một bản sao đầy đủ của lịch sử dự án trên máy cục bộ, cho phép kiểm tra
+thay đổi và làm việc ngoại tuyến trước khi đồng bộ. Ngoài ra, Git sử dụng cơ chế kiểm tra toàn
+vẹn bằng hàm băm mật mã giúp phát hiện nhanh các thay đổi sai lệch.
 
-Bên cạnh đó, cơ chế phân nhánh (branch) của Git giúp hai thành viên trong nhóm phát triển song song các thành phần độc lập (Logic trò chơi, AI và tùy biến nhân vật 3D với hệ thống Multiplayer và tầng hiển thị) mà không làm ảnh hưởng trực tiếp đến nhánh chính ổn định của dự án.
+Bên cạnh đó, cơ chế phân nhánh (branch) của Git giúp hai thành viên trong nhóm phát triển song
+song các thành phần độc lập (Logic trò chơi, AI và tùy biến nhân vật 3D với hệ thống Multiplayer
+và tầng hiển thị) mà không làm ảnh hưởng trực tiếp đến nhánh chính ổn định của dự án.
 
 \subsubsubsection{GitHub}
 \begin{center}
     \includegraphics[height=2.6cm]{Content/Nghiên cứu tổng quan/images/logo_github.png}
 \end{center}
-GitHub là nền tảng lưu trữ và quản lý mã nguồn trực tuyến xây dựng trên hệ thống Git, được sử dụng rộng rãi trong cộng đồng phát triển phần mềm. Trong quá trình thực hiện đề tài, GitHub đóng vai trò kho lưu trữ trung tâm giúp đồng bộ mã nguồn và tài nguyên đồ họa Unity giữa các thành viên.
+GitHub là nền tảng lưu trữ và quản lý mã nguồn trực tuyến xây dựng trên hệ thống Git, được sử
+dụng rộng rãi trong cộng đồng phát triển phần mềm. Trong quá trình thực hiện đề tài, GitHub đóng
+vai trò kho lưu trữ trung tâm giúp đồng bộ mã nguồn và tài nguyên đồ họa Unity giữa các thành
+viên.
 
-GitHub hỗ trợ làm việc nhóm hiệu quả thông qua các chức năng như phân nhánh (branch), gộp mã (merge), yêu cầu hợp nhất (pull request) và hệ thống theo dõi lỗi (Issues). Nhờ quy trình tạo yêu cầu hợp nhất trước khi đưa vào nhánh chính, các thay đổi về kiến trúc logic, giao thức mạng và giao diện đều được rà soát kỹ nhằm hạn chế xung đột trên các tệp cấu hình cảnh 3D của Unity.
+GitHub hỗ trợ làm việc nhóm hiệu quả thông qua các chức năng như phân nhánh (branch), gộp mã
+(merge), yêu cầu hợp nhất (pull request) và hệ thống theo dõi lỗi (Issues). Nhờ quy trình tạo
+yêu cầu hợp nhất trước khi đưa vào nhánh chính, các thay đổi về kiến trúc logic, giao thức mạng
+và giao diện đều được rà soát kỹ nhằm hạn chế xung đột trên các tệp cấu hình cảnh 3D của Unity.
 
-Ngoài ra, GitHub lưu trữ đầy đủ lịch sử các phiên bản phát triển, giúp nhóm dễ dàng đối chiếu tiến độ theo từng Sprint hàng tuần và khôi phục trạng thái ổn định trước đó khi phát sinh sự cố.
+Ngoài ra, GitHub lưu trữ đầy đủ lịch sử các phiên bản phát triển, giúp nhóm dễ dàng đối chiếu
+tiến độ theo từng Sprint hàng tuần và khôi phục trạng thái ổn định trước đó khi phát sinh sự cố.
 
 \subsubsubsection{Jira}
 \begin{center}
     \includegraphics[height=2.1cm]{Content/Nghiên cứu tổng quan/images/logo_jira.png}
 \end{center}
-Jira là công cụ quản lý dự án và theo dõi tiến độ công việc do công ty Atlassian phát triển, được sử dụng phổ biến trong các dự án phần mềm áp dụng mô hình Agile và Scrum. Trong quá trình triển khai dự án, nhóm sử dụng Jira làm công cụ quản lý đầu việc và kiểm soát tiến độ giữa các thành viên.
+Jira là công cụ quản lý dự án và theo dõi tiến độ công việc do công ty Atlassian phát triển,
+được sử dụng phổ biến trong các dự án phần mềm áp dụng mô hình Agile và Scrum. Trong quá trình
+triển khai dự án, nhóm sử dụng Jira làm công cụ quản lý đầu việc và kiểm soát tiến độ giữa các
+thành viên.
 
-Jira cho phép tạo và quản lý các loại đầu việc (Issue) như Task, Bug, Story, từ đó phân công nhiệm vụ cụ thể cho từng người phụ trách. Mỗi công việc được cập nhật qua các trạng thái trực quan như ``To Do'', ``In Progress'' và ``Done'', đồng thời hỗ trợ tổ chức bảng Scrum và lập kế hoạch khối lượng công việc cho từng Sprint theo tuần.
+Jira cho phép tạo và quản lý các loại đầu việc (Issue) như Task, Bug, Story, từ đó phân công
+nhiệm vụ cụ thể cho từng người phụ trách. Mỗi công việc được cập nhật qua các trạng thái trực
+quan như ``To Do'', ``In Progress'' và ``Done'', đồng thời hỗ trợ tổ chức bảng Scrum và lập kế
+hoạch khối lượng công việc cho từng Sprint theo tuần.
 
-Bên cạnh đó, Jira cung cấp các biểu đồ thống kê và báo cáo tiến độ như Burndown Chart và Velocity Chart giúp đánh giá nhịp độ hoàn thành công việc qua từng giai đoạn. Nhờ các tính năng trên, Jira hỗ trợ hiệu quả cho việc phân công nhiệm vụ, theo dõi tiến độ và kiểm soát chất lượng dự án theo quy trình Scrum tinh gọn.
+Bên cạnh đó, Jira cung cấp các biểu đồ thống kê và báo cáo tiến độ như Burndown Chart và
+Velocity Chart giúp đánh giá nhịp độ hoàn thành công việc qua từng giai đoạn. Nhờ các tính năng
+trên, Jira hỗ trợ hiệu quả cho việc phân công nhiệm vụ, theo dõi tiến độ và kiểm soát chất lượng
+dự án theo quy trình Scrum tinh gọn.
 
 \subsubsection{Nghiên cứu so sánh và lựa chọn Game Engine}
-Game Engine là phần mềm chuyên dụng đóng vai trò lớp trung gian kết nối và quản lý sự tương tác giữa các thành phần trong một trò chơi điện tử, từ dựng hình đồ họa 2D/3D, mô phỏng vật lý, xử lý va chạm, âm thanh cho đến vòng lặp sự kiện và quản lý tài nguyên phần cứng. Nhờ sử dụng Game Engine, nhóm phát triển có thể tái sử dụng các hệ thống nền tảng sẵn có để tập trung vào logic chiến thuật, AI và kiến trúc mạng. Nhóm đã khảo sát và đối chiếu ba Game Engine phổ biến hiện nay:
+Game Engine là phần mềm chuyên dụng đóng vai trò lớp trung gian kết nối và quản lý sự tương tác
+giữa các thành phần trong một trò chơi điện tử, từ dựng hình đồ họa 2D/3D, mô phỏng vật lý, xử
+lý va chạm, âm thanh cho đến vòng lặp sự kiện và quản lý tài nguyên phần cứng. Nhờ sử dụng Game
+Engine, nhóm phát triển có thể tái sử dụng các hệ thống nền tảng sẵn có để tập trung vào logic
+chiến thuật, AI và kiến trúc mạng. Nhóm đã khảo sát và đối chiếu ba Game Engine phổ biến hiện
+nay:
 
 \subsubsubsection{Unity}
 \begin{center}
     \includegraphics[height=2.1cm]{Content/Nghiên cứu tổng quan/images/logo_unity.png}
 \end{center}
-Unity là một trong những nền tảng phát triển trò chơi phổ biến nhất hiện nay nhờ tính linh hoạt cao, dễ tiếp cận và khả năng xuất bản đa nền tảng như Windows, macOS, Linux, di động và trình duyệt web. Unity hỗ trợ phát triển tốt cả trò chơi 2D lẫn 3D với ngôn ngữ lập trình chính là C\#, tạo điều kiện thuận lợi cho việc thiết kế phần logic trò chơi hướng đối tượng tách biệt hoàn toàn khỏi đồ họa 3D.
+Unity là một trong những nền tảng phát triển trò chơi phổ biến nhất hiện nay nhờ tính linh hoạt
+cao, dễ tiếp cận và khả năng xuất bản đa nền tảng như Windows, macOS, Linux, di động và trình
+duyệt web. Unity hỗ trợ phát triển tốt cả trò chơi 2D lẫn 3D với ngôn ngữ lập trình chính là
+C\#, tạo điều kiện thuận lợi cho việc thiết kế phần logic trò chơi hướng đối tượng tách biệt
+hoàn toàn khỏi đồ họa 3D.
 
-Bên cạnh các hệ thống kết xuất hiện đại như Universal Render Pipeline (URP) và High Definition Render Pipeline (HDRP) giúp cân bằng chất lượng hình ảnh với hiệu năng trên phần cứng tầm trung, Unity còn sở hữu kho tài nguyên Asset Store phong phú và cộng đồng phát triển rất lớn. Đặc biệt đối với đề tài \textit{Convergence Chess}, Unity cung cấp sẵn gói chính chủ \textbf{Unity ML-Agents} \cite{mlagents} phục vụ huấn luyện học tăng cường song song nhiều bàn cờ và hệ sinh thái tích hợp mượt mà với \textbf{Photon Fusion 2} \cite{photon_fusion}.
+Bên cạnh các hệ thống kết xuất hiện đại như Universal Render Pipeline (URP) và High Definition
+Render Pipeline (HDRP) giúp cân bằng chất lượng hình ảnh với hiệu năng trên phần cứng tầm trung,
+Unity còn sở hữu kho tài nguyên Asset Store phong phú và cộng đồng phát triển rất lớn. Đặc biệt
+đối với đề tài \textit{Convergence Chess}, Unity cung cấp sẵn gói chính chủ \textbf{Unity
+ML-Agents} \cite{mlagents} phục vụ huấn luyện học tăng cường song song nhiều bàn cờ, đồng thời
+dùng chung ngôn ngữ C\# giúp tái sử dụng trực tiếp khối logic trò chơi lên Dedicated Server
+viết bằng \textbf{ASP.NET Core} \cite{aspnet_websockets}.
 
 \subsubsubsection{Unreal Engine}
 \begin{center}
     \includegraphics[height=2.7cm]{Content/Nghiên cứu tổng quan/images/logo_unreal.png}
 \end{center}
-Unreal Engine do Epic Games phát triển, nổi tiếng là một trong những công cụ mạnh mẽ hàng đầu cho trò chơi 3D chất lượng cao. Engine này hỗ trợ lập trình bằng C++ kết hợp hệ thống lập trình trực quan Blueprint, cho phép xây dựng từ các bản thử nghiệm nhanh đến các sản phẩm thương mại quy mô lớn.
+Unreal Engine do Epic Games phát triển, nổi tiếng là một trong những công cụ mạnh mẽ hàng đầu
+cho trò chơi 3D chất lượng cao. Engine này hỗ trợ lập trình bằng C++ kết hợp hệ thống lập trình
+trực quan Blueprint, cho phép xây dựng từ các bản thử nghiệm nhanh đến các sản phẩm thương mại
+quy mô lớn.
 
-Điểm mạnh vượt trội của Unreal Engine nằm ở khả năng kết xuất đồ họa chân thực với hệ thống ánh sáng toàn cục Lumen và xử lý hình học chi tiết cao Nanite. Tuy nhiên, bộ công cụ này đòi hỏi cấu hình máy phát triển cao, thời gian biên dịch dự án lớn và mức độ tích hợp trực tiếp cho các bài toán huấn luyện học tăng cường đa bàn đấu theo lượt nhẹ như cờ chiến thuật không thuận lợi bằng hệ sinh thái của Unity.
+Điểm mạnh vượt trội của Unreal Engine nằm ở khả năng kết xuất đồ họa chân thực với hệ thống ánh
+sáng toàn cục Lumen và xử lý hình học chi tiết cao Nanite. Tuy nhiên, bộ công cụ này đòi hỏi cấu
+hình máy phát triển cao, thời gian biên dịch dự án lớn và mức độ tích hợp trực tiếp cho các bài
+toán huấn luyện học tăng cường đa bàn đấu theo lượt nhẹ như cờ chiến thuật không thuận lợi bằng
+hệ sinh thái của Unity.
 
 \subsubsubsection{Godot}
 \begin{center}
     \includegraphics[height=2.1cm]{Content/Nghiên cứu tổng quan/images/logo_godot.png}
 \end{center}
-Godot là Game Engine mã nguồn mở hoàn toàn miễn phí, không ràng buộc phí bản quyền thương mại và cho phép tùy biến sâu mã nguồn khi cần thiết. Godot có dung lượng cài đặt rất nhẹ, kiến trúc tổ chức đối tượng theo cây phân cấp cảnh (Scene và Node) trực quan cùng ngôn ngữ GDScript có cú pháp tương tự Python (bên cạnh hỗ trợ C\# và C++).
+Godot là Game Engine mã nguồn mở hoàn toàn miễn phí, không ràng buộc phí bản quyền thương mại và
+cho phép tùy biến sâu mã nguồn khi cần thiết. Godot có dung lượng cài đặt rất nhẹ, kiến trúc tổ
+chức đối tượng theo cây phân cấp cảnh (Scene và Node) trực quan cùng ngôn ngữ GDScript có cú
+pháp tương tự Python (bên cạnh hỗ trợ C\# và C++).
 
-Mặc dù Godot rất phù hợp cho các trò chơi 2D, trò chơi độc lập gọn nhẹ và mục đích học tập, nhưng hệ sinh thái thư viện mạng trực tuyến sẵn sàng thương mại hóa (như Photon Cloud) và các công cụ huấn luyện học tăng cường chuẩn hóa cho 3D hiện vẫn còn hạn chế hơn so với Unity.
+Mặc dù Godot rất phù hợp cho các trò chơi 2D, trò chơi độc lập gọn nhẹ và mục đích học tập,
+nhưng hệ sinh thái chia sẻ lõi C\# với các dịch vụ mạng hiện đại và các công cụ huấn luyện học
+tăng cường chuẩn hóa cho 3D hiện vẫn còn hạn chế hơn so với Unity.
 
 \subsubsubsection{So sánh các Game Engine}
-Bảng \ref{tab:engine_compare} tổng hợp các tiêu chí so sánh giữa ba Game Engine nhằm làm rõ cơ sở lựa chọn cho đề tài.
+Bảng \ref{tab:engine_compare} tổng hợp các tiêu chí so sánh giữa ba Game Engine nhằm làm rõ cơ
+sở lựa chọn cho đề tài.
 
 \begin{table}[H]
     \centering
@@ -154,58 +230,100 @@ Bảng \ref{tab:engine_compare} tổng hợp các tiêu chí so sánh giữa ba 
         \hline
         \textbf{Tiêu chí} & \textbf{Unity} & \textbf{Unreal Engine} & \textbf{Godot} \\
         \hline
-        Ngôn ngữ & C\#: dễ học, phổ biến, tách lớp logic tốt & C++ / Blueprint: mạnh nhưng phức tạp hơn & GDScript (giống Python), C\#, C++ \\
+        Ngôn ngữ &
+            C\#: dễ học, phổ biến, tách lớp logic tốt &
+            C++ / Blueprint: mạnh nhưng phức tạp hơn &
+            GDScript (giống Python), C\#, C++ \\
         \hline
         Đồ họa & Tốt (URP, HDRP) & Rất cao (Nanite, Lumen) & Khá, gọn nhẹ \\
         \hline
         2D / 3D & Mạnh cả 2D và 3D & Mạnh về 3D cao cấp & Mạnh 2D, 3D ở mức cơ bản \\
         \hline
-        Hiệu năng & Tốt, ổn định trên máy tầm trung & Rất cao, đòi hỏi phần cứng mạnh & Nhẹ, đủ dùng cho game quy mô nhỏ \\
+        Hiệu năng &
+            Tốt, ổn định trên máy tầm trung &
+            Rất cao, đòi hỏi phần cứng mạnh &
+            Nhẹ, đủ dùng cho game quy mô nhỏ \\
         \hline
         Cộng đồng & Rất lớn & Lớn & Đang phát triển \\
         \hline
         Phần cứng & Trung bình (phù hợp bộ nhớ đồ họa 6 GB) & Cao & Thấp \\
         \hline
-        Mạng và AI & Mạnh (Photon Fusion, Unity ML-Agents) & Tích hợp mạng tốt; ít công cụ RL tích hợp sẵn & Mức cơ bản; ít thư viện thương mại sẵn có \\
+        Mạng và AI &
+            Mạnh (Unity ML-Agents; dễ chia sẻ mã C\# sang máy chủ ASP.NET Core và hỗ trợ tốt thư
+            viện mạng) &
+            Tích hợp mạng tốt; ít công cụ RL tích hợp sẵn &
+            Mức cơ bản; ít thư viện thương mại sẵn có \\
         \hline
-        Chi phí & Miễn phí gói cơ bản & Có phí bản quyền theo ngưỡng doanh thu & Miễn phí 100\% mã nguồn mở \\
+        Chi phí &
+            Miễn phí gói cơ bản &
+            Có phí bản quyền theo ngưỡng doanh thu &
+            Miễn phí 100\% mã nguồn mở \\
         \hline
-        Phù hợp & Indie, di động, PC tầm trung, nghiên cứu AI & Game AAA, đồ họa chân thực cao & Học tập, game 2D/3D gọn nhẹ \\
+        Phù hợp &
+            Indie, di động, PC tầm trung, nghiên cứu AI &
+            Game AAA, đồ họa chân thực cao &
+            Học tập, game 2D/3D gọn nhẹ \\
         \hline
     \end{tabularx}
 \end{table}
 
-\textbf{Kết luận:} Nhóm lựa chọn \textbf{Unity 6} \cite{unity6} vì đạt được sự cân bằng tốt nhất giữa năng suất lập trình C\#, hiệu năng ổn định trên cấu hình máy tính cá nhân tầm trung, đồng thời hệ sinh thái hỗ trợ Multiplayer và ML-Agents của Unity cũng phù hợp quy mô nhóm sinh viên.
+\textbf{Kết luận:} Nhóm lựa chọn \textbf{Unity 6} \cite{unity6} vì đạt được sự cân bằng tốt nhất
+giữa năng suất lập trình C\#, hiệu năng ổn định trên cấu hình máy tính cá nhân tầm trung, đồng
+thời hệ sinh thái hỗ trợ Multiplayer và ML-Agents của Unity cũng phù hợp quy mô nhóm sinh viên.
 
 \subsubsection{Nghiên cứu so sánh và lựa chọn công cụ thiết kế 3D phụ trợ}
-Bên cạnh Game Engine chính, quá trình phát triển trò chơi 3D đòi hỏi một công cụ thiết kế và xử lý tài nguyên 3D bên ngoài (tạo hình, chỉnh sửa lưới, gắn khung xương và xuất mô hình sang Unity). Một số công cụ sẽ được trình bày dưới đây.
+Bên cạnh Game Engine chính, quá trình phát triển trò chơi 3D đòi hỏi một công cụ thiết kế và xử
+lý tài nguyên 3D bên ngoài (tạo hình, chỉnh sửa lưới, gắn khung xương và xuất mô hình sang
+Unity). Một số công cụ sẽ được trình bày dưới đây.
 
 \subsubsubsection{Blender}
 \begin{center}
     \includegraphics[height=1.9cm]{Content/Nghiên cứu tổng quan/images/logo_blender.png}
 \end{center}
-Blender là bộ phần mềm đồ họa 3D mã nguồn mở hoàn toàn miễn phí, hỗ trợ trọn vẹn chu trình từ dựng hình (modeling), điêu khắc (sculpting), trải UV (UV unwrapping), gắn khung xương (rigging), tạo hoạt họa (animation) đến kết xuất hình ảnh. Dù có dung lượng gọn nhẹ hơn nhiều phần mềm thương mại cùng phân khúc, Blender vẫn cung cấp đầy đủ công cụ đạt chuẩn sản xuất game độc lập.
+Blender là bộ phần mềm đồ họa 3D mã nguồn mở hoàn toàn miễn phí, hỗ trợ trọn vẹn chu trình từ
+dựng hình (modeling), điêu khắc (sculpting), trải UV (UV unwrapping), gắn khung xương (rigging),
+tạo hoạt họa (animation) đến kết xuất hình ảnh. Dù có dung lượng gọn nhẹ hơn nhiều phần mềm
+thương mại cùng phân khúc, Blender vẫn cung cấp đầy đủ công cụ đạt chuẩn sản xuất game độc lập.
 
-Điểm mạnh nổi bật của Blender trong đề tài này là khả năng tự động hóa quy trình thông qua bộ công cụ lập trình Python tích hợp sẵn cùng kho tiện ích mở rộng (plugin) cộng đồng phong phú. Nhờ đó, nhóm có thể tận dụng trực tiếp bộ khung nhân vật chuẩn giải phẫu MPFB v2 \cite{mpfb2}, tự động trích xuất các thông số tinh chỉnh khuôn mặt (BlendShapes), bộ $14$ kiểu tóc 3D và xuất mô hình chuẩn hóa sang Unity 6 mà không phát sinh chi phí bản quyền.
+Điểm mạnh nổi bật của Blender trong đề tài này là khả năng tự động hóa quy trình thông qua bộ
+công cụ lập trình Python tích hợp sẵn cùng kho tiện ích mở rộng (plugin) cộng đồng phong phú.
+Nhờ đó, nhóm có thể tận dụng trực tiếp bộ khung nhân vật chuẩn giải phẫu MPFB v2 \cite{mpfb2},
+tự động trích xuất các thông số tinh chỉnh khuôn mặt (BlendShapes), bộ $14$ kiểu tóc 3D và xuất
+mô hình chuẩn hóa sang Unity 6 mà không phát sinh chi phí bản quyền.
 
 \subsubsubsection{Autodesk Maya}
 \begin{center}
     \includegraphics[height=2.5cm]{Content/Nghiên cứu tổng quan/images/logo_maya.jpg}
 \end{center}
-Autodesk Maya là phần mềm đồ họa 3D thương mại hàng đầu trong ngành công nghiệp điện ảnh và phát triển trò chơi quy mô lớn (AAA). Maya nổi bật với hệ thống gắn khung xương (rigging), điều khiển biến dạng và biên tập hoạt họa nhân vật chuyên sâu, cùng khả năng tùy biến quy trình sản xuất mạnh mẽ thông qua ngôn ngữ kịch bản MEL và Python cho các đội ngũ kỹ thuật đông người.
+Autodesk Maya là phần mềm đồ họa 3D thương mại hàng đầu trong ngành công nghiệp điện ảnh và phát
+triển trò chơi quy mô lớn (AAA). Maya nổi bật với hệ thống gắn khung xương (rigging), điều khiển
+biến dạng và biên tập hoạt họa nhân vật chuyên sâu, cùng khả năng tùy biến quy trình sản xuất
+mạnh mẽ thông qua ngôn ngữ kịch bản MEL và Python cho các đội ngũ kỹ thuật đông người.
 
-Tuy nhiên, Autodesk Maya là phần mềm thương mại có chi phí thuê bao hàng năm cao và yêu cầu tài nguyên máy trạm nặng hơn để vận hành trơn tru. Đối với một đồ án sinh viên định hướng thương mại hóa ở giai đoạn tiếp theo, việc phụ thuộc vào bản quyền phần mềm thương mại đắt đỏ và thiếu hệ sinh thái mã nguồn mở tương thích trực tiếp với bộ khung nhân vật MPFB v2 \cite{mpfb2} khiến Maya kém linh hoạt hơn so với Blender.
+Tuy nhiên, Autodesk Maya là phần mềm thương mại có chi phí thuê bao hàng năm cao và yêu cầu tài
+nguyên máy trạm nặng hơn để vận hành trơn tru. Đối với một đồ án sinh viên định hướng thương mại
+hóa ở giai đoạn tiếp theo, việc phụ thuộc vào bản quyền phần mềm thương mại đắt đỏ và thiếu hệ
+sinh thái mã nguồn mở tương thích trực tiếp với bộ khung nhân vật MPFB v2 \cite{mpfb2} khiến
+Maya kém linh hoạt hơn so với Blender.
 
 \subsubsubsection{Autodesk 3ds Max}
 \begin{center}
     \includegraphics[height=1.9cm]{Content/Nghiên cứu tổng quan/images/logo_3dsmax.png}
 \end{center}
-Autodesk 3ds Max là phần mềm thiết kế 3D thương mại lâu đời do Autodesk phát triển, được sử dụng rộng rãi trong dựng hình kiến trúc, đạo cụ, bối cảnh trò chơi và trực quan hóa sản phẩm. Điểm mạnh của 3ds Max nằm ở hệ thống chuỗi bộ biến đổi (modifier stack) trực quan cho phép chỉnh sửa mà không làm biến dạng lưới gốc, bộ công cụ dựng lưới đa giác nhanh và khả năng mở rộng thông qua MaxScript cùng Python.
+Autodesk 3ds Max là phần mềm thiết kế 3D thương mại lâu đời do Autodesk phát triển, được sử dụng
+rộng rãi trong dựng hình kiến trúc, đạo cụ, bối cảnh trò chơi và trực quan hóa sản phẩm. Điểm
+mạnh của 3ds Max nằm ở hệ thống chuỗi bộ biến đổi (modifier stack) trực quan cho phép chỉnh sửa
+mà không làm biến dạng lưới gốc, bộ công cụ dựng lưới đa giác nhanh và khả năng mở rộng thông
+qua MaxScript cùng Python.
 
-Dù rất hiệu quả cho dựng hình môi trường và vật thể tĩnh, 3ds Max chỉ hỗ trợ hệ điều hành Windows, có dung lượng cài đặt lớn và đòi hỏi chi phí bản quyền thương mại cao tương tự Maya. Do đó, công cụ này không phù hợp với tiêu chí gọn nhẹ, tiết kiệm chi phí bản quyền và tự động hóa trích xuất dữ liệu nhân vật 3D cho bài toán tùy biến khuôn mặt của đề tài.
+Dù rất hiệu quả cho dựng hình môi trường và vật thể tĩnh, 3ds Max chỉ hỗ trợ hệ điều hành
+Windows, có dung lượng cài đặt lớn và đòi hỏi chi phí bản quyền thương mại cao tương tự Maya. Do
+đó, công cụ này không phù hợp với tiêu chí gọn nhẹ, tiết kiệm chi phí bản quyền và tự động hóa
+trích xuất dữ liệu nhân vật 3D cho bài toán tùy biến khuôn mặt của đề tài.
 
 \subsubsubsection{So sánh các phần mềm thiết kế 3D}
-Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm thiết kế 3D trên nhằm làm rõ lý do lựa chọn công cụ phụ trợ cho dự án.
+Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm thiết kế 3D trên nhằm làm rõ lý
+do lựa chọn công cụ phụ trợ cho dự án.
 
 \begin{table}[H]
     \centering
@@ -213,24 +331,51 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
     \label{tab:3d_tools_compare}
     \begin{tabularx}{\textwidth}{|L{2.5cm}|Y|Y|Y|}
         \hline
-        \textbf{Tiêu chí} & \textbf{Blender} & \textbf{Autodesk Maya} & \textbf{Autodesk 3ds Max} \\
+        \textbf{Tiêu chí} &
+            \textbf{Blender} &
+            \textbf{Autodesk Maya} &
+            \textbf{Autodesk 3ds Max} \\
         \hline
-        Chi phí và bản quyền & Miễn phí 100\%, mã nguồn mở (phù hợp định hướng thương mại hóa không tốn phí phần mềm) & Thương mại trả phí thuê bao cao & Thương mại trả phí thuê bao cao \\
+        Chi phí và bản quyền &
+            Miễn phí 100\%, mã nguồn mở (phù hợp định hướng thương mại hóa không tốn phí phần
+            mềm) &
+            Thương mại trả phí thuê bao cao &
+            Thương mại trả phí thuê bao cao \\
         \hline
-        Yêu cầu phần cứng và dung lượng & Nhẹ, cài đặt nhanh, chạy mượt trên máy cá nhân tầm trung & Nặng hơn, tối ưu cho máy trạm chuyên dụng & Nặng, chỉ hỗ trợ hệ điều hành Windows \\
+        Yêu cầu phần cứng và dung lượng &
+            Nhẹ, cài đặt nhanh, chạy mượt trên máy cá nhân tầm trung &
+            Nặng hơn, tối ưu cho máy trạm chuyên dụng &
+            Nặng, chỉ hỗ trợ hệ điều hành Windows \\
         \hline
-        Tự động hóa và phần mở rộng & Tích hợp sẵn Python API; hệ sinh thái plugin mở (như MPFB v2 \cite{mpfb2}) rất mạnh & Hỗ trợ MEL/Python mạnh cho studio lớn & Hỗ trợ MaxScript/Python \\
+        Tự động hóa và phần mở rộng &
+            Tích hợp sẵn Python API; hệ sinh thái plugin mở (như MPFB v2 \cite{mpfb2}) rất mạnh
+            &
+            Hỗ trợ MEL/Python mạnh cho studio lớn &
+            Hỗ trợ MaxScript/Python \\
         \hline
-        Thế mạnh chính & Đa năng toàn diện, cộng đồng lớn, liên kết trực tiếp với quy trình xuất mô hình sang Unity & Chuẩn công nghiệp về gắn xương và hoạt họa nhân vật cho studio lớn & Mạnh về dựng hình kiến trúc, đạo cụ và bối cảnh \\
+        Thế mạnh chính &
+            Đa năng toàn diện, cộng đồng lớn, liên kết trực tiếp với quy trình xuất mô hình sang
+            Unity &
+            Chuẩn công nghiệp về gắn xương và hoạt họa nhân vật cho studio lớn &
+            Mạnh về dựng hình kiến trúc, đạo cụ và bối cảnh \\
         \hline
     \end{tabularx}
 \end{table}
 
-\textbf{Kết luận:} Nhóm lựa chọn \textbf{Blender} làm công cụ xử lý 3D phụ trợ nhờ tính miễn phí hoàn toàn (phù hợp định hướng thương mại hóa và quy mô nhóm sinh viên), nhẹ máy, hỗ trợ tự động hóa trích xuất dữ liệu hình thái qua Python và tương thích trực tiếp với bộ khung nhân vật MPFB v2 \cite{mpfb2}.
+\textbf{Kết luận:} Nhóm lựa chọn \textbf{Blender} làm công cụ xử lý 3D phụ trợ nhờ tính miễn phí
+hoàn toàn (phù hợp định hướng thương mại hóa và quy mô nhóm sinh viên), nhẹ máy, hỗ trợ tự động
+hóa trích xuất dữ liệu hình thái qua Python và tương thích trực tiếp với bộ khung nhân vật MPFB
+v2 \cite{mpfb2}.
 
 \subsection{Bài toán kiến trúc phần mềm và các hướng tiếp cận}
 \subsubsection{Bài toán đặt ra và các cách triển khai phổ biến trong cộng đồng Unity}
-Đối với một trò chơi chiến thuật 3D trên Unity tích hợp đồng thời đấu trực tuyến và huấn luyện AI, bài toán kiến trúc cốt lõi là bảo đảm cùng một bộ luật chơi duy nhất có thể vận hành chính xác ở cả hai môi trường trái ngược: chế độ chơi thực tế (có hoạt họa, hiệu ứng 3D, tương tác người dùng và đồng bộ mạng) và chế độ huấn luyện AI (cần chạy song song hàng chục bàn đấu không đồ họa ở tốc độ cao). Trong thực tế phát triển game trên Unity, các dự án thường giải bài toán này theo ba hướng phổ biến dưới đây; Bảng \ref{tab:arch_approaches} đối chiếu ba hướng đó với giải pháp tách logic mà nhóm lựa chọn:
+Đối với một trò chơi chiến thuật 3D trên Unity tích hợp đồng thời đấu trực tuyến và huấn luyện
+AI, bài toán kiến trúc cốt lõi là bảo đảm cùng một bộ luật chơi duy nhất có thể vận hành chính
+xác ở cả hai môi trường trái ngược: chế độ chơi thực tế (có hoạt họa, hiệu ứng 3D, tương tác
+người dùng và đồng bộ mạng) và chế độ huấn luyện AI (cần chạy song song hàng chục bàn đấu không
+đồ họa ở tốc độ cao). Trong thực tế phát triển game trên Unity, các dự án thường giải bài toán
+này theo ba hướng phổ biến dưới đây; Bảng \ref{tab:arch_approaches} đối chiếu ba hướng đó với
+giải pháp tách logic mà nhóm lựa chọn:
 
 \begin{table}[H]
     \centering
@@ -238,59 +383,178 @@ Bảng \ref{tab:3d_tools_compare} đối chiếu trực tiếp ba phần mềm t
     \label{tab:arch_approaches}
     \begin{tabularx}{\textwidth}{|L{3.1cm}|Y|Y|L{2.8cm}|}
         \hline
-        \textbf{Hướng triển khai phổ biến} & \textbf{Ưu điểm chính} & \textbf{Nhược điểm khi áp vào dự án} & \textbf{Đánh giá} \\
+        \textbf{Hướng triển khai phổ biến} &
+            \textbf{Ưu điểm chính} &
+            \textbf{Nhược điểm khi áp vào dự án} &
+            \textbf{Đánh giá} \\
         \hline
-        Gắn trực tiếp luật chơi vào các đối tượng 3D trên màn chơi & Dựng bản thử nghiệm rất nhanh, tận dụng trực tiếp thao tác kéo thả của Unity. & Trạng thái bàn cờ bị phân tán vào từng quân cờ 3D; không thể chạy mô phỏng không đồ họa để huấn luyện AI; dễ lệch giữa hình ảnh và luật. & Không phù hợp. \\
+        Gắn trực tiếp luật chơi vào các đối tượng 3D trên màn chơi &
+            Dựng bản thử nghiệm rất nhanh, tận dụng trực tiếp thao tác kéo thả của Unity. &
+            Trạng thái bàn cờ bị phân tán vào từng quân cờ 3D; không thể chạy mô phỏng không đồ
+            họa để huấn luyện AI; dễ lệch giữa hình ảnh và luật. &
+            Không phù hợp. \\
         \hline
-        Dùng đối tượng quản lý toàn cục (Singleton) & Các thành phần truy cập nhanh trạng thái trận đấu, dễ cài đặt cho chế độ chơi đơn. & Xung đột dữ liệu dùng chung khi chạy song song nhiều bàn đấu trong cùng một màn chơi huấn luyện AI. & Không phù hợp cho huấn luyện song song. \\
+        Dùng đối tượng quản lý toàn cục (Singleton) &
+            Các thành phần truy cập nhanh trạng thái trận đấu, dễ cài đặt cho chế độ chơi đơn. &
+            Xung đột dữ liệu dùng chung khi chạy song song nhiều bàn đấu trong cùng một màn chơi
+            huấn luyện AI. &
+            Không phù hợp cho huấn luyện song song. \\
         \hline
-        Kiến trúc hướng dữ liệu hiệu năng cao (Unity DOTS/ECS) & Tốc độ mô phỏng cực lớn với hàng nghìn thực thể đồng thời. & Độ phức tạp triển khai cao, khó kết nối trực tiếp với hệ thống giao diện, hoạt họa truyền thống và các gói AI/mạng sẵn có trong khung thời gian đồ án. & Vượt nhu cầu quy mô dự án. \\
+        Kiến trúc hướng dữ liệu hiệu năng cao (Unity DOTS/ECS) &
+            Tốc độ mô phỏng cực lớn với hàng nghìn thực thể đồng thời. &
+            Độ phức tạp triển khai cao, khó kết nối trực tiếp với hệ thống giao diện, hoạt họa
+            truyền thống và các gói AI/mạng sẵn có trong khung thời gian đồ án. &
+            Vượt nhu cầu quy mô dự án. \\
         \hline
-        \textbf{Logic tách rời đồ họa kết hợp cô lập theo từng bàn đấu} & Một nguồn luật duy nhất cho mọi chế độ; tắt hoàn toàn đồ họa khi huấn luyện AI; chạy song song nhiều bàn không xung đột. & Tăng khối lượng thiết kế ban đầu do phải xây dựng cổng giao tiếp nước đi và hàng đợi diễn hoạt tách riêng. & \textbf{Lựa chọn của nhóm}. \\
+        \textbf{Logic tách rời đồ họa kết hợp cô lập theo từng bàn đấu} &
+            Một nguồn luật duy nhất cho mọi chế độ; tắt hoàn toàn đồ họa khi huấn luyện AI; chạy
+            song song nhiều bàn không xung đột. &
+            Tăng khối lượng thiết kế ban đầu do phải xây dựng cổng giao tiếp nước đi và hàng đợi
+            diễn hoạt tách riêng. &
+            \textbf{Lựa chọn của nhóm}. \\
         \hline
     \end{tabularx}
 \end{table}
 
 \subsubsection{Kiến trúc và các mẫu thiết kế nhóm lựa chọn}
-Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc Hexagonal (Ports and Adapters) (đặt khối logic cốt lõi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
+Từ phân tích đánh đổi ở Bảng \ref{tab:arch_approaches}, nhóm chọn kiến trúc Hexagonal (Ports and
+Adapters) (đặt khối logic cốt lõi ở trung tâm, tách biệt hoàn toàn khỏi đồ họa) kết hợp cô lập
+tài nguyên theo từng bàn đấu, vận dụng năm nguyên lý thiết kế bổ trợ nhau:
 \begin{itemize}
-    \item \textbf{Tách biệt phần xử lý logic qua hai cổng giao tiếp chuẩn:} Toàn bộ thực thể bàn cờ và các quy tắc được đặt trong phần logic độc lập với đồ họa 3D. Mọi tương tác ra vào ván đấu đều đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, mạng trực tuyến hoặc AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị.
-    \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian quản lý riêng và được khởi tạo, cấu hình linh hoạt theo từng chế độ chơi.
-    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo một định dạng lệnh thống nhất. Sau khi logic cốt lõi xử lý xong, hệ thống phát ra một chuỗi sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ theo dõi huấn luyện AI vẫn lắng nghe độc lập.
-    \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý tách bạch các trạng thái hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị tiêu diệt,...), giúp logic điều khiển hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân mới.
-    \item \textbf{Mẫu thiết kế Factory Method và Decorator trong tầng mạng:} Áp dụng cho hệ thống Multiplayer để tự động phân tuyến gói tin nhị phân theo mã định danh và bổ sung tính năng gửi nước đi lên mạng mà không cần sửa đổi bộ điều khiển chuột cục bộ.
+    \item \textbf{Tách biệt phần xử lý logic qua hai cổng giao tiếp chuẩn:} Toàn bộ thực thể bàn
+        cờ và các quy tắc được đặt trong phần logic độc lập với đồ họa 3D. Mọi tương tác ra vào
+        ván đấu đều đi qua hai cổng thống nhất: cổng tiếp nhận nước đi (từ người chơi, mạng trực
+        tuyến hoặc AI) và cổng phát sự kiện diễn biến ván đấu cho phần hiển thị.
+    \item \textbf{Cô lập tài nguyên theo từng bàn đấu:} Thay vì dùng biến dùng chung toàn cục dễ
+        gây xung đột dữ liệu khi mô phỏng nhiều ván cùng lúc, mỗi bàn đấu sở hữu một không gian
+        quản lý riêng và được khởi tạo, cấu hình linh hoạt theo từng chế độ chơi.
+    \item \textbf{Chuẩn hóa lệnh hành động và gom nhóm sự kiện:} Mọi nước đi được đóng gói theo
+        một định dạng lệnh thống nhất. Sau khi logic cốt lõi xử lý xong, hệ thống phát ra một
+        chuỗi sự kiện theo đúng trình tự xảy ra để tầng hiển thị diễn hoạt tuần tự, trong khi bộ
+        theo dõi huấn luyện AI vẫn lắng nghe độc lập.
+    \item \textbf{Máy trạng thái hữu hạn cho hoạt họa quân cờ:} Quản lý tách bạch các trạng thái
+        hoạt họa của từng quân cờ 3D (đứng chờ, di chuyển, tấn công, bị tiêu diệt,...), giúp
+        logic điều khiển hoạt họa gọn gàng và dễ mở rộng thêm mẫu quân mới.
+    \item \textbf{Tái sử dụng lõi logic và hàng đợi tuần tự trên máy chủ trực tuyến:} Toàn bộ
+        khối logic trò chơi C\# thuần được dùng lại trực tiếp trên Dedicated Server. Mỗi
+        phòng đấu xử lý các yêu cầu từ người chơi qua một hàng đợi tuần tự kết hợp bộ định tuyến
+        bản tin JSON, giúp loại bỏ xung đột khi hai bên thao tác đồng thời và bảo đảm kết quả
+        bàn cờ hoàn toàn thống nhất.
 \end{itemize}
 
-\subsection{Cơ sở lý thuyết và đánh giá giải pháp Networking}
-\subsubsection{So sánh các giải pháp Networking cho Unity}
-Trong giai đoạn phác thảo đề cương ban đầu, nhóm từng cân nhắc Unity Netcode for GameObjects (NGO). Tuy nhiên, khi đi vào phân tích kiến trúc cụ thể của \textit{Convergence Chess} (logic trò chơi tách rời \texttt{GameObject}, lối chơi theo lượt cần độ tin cậy tuyệt đối và không muốn phụ thuộc vào hạ tầng cấu hình Relay/Lobby phức tạp), nhóm đã khảo sát và so sánh ba giải pháp phổ biến trong hệ sinh thái Unity như Bảng \ref{tab:net_solutions}.
+\subsection{Cơ sở lý thuyết và đánh giá giải pháp mạng trực tuyến}
+\subsubsection{So sánh các giải pháp mạng cho trò chơi chiến thuật theo lượt}
+Trong quá trình khảo sát, nhóm đã xem xét bốn hướng tiếp cận chính để triển khai chế độ đối
+kháng trực tuyến cho \textit{Convergence Chess}: ba thư viện mạng phổ biến trong hệ sinh thái
+Unity (Unity Netcode for GameObjects -- NGO, Mirror Networking và Photon Fusion 2
+\cite{photon_fusion}) và hướng tự xây dựng Dedicated Server bằng ASP.NET Core giao tiếp qua
+giao thức WebSockets chuẩn \cite{aspnet_websockets, rfc6455}, triển khai trên nền tảng Render
+\cite{render}. Bảng \ref{tab:net_solutions} đối chiếu bốn phương án theo hệ sinh thái hạ tầng
+và mức độ phù hợp khi triển khai Dedicated Server cho trò chơi cờ theo lượt.
 
 \begin{table}[H]
     \centering
-    \caption{So sánh các giải pháp Networking cho game chiến thuật theo lượt trên Unity}
+    \footnotesize
+    \caption{So sánh các giải pháp mạng trực tuyến cho game chiến thuật theo lượt trên Unity}
     \label{tab:net_solutions}
-    \begin{tabularx}{\textwidth}{|L{2.5cm}|Y|Y|Y|}
+    \begin{tabularx}{\textwidth}{|L{2.2cm}|Y|Y|Y|Y|}
         \hline
-        \textbf{Tiêu chí} & \textbf{Unity NGO} & \textbf{Mirror Networking} & \textbf{Photon Fusion 2} \\
+        \textbf{Tiêu chí} &
+            \textbf{Unity NGO} &
+            \textbf{Mirror Networking} &
+            \textbf{Photon Fusion 2} &
+            \textbf{Dedicated Server (ASP.NET Core + WebSockets)} \\
         \hline
-        Hạ tầng kết nối & Cần tích hợp thêm Unity Lobby và Unity Relay để vượt NAT & Tự quản lý máy chủ hoặc dùng Transport trung gian (KCP/Telepathy) & Tích hợp sẵn Photon Cloud toàn cầu, chọn Region trực tiếp, không cần dựng server riêng \\
+        Hệ sinh thái và hạ tầng &
+            Thư viện chính chủ Unity, đi kèm hệ sinh thái dịch vụ UGS (sảnh chờ, máy chủ
+            chuyển tiếp vượt NAT/tường lửa, triển khai máy chủ); tiện khởi đầu nhưng phụ thuộc
+            nền tảng và hạn mức dịch vụ của Unity &
+            Mã nguồn mở cộng đồng, tự chủ hoàn toàn và linh hoạt thay đổi tầng truyền tải
+            (UDP, TCP, WebSockets); phải tự thuê máy chủ và tự xây dựng hạ tầng sảnh chờ, vượt
+            NAT/tường lửa &
+            Có sẵn cụm máy chủ đám mây toàn cầu giúp dựng nhanh chế độ chia sẻ phòng; gói miễn
+            phí giới hạn $20$ người dùng đồng thời &
+            Độc lập với Unity; cấu hình triển khai nhóm chọn dùng Docker trên Render (hoặc bất
+            kỳ nền tảng đám mây nào), tự chủ hoàn toàn \\
         \hline
-        Mức độ phụ thuộc GameObject & Mạnh (yêu cầu gắn \texttt{NetworkObject} và \texttt{NetworkBehaviour}) & Mạnh (yêu cầu \texttt{NetworkIdentity} trên các đối tượng đồng bộ) & Hỗ trợ cả \texttt{NetworkObject} lẫn truyền luồng byte thuần qua \texttt{SendReliableDataToPlayer} \\
-        \hline
-        Phù hợp với Core tách đồ họa & Khó tách rời nếu dùng đồng bộ đối tượng & Cần tự xây lớp cầu nối & Rất cao nhờ cơ chế \texttt{ReliableData} gửi trực tiếp struct/byte payload \\
-        \hline
-        Chi phí giai đoạn phát triển & Miễn phí theo hạn mức Unity Gaming Services & Mã nguồn mở miễn phí (tự tốn chi phí thuê VPS/Server) & Miễn phí gói phát triển lên đến 20 CCU trên Photon Cloud \\
+        Triển khai Dedicated Server &
+            Hỗ trợ cả mô hình Host-Client lẫn Dedicated Server, nhưng bản Dedicated Server
+            phải đóng gói cả Unity không giao diện chạy theo vòng lặp cảnh, nặng tài nguyên
+            cho game theo lượt &
+            Hỗ trợ cả mô hình Host-Client lẫn Dedicated Server; tương tự NGO, vẫn phải đóng
+            gói bản chạy Unity không giao diện thay vì chạy trực tiếp lõi C\# thuần &
+            Hỗ trợ cả chế độ chia sẻ phòng (máy khách tự chạy luật, khó chống gian lận) lẫn
+            Dedicated Server; ở chế độ Dedicated Server vẫn cần bản chạy Unity không
+            giao diện &
+            Không cần bản chạy Unity không giao diện; nạp trực tiếp khối logic C\# thuần, chỉ
+            xử lý theo sự kiện khi có nước đi, gọn nhẹ và giữ toàn quyền kiểm định luật chơi \\
         \hline
     \end{tabularx}
 \end{table}
 
-\textbf{Kết luận lựa chọn giai đoạn 1:} Nhóm quyết định chuyển từ Unity NGO sang \textbf{Photon Fusion 2} \cite{photon_fusion} (chạy thống nhất ở mô hình \texttt{GameMode.Shared} trên Photon Cloud, trong đó máy chủ phòng là Shared Mode Master Client) và đặc biệt chọn cơ chế truyền luồng dữ liệu tin cậy \textbf{Fusion Reliable Data Stream} thay cho đồng bộ trạng thái quân cờ bằng \texttt{Fusion Network Object}. Lựa chọn này giải quyết đồng thời hai yêu cầu sống còn: (i) cho phép triển khai nhanh chế độ PvP Online đa khu vực mà không phải vận hành máy chủ riêng ở giai đoạn DACN; và (ii) bảo toàn kiến trúc Decoupled Core vì các quân cờ trên bàn không bị biến thành \texttt{NetworkObject}. Số liệu đo đạc thực nghiệm so sánh trực tiếp giữa \texttt{Fusion Network Object} và \texttt{Fusion Reliable Data} sẽ được trình bày chi tiết tại Chương 5 và Chương 6.
+\textbf{Lộ trình khảo sát và quyết định lựa chọn kiến trúc:} Ở giai đoạn đầu, nhóm chưa muốn đi
+ngay theo hướng Dedicated Server để tránh tốn nhiều công sức dựng và vận hành hạ tầng. Thay vào
+đó, nhóm làm thử nghiệm trên \textbf{Photon Fusion 2} \cite{photon_fusion} ở chế độ chia sẻ
+phòng với hai cơ chế: đồng bộ đối tượng mạng (\textit{Network Objects}, thường dùng cho các đối
+tượng cập nhật liên tục trong cảnh game) và luồng dữ liệu tin cậy (\textit{Reliable Data}, vốn
+thiết kế để truyền khối dữ liệu lớn một lần thay vì cập nhật liên tục, nên độ trễ cao hơn). Kết
+quả đo sơ bộ $10$ lượt cho thấy mỗi cách đều có đánh đổi rõ rệt: \textit{Network Objects} cho
+độ trễ khá ổn định ($194.60$ mili-giây, độ biến thiên trễ jitter $5.89$ mili-giây, tổng
+$320$ byte) nhưng vẫn vượt ngưỡng dưới $150$ mili-giây của NFR-03; còn \textit{Reliable Data}
+rất nhẹ ($70$ byte) nhưng lại trễ và biến động quá lớn ($728.80$ mili-giây, độ biến thiên trễ
+$271.11$ mili-giây). Cộng thêm những giới hạn sẵn có của chế độ chia sẻ phòng như khó chống
+gian lận hay thiếu cơ chế kết nối lại hoàn chỉnh, hướng này không đủ đáp ứng yêu cầu thực tế.
+
+Khi buộc phải chuyển sang Dedicated Server để có một bên thứ ba trung lập kiểm định mọi nước đi
+và trạng thái trận đấu, vấn đề cốt lõi là chọn cách dựng máy chủ nào gọn nhất cho một trò chơi
+cờ theo lượt. Nếu dùng NGO, Mirror hay chế độ Dedicated Server của Photon, máy chủ thực tế vẫn
+là một bản game Unity bị tắt đồ họa và âm thanh, nhưng vẫn chạy vòng lặp khung hình và quản lý
+cảnh của bộ máy trò chơi. Cách làm này rất cần cho game hành động 3D có vật lý trên máy chủ,
+nhưng lại thừa thãi với một trò chơi cờ theo lượt vốn đã tách sạch phần luật chơi ra khỏi
+Unity; đồng thời việc quản lý nhiều phòng đấu cùng lúc và triển khai trên hạ tầng web chuẩn sẽ
+nặng nề hơn đáng kể.
+
+Ngược lại, vì toàn bộ luật chơi đã được viết bằng C\# thuần độc lập với Unity, nhóm tận dụng
+lợi thế này để xây dựng \textbf{một Dedicated Server nhỏ gọn bằng ASP.NET Core (.NET 10)}
+\cite{aspnet_websockets} giao tiếp qua \textbf{WebSockets} \cite{rfc6455} và đóng gói bằng
+Docker trên \textbf{Render} \cite{render}. Tầng máy chủ trận đấu này chỉ tập trung vào điều
+phối phòng và thẩm định luật chơi, tách biệt với các dịch vụ tài khoản, cơ sở dữ liệu và lưu
+trữ trên \textbf{Supabase} \cite{supabase}. Nhờ dùng lại trực tiếp lõi C\# thuần, nhóm giảm
+đáng kể khối lượng cài đặt phía máy chủ, tránh trùng lặp logic với máy khách, đồng thời bảo đảm
+vai trò bên thứ ba trung lập chống gian lận. Trong bài đo thăm dò kết nối bước đầu ($n = 10$ gói tin ping) tại cụm máy chủ triển
+khai trên Render khi đã sẵn sàng hoạt động, giải pháp này đạt độ trễ khứ hồi trung bình $75.80\text{ ms}$ (nằm trong vùng mục tiêu
+dưới $150\text{ ms}$ của NFR-03; lưu ý kết quả mang tính thăm dò sơ bộ và độ trễ thực tế còn phụ thuộc vị trí địa lý của vùng đặt máy chủ). Phần
+đánh đổi là nhóm phải tự cài đặt quản lý phiên, kiểm tra mất kết nối và khôi phục ván đấu. Chi
+tiết thiết kế và bảng đối chiếu ba cấu hình đo thực nghiệm sẽ được trình bày ở Chương 5 và
+Chương 6.
+
+\subsubsection{Tách bạch dịch vụ tài khoản và cơ sở dữ liệu bằng Supabase}
+Bên cạnh tầng máy chủ trận đấu xử lý giao tiếp thời gian thực qua WebSockets, hệ thống trực
+tuyến còn cần các chức năng lưu trữ dữ liệu lâu dài gồm đăng nhập tài khoản, quản lý hồ sơ, lưu
+trữ ảnh đại diện, điểm xếp hạng Elo và lịch sử kết quả trận đấu. Thay vì tự xây dựng quy trình
+xác thực từ đầu và tự vận hành thêm máy chủ cơ sở dữ liệu riêng, nhóm tách riêng mảng này sang
+nền tảng \textbf{Supabase} \cite{supabase}.
+
+Cách tách biệt hai tầng mang lại ba lợi ích thiết thực. Thứ nhất, việc tận dụng sẵn dịch vụ xác
+thực theo chuẩn OAuth 2.0/JWT giúp giảm đáng kể rủi ro bảo mật so với tự cài đặt đăng nhập. Thứ
+hai, Supabase gom sẵn cơ sở dữ liệu quan hệ PostgreSQL, xác thực và kho lưu trữ tệp tin trên
+cùng một nền tảng với mức miễn phí phù hợp giai đoạn thử nghiệm và dễ nâng cấp khi mở rộng quy
+mô, giúp giảm công sức bảo trì hạ tầng cơ sở dữ liệu. Thứ ba, việc tách rời giữ cho Dedicated
+Server trên Render gọn nhẹ, tập trung hoàn toàn vào điều phối phòng đấu và kiểm định luật chơi;
+máy khách đăng nhập qua Supabase để nhận mã JWT gửi kèm khi kết nối trận đấu, còn Dedicated
+Server xác thực mã này và chịu trách nhiệm ghi nhận kết quả, điểm Elo sau khi ván đấu kết thúc.
 
 \subsection{Cơ sở lý thuyết và khảo sát các hướng tiếp cận trí tuệ nhân tạo}
-Mặc dù bàn cờ $6 \times 6$ của \textit{Convergence Chess} nhỏ hơn bàn cờ vua $8 \times 8$, độ phức tạp rẽ nhánh lại rất lớn do sự kết hợp của 9 kỹ năng nội tại trên mỗi quân cờ, điểm hành động AP (chi phí tiêu hao thay đổi theo khoảng cách di chuyển), cơ chế hợp thể (ghép hai quân thành một quân mới mạnh hơn) và chuỗi đòn bồi Surge (tấn công liên tiếp trong cùng một lượt).
+Mặc dù bàn cờ $6 \times 6$ của \textit{Convergence Chess} nhỏ hơn bàn cờ vua $8 \times 8$, độ
+phức tạp rẽ nhánh lại rất lớn do sự kết hợp của 9 kỹ năng nội tại trên mỗi quân cờ, điểm hành
+động AP (chi phí tiêu hao thay đổi theo khoảng cách di chuyển), cơ chế hợp thể (ghép hai quân
+thành một quân mới mạnh hơn) và chuỗi đòn bồi Surge (tấn công liên tiếp trong cùng một lượt).
 
 \subsubsection{Khảo sát các cách giải bài toán AI cờ chiến thuật hiện nay}
-Trong cộng đồng nghiên cứu và phát triển game chiến thuật, bài toán xây dựng tác nhân AI thường được giải quyết theo vài hướng tiếp cận phổ biến. Bảng \ref{tab:ai_approaches_compare} đối chiếu các hướng này nhằm làm rõ cơ sở cho thiết kế hai dòng tác nhân \textbf{Hybrid Bot} và \textbf{LLM Bot} của nhóm.
+Trong cộng đồng nghiên cứu và phát triển game chiến thuật, bài toán xây dựng tác nhân AI thường
+được giải quyết theo vài hướng tiếp cận phổ biến. Bảng \ref{tab:ai_approaches_compare} đối chiếu
+các hướng này nhằm làm rõ cơ sở cho thiết kế hai dòng tác nhân \textbf{Hybrid Bot} và
+\textbf{LLM Bot} của nhóm.
 
 \begin{table}[H]
     \centering
@@ -298,72 +562,184 @@ Trong cộng đồng nghiên cứu và phát triển game chiến thuật, bài 
     \label{tab:ai_approaches_compare}
     \begin{tabularx}{\textwidth}{|L{2.8cm}|Y|Y|L{2.8cm}|}
         \hline
-        \textbf{Hướng tiếp cận} & \textbf{Cách triển khai phổ biến} & \textbf{Ưu và nhược điểm chính} & \textbf{Đánh giá cho dự án} \\
+        \textbf{Hướng tiếp cận} &
+            \textbf{Cách triển khai phổ biến} &
+            \textbf{Ưu và nhược điểm chính} &
+            \textbf{Đánh giá cho dự án} \\
         \hline
-        Tìm kiếm cây cổ điển + hàm đánh giá viết tay & Dùng Minimax Alpha-Beta với bảng điểm cố định (kiểu máy cờ truyền thống). & Rất nhanh, dễ kiểm soát; nhưng phụ thuộc lớn vào hàm đánh giá viết tay, khó tự phát hiện chiến thuật phức tạp. & Dùng làm nền tảng tìm kiếm và đối thủ chuẩn. \\
+        Tìm kiếm cây cổ điển + hàm đánh giá viết tay &
+            Dùng Minimax Alpha-Beta với bảng điểm cố định (kiểu máy cờ truyền thống). &
+            Rất nhanh, dễ kiểm soát; nhưng phụ thuộc lớn vào hàm đánh giá viết tay, khó tự phát
+            hiện chiến thuật phức tạp. &
+            Dùng làm nền tảng tìm kiếm và đối thủ chuẩn. \\
         \hline
-        Học tăng cường thuần túy (mạng tự quyết định nước đi) & Huấn luyện mạng chính sách chọn nước đi trực tiếp bằng cách cho tác nhân AI tự đấu với nhau. & Phản hồi rất nhanh (vài chục mili-giây); nhưng tầm nhìn chỉ $1$ nước, dễ bỏ sót chuỗi ăn quân Surge nhiều bước. & Dùng làm mốc đối chứng truyền thống và làm thành phần gợi ý nước đi cho Hybrid Bot. \\
+        Học tăng cường thuần túy (mạng tự quyết định nước đi) &
+            Huấn luyện mạng chính sách chọn nước đi trực tiếp bằng cách cho tác nhân AI tự đấu
+            với nhau. &
+            Phản hồi rất nhanh (vài chục mili-giây); nhưng tầm nhìn chỉ $1$ nước, dễ bỏ sót
+            chuỗi ăn quân Surge nhiều bước. &
+            Dùng làm mốc đối chứng truyền thống và làm thành phần gợi ý nước đi cho Hybrid Bot.
+            \\
         \hline
-        MCTS kết hợp mạng nơ-ron sâu lớn & Phong cách AlphaZero dùng mạng tích chập sâu chấm từng nút. & Sức mạnh đỉnh cao ở cờ vua chuẩn; nhưng chi phí huấn luyện và suy luận nặng, vượt quá phần cứng máy cá nhân. & Không khả thi với giới hạn phần cứng đồ án. \\
+        MCTS kết hợp mạng nơ-ron sâu lớn &
+            Phong cách AlphaZero dùng mạng tích chập sâu chấm từng nút. &
+            Sức mạnh đỉnh cao ở cờ vua chuẩn; nhưng chi phí huấn luyện và suy luận nặng, vượt
+            quá phần cứng máy cá nhân. &
+            Không khả thi với giới hạn phần cứng đồ án. \\
         \hline
-        Gọi trực tiếp LLM chọn nước đi mỗi lượt & Đưa trạng thái bàn cờ thành văn bản hỏi Mô hình Ngôn ngữ Lớn qua API. & Có thể giải thích tự nhiên; nhưng độ trễ lớn (nhiều giây/nước), tốn chi phí gọi API liên tục và dễ chọn nước phạm luật. & Không dùng trực tiếp trong trận đấu. \\
+        Gọi trực tiếp LLM chọn nước đi mỗi lượt &
+            Đưa trạng thái bàn cờ thành văn bản hỏi Mô hình Ngôn ngữ Lớn qua API. &
+            Có thể giải thích tự nhiên; nhưng độ trễ lớn (nhiều giây/nước), tốn chi phí gọi API
+            liên tục và dễ chọn nước phạm luật. &
+            Không dùng trực tiếp trong trận đấu. \\
         \hline
-        Tìm kiếm lai mạng đánh giá nhẹ & Kết hợp Minimax với mạng chính sách và mạng đánh giá nhẹ (kiểu Stockfish NNUE \cite{nnue}). & Cân bằng tốt giữa chiều sâu tính toán, tốc độ thời gian thực và khả năng học thế trận; nhưng cần huấn luyện tự đấu và khó đọc ra lý do chấm điểm bên trong mạng nơ-ron. & \textbf{Lựa chọn cho Hybrid Bot}. \\
+        Tìm kiếm lai mạng đánh giá nhẹ &
+            Kết hợp Minimax với mạng chính sách và mạng đánh giá nhẹ (kiểu Stockfish NNUE
+            \cite{nnue, nnue_stockfish}). &
+            Cân bằng tốt giữa chiều sâu tính toán, tốc độ thời gian thực và khả năng học thế
+            trận; nhưng cần huấn luyện tự đấu và khó đọc ra lý do chấm điểm bên trong mạng
+            nơ-ron. &
+            \textbf{Lựa chọn cho Hybrid Bot}. \\
         \hline
-        Tiến hóa hàm đánh giá bằng LLM trước khi đóng gói & Dùng LLM trong giai đoạn phát triển để sinh, chọn lọc và biên dịch sẵn các luật đánh giá (kiểu FunSearch \cite{funsearch}). & Chiến thuật tường minh, không tốn độ trễ và chi phí API lúc thi đấu; nhưng cần quy trình sàng lọc trước khi biên dịch và khó diễn đạt thành luật ngắn gọn các thế cờ có tương tác phức tạp như mạng nơ-ron. & \textbf{Lựa chọn cho LLM Bot}. \\
+        Tiến hóa hàm đánh giá bằng LLM trước khi đóng gói &
+            Dùng LLM trong giai đoạn phát triển để sinh, chọn lọc và biên dịch sẵn các luật đánh
+            giá (kiểu FunSearch \cite{funsearch}). &
+            Chiến thuật tường minh, không tốn độ trễ và chi phí API lúc thi đấu; nhưng cần quy
+            trình sàng lọc trước khi biên dịch và khó diễn đạt thành luật ngắn gọn các thế cờ có
+            tương tác phức tạp như mạng nơ-ron. &
+            \textbf{Lựa chọn cho LLM Bot}. \\
         \hline
     \end{tabularx}
 \end{table}
 
-Nhóm dùng hướng thứ hai (mạng tự quyết định nước đi) và Minimax thuần làm các mốc đối chứng truyền thống ở Chương 6, nhằm kiểm chứng bằng số liệu xem việc kết hợp tìm kiếm với mạng đánh giá, hoặc việc dùng LLM để viết luật, có thực sự mang lại lợi ích so với cách làm quen thuộc hay không.
+Nhóm dùng hướng thứ hai (mạng tự quyết định nước đi) và Minimax thuần làm các mốc đối chứng
+truyền thống ở Chương 6, nhằm kiểm chứng bằng số liệu xem việc kết hợp tìm kiếm với mạng đánh
+giá, hoặc việc dùng LLM để viết luật, có thực sự mang lại lợi ích so với cách làm quen thuộc hay
+không.
 
-Từ phân tích trên, để xây dựng hai dòng tác nhân chính là \textbf{Hybrid Bot} và \textbf{LLM Bot}, nhóm ứng dụng bốn nền tảng lý thuyết bổ trợ cho nhau.
+Từ phân tích trên, để xây dựng hai dòng tác nhân chính là \textbf{Hybrid Bot} và \textbf{LLM
+Bot}, nhóm ứng dụng bốn nền tảng lý thuyết bổ trợ cho nhau.
 
 \subsubsection{Tìm kiếm cây trò chơi Minimax với cắt tỉa Alpha-Beta và bảng băm Zobrist}
-Thuật toán Minimax tìm nước đi tối ưu trong trò chơi đối kháng hai người có thông tin đầy đủ theo nguyên lý tối đa hóa lợi thế của mình dưới giả định đối thủ luôn đáp trả tối ưu \cite{russell2020}. Trong các trò chơi có hệ số rẽ nhánh lớn, Minimax thuần thường được kết hợp với ba kỹ thuật tối ưu kinh điển:
+Thuật toán Minimax tìm nước đi tối ưu trong trò chơi đối kháng hai người có thông tin đầy đủ
+theo nguyên lý tối đa hóa lợi thế của mình dưới giả định đối thủ luôn đáp trả tối ưu
+\cite{cpw_minimax}. Trong các trò chơi có hệ số rẽ nhánh lớn, Minimax thuần thường được kết hợp
+với ba kỹ thuật tối ưu kinh điển:
 \begin{itemize}
-    \item \textbf{Cắt tỉa Alpha-Beta và sắp xếp thứ tự nước đi:} Duy trì hai cận đánh giá để loại bỏ sớm các nhánh chắc chắn không cải thiện kết quả tốt nhất hiện có \cite{russell2020}. Vì tốc độ cắt tỉa phụ thuộc mạnh vào việc thử nước đi mạnh trước, bộ tìm kiếm luôn ưu tiên các nước ăn quân hoặc biến đổi lớn trên bàn cờ, đồng thời tận dụng hai mẹo xếp hạng cho các nước đi thường: ghi nhớ các nước từng gây cắt tỉa ở cùng tầng độ sâu (\textit{killer moves} \cite{akl1977}) để ưu tiên thử lại trên các nhánh lân cận, và cộng điểm tích lũy cho các nước thường xuyên gây cắt tỉa xuyên suốt quá trình tìm kiếm (\textit{history heuristic} \cite{schaeffer1983}).
-    \item \textbf{Bảng hoán vị Zobrist và mở rộng độ sâu tìm kiếm:} Để tránh tính lặp lại những thế cờ xuất hiện theo nhiều thứ tự nước đi khác nhau, trạng thái bàn cờ được nén thành mã băm 64-bit bằng phép XOR các khóa ngẫu nhiên (\textit{Zobrist hashing} \cite{zobrist1970}) làm khóa tra cứu trong bảng hoán vị (\textit{transposition table}). Ngoài ra, khi gặp các tình huống hành động còn dở dang ngay sát giới hạn độ sâu (ví dụ một chuỗi ăn quân hoặc lượt đi liên tiếp chưa kết thúc), bộ tìm kiếm tạm thời không trừ độ sâu để nhìn trọn hậu quả ngay sau đó, tránh tình trạng đánh giá sai do dừng tìm kiếm quá sớm \cite{berliner1973}.
-    \item \textbf{Giảm độ sâu thăm dò cho các nước đi xếp sau (Late Move Reduction -- LMR):} Sau khi đã sắp xếp danh sách nước đi theo độ ưu tiên, chỉ nhóm nước hứa hẹn nhất và các nước chiến thuật được duyệt ở độ sâu đầy đủ; các nước đi tĩnh xếp sau được thăm dò nông hơn để tiết kiệm thời gian và chỉ kiểm chứng lại ở độ sâu đầy đủ khi điểm số vượt ngưỡng kỳ vọng.
+    \item \textbf{Cắt tỉa Alpha-Beta và sắp xếp thứ tự nước đi:} Duy trì hai cận đánh giá để
+        loại bỏ sớm các nhánh chắc chắn không cải thiện kết quả tốt nhất hiện có
+        \cite{knuth1975}. Vì tốc độ cắt tỉa phụ thuộc mạnh vào việc thử nước đi mạnh trước, bộ
+        tìm kiếm luôn ưu tiên các nước ăn quân hoặc biến đổi lớn trên bàn cờ, đồng thời tận dụng
+        hai heuristic xếp hạng cho các nước đi thường: ghi nhớ các nước từng gây cắt tỉa ở cùng tầng
+        độ sâu (\textit{killer moves} \cite{akl1977}) để ưu tiên thử lại trên các nhánh lân cận,
+        và cộng điểm tích lũy cho các nước thường xuyên gây cắt tỉa xuyên suốt quá trình tìm
+        kiếm (\textit{history heuristic} \cite{schaeffer1989}).
+    \item \textbf{Bảng hoán vị Zobrist và mở rộng độ sâu tìm kiếm:} Để tránh tính lặp lại những
+        thế cờ xuất hiện theo nhiều thứ tự nước đi khác nhau, trạng thái bàn cờ được ánh xạ thành
+        mã băm 64-bit bằng phép XOR các khóa ngẫu nhiên gán cho từng quân cờ ở từng ô (kỹ thuật \textit{Zobrist hashing}
+        \cite{cpw_zobrist}) làm khóa tra cứu trong bảng hoán vị (\textit{transposition table}).
+        Ngoài ra, khi gặp các tình huống hành động còn dở dang ngay sát giới hạn độ sâu (ví dụ
+        một chuỗi ăn quân hoặc lượt đi liên tiếp chưa kết thúc), bộ tìm kiếm tạm thời không trừ
+        độ sâu để nhìn trọn hậu quả ngay sau đó, tránh tình trạng đánh giá sai do dừng tìm kiếm
+        quá sớm \cite{berliner1973}.
+    \item \textbf{Giảm độ sâu thăm dò cho các nước đi xếp sau (Late Move Reduction -- LMR):} Sau
+        khi đã sắp xếp danh sách nước đi theo độ ưu tiên, chỉ nhóm nước hứa hẹn nhất và các nước
+        chiến thuật được duyệt ở độ sâu đầy đủ; các nước đi tĩnh xếp sau được thăm dò nông hơn
+        để tiết kiệm thời gian và chỉ kiểm chứng lại ở độ sâu đầy đủ khi điểm số vượt ngưỡng kỳ
+        vọng.
 \end{itemize}
 
 \subsubsection{Học tăng cường và định hình phần thưởng}
-Huấn luyện học tăng cường từ con số không trên các trò chơi cờ chiến thuật thường gặp bài toán phần thưởng thưa (sparse reward) do tín hiệu thắng thua chỉ xuất hiện ở cuối ván đấu. Hai cơ sở lý thuyết quan trọng giúp giải quyết vấn đề này gồm:
+Huấn luyện học tăng cường từ con số không trên các trò chơi cờ chiến thuật thường gặp bài toán
+phần thưởng thưa (sparse reward) do tín hiệu thắng thua chỉ xuất hiện ở cuối ván đấu. Hai cơ sở
+lý thuyết quan trọng giúp giải quyết vấn đề này gồm:
 \begin{itemize}
-    \item \textbf{Thuật toán PPO (Proximal Policy Optimization) \cite{ppo}:} Tối ưu hóa mạng chính sách $\pi_\theta(a|s)$ bằng hàm mục tiêu cắt ngưỡng nhằm giới hạn độ lệch cập nhật giữa chính sách mới và cũ, giúp quá trình tự đấu (self-play) hội tụ ổn định:
+    \item \textbf{Thuật toán PPO (Proximal Policy Optimization) \cite{ppo}:} Tối ưu hóa mạng
+        chính sách $\pi_\theta(a|s)$ bằng hàm mục tiêu cắt ngưỡng nhằm giới hạn độ lệch cập nhật
+        giữa chính sách mới và cũ, giúp quá trình tự đấu (self-play) hội tụ ổn định:
     \begin{equation}
         L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \left[ \min\left( r_t(\theta)\hat{A}_t,\; \text{clip}\left(r_t(\theta), 1-\epsilon, 1+\epsilon\right)\hat{A}_t \right) \right]
     \end{equation}
-    trong đó $r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{\text{old}}}(a_t|s_t)}$ là tỷ số xác suất chọn hành động $a_t$ tại trạng thái $s_t$, $\hat{A}_t$ là ước lượng lợi thế (advantage) và $\epsilon$ là biên độ cắt ngưỡng.
-    \item \textbf{Định hình phần thưởng theo hàm thế năng (Potential-Based Reward Shaping) \cite{potential_shaping}:} Ng và cộng sự chứng minh rằng việc bổ sung phần thưởng trung gian có dạng sai phân chiết khấu của một hàm thế năng $\Phi(s)$:
+    trong đó $r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{\text{old}}}(a_t|s_t)}$ là
+    tỷ số xác suất chọn hành động $a_t$ tại trạng thái $s_t$, $\hat{A}_t$ là ước lượng lợi thế
+    (advantage) và $\epsilon$ là biên độ cắt ngưỡng.
+    \item \textbf{Định hình phần thưởng theo hàm thế năng (Potential-Based Reward Shaping)
+        \cite{potential_shaping}:} Ng và cộng sự chứng minh rằng việc bổ sung phần thưởng trung
+        gian có dạng sai phân chiết khấu của một hàm thế năng $\Phi(s)$:
     \begin{equation}
         F(s_t, s_{t+1}) = \gamma \Phi(s_{t+1}) - \Phi(s_t)
     \end{equation}
-    (với $\gamma$ là hệ số chiết khấu) giúp cung cấp tín hiệu thưởng tức thời ở từng bước đi mà vẫn bảo toàn tập chính sách tối ưu của bài toán gốc.
+    (với $\gamma$ là hệ số chiết khấu) giúp cung cấp tín hiệu thưởng tức thời ở từng bước đi mà
+    vẫn bảo toàn tập chính sách tối ưu của bài toán gốc.
 \end{itemize}
-Trong các hệ thống tìm kiếm lai, mạng chính sách sau huấn luyện không chỉ có thể tự chọn nước đi mà còn đóng vai trò cung cấp phân phối xác suất ưu tiên để dẫn hướng thứ tự duyệt và cắt giảm nhánh cho cây tìm kiếm. Cách áp dụng cụ thể trên \textit{Convergence Chess} được trình bày tại Mục 5.2.
+Trong các hệ thống tìm kiếm lai, mạng chính sách sau huấn luyện không chỉ có thể tự chọn nước đi
+mà còn đóng vai trò cung cấp phân phối xác suất ưu tiên để dẫn hướng thứ tự duyệt và cắt giảm
+nhánh cho cây tìm kiếm. Cách áp dụng cụ thể trên \textit{Convergence Chess} được trình bày tại
+Mục 5.2.
 
 \subsubsection{Mạng đánh giá nhanh theo kiến trúc NNUE}
-Kiến trúc \textbf{NNUE} (Efficiently Updatable Neural Network) \cite{nnue}, xuất phát từ cờ Shogi và được phổ biến rộng rãi trong máy đánh cờ Stockfish, giải quyết bài toán đánh giá nút lá tốc độ cao ngay trên CPU. Thay vì dùng mạng tích chập sâu cồng kềnh, NNUE sử dụng một mạng nơ-ron nông với đầu vào biểu diễn thưa: tầng đầu chỉ cộng dồn trọng số tương ứng với các đặc trưng đang hoạt động (các ô có quân cờ) và bỏ qua toàn bộ ô trống. Khi kết hợp thêm nguyên lý \textbf{học hiệu chỉnh phần dư (residual evaluation)}, hàm đánh giá kinh nghiệm viết tay đóng vai trò điểm nền (baseline), còn mạng nơ-ron chỉ học phần hiệu chỉnh vị trí và chiến thuật trong biên độ giới hạn; cách tiếp cận này giúp tránh sai lệch nghiêm trọng về giá trị quân cờ và nâng cao độ chính xác sắp xếp nhánh cho cắt tỉa Alpha-Beta.
+Kiến trúc \textbf{NNUE} (Efficiently Updatable Neural Network) \cite{nnue, nnue_stockfish}, xuất phát từ cờ
+Shogi và được phổ biến rộng rãi trong máy đánh cờ Stockfish, giải quyết bài toán đánh giá nút lá
+tốc độ cao ngay trên CPU. Thay vì dùng mạng tích chập sâu cồng kềnh, NNUE sử dụng một mạng
+nơ-ron nông với đầu vào biểu diễn thưa: tầng đầu chỉ cộng dồn trọng số tương ứng với các đặc
+trưng đang hoạt động (các ô có quân cờ) và bỏ qua toàn bộ ô trống. Khi kết hợp thêm nguyên lý
+\textbf{học hiệu chỉnh phần dư (residual evaluation)}, hàm đánh giá kinh nghiệm viết tay đóng
+vai trò điểm nền (baseline), còn mạng nơ-ron chỉ học phần hiệu chỉnh vị trí và chiến thuật trong
+biên độ giới hạn; cách tiếp cận này giúp tránh sai lệch nghiêm trọng về giá trị quân cờ và nâng
+cao độ chính xác sắp xếp nhánh cho cắt tỉa Alpha-Beta.
 
 \subsubsection{Tiến hóa hàm đánh giá bằng Mô hình Ngôn ngữ Lớn}
-Phương pháp \textbf{FunSearch} \cite{funsearch} mở ra hướng khai thác Mô hình Ngôn ngữ Lớn (LLM) để khám phá tri thức thuật toán ở dạng mã nguồn tường minh thay vì suy luận trực tiếp từng bước. Trong cơ chế này, LLM được đặt bên trong một vòng lặp tiến hóa trong giai đoạn phát triển: mô hình liên tục sinh và cải tiến các đoạn chương trình đánh giá ngắn gọn, sau đó mỗi ứng viên được sàng lọc tự động bằng bộ kiểm thử định lượng trước khi đưa vào kho lời giải. Khi áp dụng cho trò chơi chiến thuật, toàn bộ tập luật đạt chuẩn được biên dịch sẵn vào chương trình thực thi, nhờ đó không phát sinh độ trễ hay chi phí gọi API trong lúc thi đấu và vẫn giữ được tính giải thích rõ ràng.
+Phương pháp \textbf{FunSearch} \cite{funsearch} mở ra hướng khai thác Mô hình Ngôn ngữ Lớn (LLM)
+để khám phá tri thức thuật toán ở dạng mã nguồn tường minh thay vì suy luận trực tiếp từng bước.
+Trong cơ chế này, LLM được đặt bên trong một vòng lặp tiến hóa trong giai đoạn phát triển: mô
+hình liên tục sinh và cải tiến các đoạn chương trình đánh giá ngắn gọn, sau đó mỗi ứng viên được
+sàng lọc tự động bằng bộ kiểm thử định lượng trước khi đưa vào kho lời giải. Khi áp dụng cho trò
+chơi chiến thuật, toàn bộ tập luật đạt chuẩn được biên dịch sẵn vào chương trình thực thi, nhờ
+đó không phát sinh độ trễ hay chi phí gọi API trong lúc thi đấu và vẫn giữ được tính giải thích
+rõ ràng.
 
 \subsection{Bài toán tùy biến nhân vật 3D (Smart Customization) và khảo sát hướng tiếp cận}
 \subsubsection{Bài toán đặt ra và các phương pháp phổ biến hiện nay}
-Bài toán đặt ra là tái tạo một nhân vật 3D có sẵn khung xương để hoạt họa trong Unity 6 từ một bức ảnh chân dung 2D đơn lẻ, vừa giữ được nét nhận dạng khuôn mặt, vừa chạy nhanh trên máy cá nhân. Qua khảo sát các giải pháp phổ biến ngoài thực tế và trong cộng đồng nghiên cứu, có bốn hướng tiếp cận tiêu biểu:
+Bài toán đặt ra là tái tạo một nhân vật 3D có sẵn khung xương để hoạt họa trong Unity 6 từ một
+bức ảnh chân dung 2D đơn lẻ, vừa giữ được nét nhận dạng khuôn mặt, vừa chạy nhanh trên máy cá
+nhân. Qua khảo sát các giải pháp phổ biến ngoài thực tế và trong cộng đồng nghiên cứu, có bốn
+hướng tiếp cận tiêu biểu:
 \begin{itemize}
-    \item \textbf{Dịch vụ tạo nhân vật đóng sẵn (như Ready Player Me, Avatar SDK):} Cho phép tích hợp nhanh vào trò chơi và ít tốn công nghiên cứu, nhưng phụ thuộc dịch vụ bên thứ ba (mã nguồn đóng), tốn chi phí bản quyền theo lượt sử dụng và khó đồng bộ phong cách tạo hình cũng như khung xương riêng của trò chơi.
-    \item \textbf{Tái tạo lưới 3D tự do từ ảnh đơn lẻ (như DECA, FLAME, HRN \cite{hrn}):} Cho chi tiết hình học và nếp nhăn khuôn mặt sắc nét, tuy nhiên lưới 3D sinh ra mang cấu trúc khác biệt nên khó gắn trực tiếp vào khung xương hoạt họa chuẩn của game và còn phụ thuộc vào giấy phép hạn chế mục đích sử dụng.
-    \item \textbf{Ánh xạ thông số hình thái trên khung nhân vật sẵn có và chiếu ngược kết cấu (kiểu MeInGame \cite{meingame}):} Thay vì sinh lưới tự do, phương pháp này dự đoán bộ thanh trượt biến dạng khuôn mặt trên mô hình game có sẵn và chiếu ngược màu da từ ảnh chụp sang bản đồ bề mặt 3D. Hướng này giữ nguyên hoàn toàn khả năng hoạt họa, nhưng vẫn cần xử lý bài toán bóng đổ lệch trên ảnh chụp thực tế.
-    \item \textbf{Khử bóng ảnh chân dung bằng mô hình khuếch tán (diffusion model, như IC-Light \cite{iclight}):} Có khả năng cân bằng ánh sáng ấn tượng, nhưng đòi hỏi trọng số lớn, tốn thời gian suy luận và tiềm ẩn nguy cơ làm biến đổi nét khuôn mặt gốc.
+    \item \textbf{Dịch vụ tạo nhân vật đóng sẵn (như Ready Player Me, Avatar SDK):} Cho phép
+        tích hợp nhanh vào trò chơi và ít tốn công nghiên cứu, nhưng phụ thuộc dịch vụ bên thứ
+        ba (mã nguồn đóng), tốn chi phí bản quyền theo lượt sử dụng và khó đồng bộ phong cách
+        tạo hình cũng như khung xương riêng của trò chơi.
+    \item \textbf{Tái tạo lưới 3D tự do từ ảnh đơn lẻ (như DECA, FLAME, HRN \cite{hrn}):} Cho
+        chi tiết hình học và nếp nhăn khuôn mặt sắc nét, tuy nhiên lưới 3D sinh ra mang cấu trúc
+        khác biệt nên khó gắn trực tiếp vào khung xương hoạt họa chuẩn của game và còn phụ thuộc
+        vào giấy phép hạn chế mục đích sử dụng.
+    \item \textbf{Ánh xạ thông số hình thái trên khung nhân vật sẵn có và chiếu ngược kết cấu
+        (kiểu MeInGame \cite{meingame}):} Thay vì sinh lưới tự do, phương pháp này dự đoán bộ
+        thanh trượt biến dạng khuôn mặt trên mô hình game có sẵn và chiếu ngược màu da từ ảnh
+        chụp sang bản đồ bề mặt 3D. Hướng này giữ nguyên hoàn toàn khả năng hoạt họa, nhưng vẫn
+        cần xử lý bài toán bóng đổ lệch trên ảnh chụp thực tế.
+    \item \textbf{Khử bóng ảnh chân dung bằng mô hình khuếch tán (diffusion model, như IC-Light
+        \cite{iclight}):} Có khả năng cân bằng ánh sáng ấn tượng, nhưng đòi hỏi trọng số lớn,
+        tốn thời gian suy luận và tiềm ẩn nguy cơ làm biến đổi nét khuôn mặt gốc.
 \end{itemize}
 
 \subsubsection{Định hướng giải pháp cục bộ của nhóm}
-Từ đánh giá đánh đổi của bốn hướng tiếp cận trên, nhóm chọn kết hợp hướng \textbf{ánh xạ thông số hình thái trên khung nhân vật chuẩn giải phẫu sẵn có} (\textbf{MPFB v2} \cite{mpfb2}) với \textbf{chiếu ngược kết cấu và khử bóng thuần thuật toán}, bảo đảm chạy hoàn toàn cục bộ và tự chủ trên chuỗi mô hình mã nguồn mở:
+Từ đánh giá đánh đổi của bốn hướng tiếp cận trên, nhóm chọn kết hợp hướng \textbf{ánh xạ thông
+số hình thái trên khung nhân vật chuẩn giải phẫu sẵn có} (\textbf{MPFB v2} \cite{mpfb2}) với
+\textbf{chiếu ngược kết cấu và khử bóng thuần thuật toán}, bảo đảm chạy hoàn toàn cục bộ và tự
+chủ trên chuỗi mô hình mã nguồn mở:
 \begin{itemize}
-    \item \textbf{Nhánh hình học theo mô hình Teacher--Student:} Trong giai đoạn huấn luyện, nhóm dùng tổ hợp mô hình 3D mã nguồn mở gồm mô hình đầu 3D tham số hóa \textbf{Google GNM Head v3.0} \cite{gnm} và mô hình ước lượng chiều sâu \textbf{Depth Anything V2 Small} \cite{depthanythingv2} để sinh nhãn hình thái 3D từ tập ảnh chân dung thật \textbf{FairFace} \cite{fairface}. Khi vận hành thực tế, một mạng Student gọn nhẹ chỉ đọc đặc trưng trích từ điểm mốc 2D của \textbf{MediaPipe} \cite{mediapipe} sẽ dự đoán trực tiếp các thông số biến dạng của MPFB v2 mà không cần gọi lại mô hình Teacher.
-    \item \textbf{Nhánh bề mặt da:} Kế thừa ý tưởng chiếu ngược màu ảnh 2D lên lưới 3D từ \textbf{MeInGame} \cite{meingame} trên nền \textbf{PyTorch3D} \cite{pytorch3d}, nhóm xây dựng quy trình xử lý bề mặt, khử bóng lệch theo đối xứng khuôn mặt và tạo bản đồ pháp tuyến mịn bằng thuật toán xử lý ảnh trực tiếp.
+    \item \textbf{Nhánh hình học theo mô hình Teacher--Student:} Trong giai đoạn huấn luyện,
+        nhóm dùng tổ hợp mô hình 3D mã nguồn mở gồm mô hình đầu 3D tham số hóa \textbf{Google
+        GNM Head v3.0} \cite{gnm} và mô hình ước lượng chiều sâu \textbf{Depth Anything V2
+        Small} \cite{depthanythingv2} để sinh nhãn hình thái 3D từ tập ảnh chân dung thật
+        \textbf{FairFace} \cite{fairface}. Khi vận hành thực tế, một mạng Student gọn nhẹ chỉ
+        đọc đặc trưng trích từ điểm mốc 2D của \textbf{MediaPipe} \cite{mediapipe} sẽ dự đoán
+        trực tiếp các thông số biến dạng của MPFB v2 mà không cần gọi lại mô hình Teacher.
+    \item \textbf{Nhánh bề mặt da:} Kế thừa ý tưởng chiếu ngược màu ảnh 2D lên lưới 3D từ
+        \textbf{MeInGame} \cite{meingame} trên nền \textbf{PyTorch3D} \cite{pytorch3d}, nhóm xây
+        dựng quy trình xử lý bề mặt, khử bóng lệch theo đối xứng khuôn mặt và tạo bản đồ pháp
+        tuyến mịn bằng thuật toán xử lý ảnh trực tiếp.
 \end{itemize}
 
 

@@ -1,116 +1,360 @@
 \section{Tiến độ thực hiện giai đoạn 1 và kế hoạch giai đoạn 2}
 
 \subsection{Tổng kết tiến độ 15 tuần của giai đoạn 1 (DACN)}
-Để bảo đảm tính minh bạch khi đối chiếu giữa kế hoạch đề ra ban đầu với sản phẩm thực tế tại thời điểm kết thúc Giai đoạn 1 (DACN), Bảng \ref{tab:stage1_progress} tổng hợp chi tiết từng tuần công việc theo ba trạng thái: \textbf{Hoàn thành}, \textbf{Mở rộng vượt kế hoạch} (các hướng nghiên cứu chuyên sâu đã hiện thực và kiểm chứng thực tế) và \textbf{Chuyển sang Giai đoạn 2 (DATN)} (các tính năng mang tính vận hành sản phẩm quy mô lớn).
+Để bảo đảm tính minh bạch khi đối chiếu giữa kế hoạch đề ra ban đầu với sản phẩm thực tế tại
+thời điểm kết thúc Giai đoạn 1 (DACN), Bảng \ref{tab:stage1_progress} tổng hợp chi tiết từng
+tuần công việc theo ba trạng thái: \textbf{Hoàn thành}, \textbf{Mở rộng vượt kế hoạch} (các
+hướng nghiên cứu chuyên sâu đã hiện thực và kiểm chứng thực tế) và \textbf{Chuyển sang Giai đoạn
+2 (DATN)} (các tính năng mang tính vận hành sản phẩm quy mô lớn).
 
 \begin{longtable}{|C{1.3cm}|L{5.4cm}|L{5.5cm}|C{2.6cm}|}
     \caption{Đối chiếu kế hoạch thực hiện 15 tuần giai đoạn 1 (DACN) với kết quả thực tế}
     \label{tab:stage1_progress} \\
     \hline
-    \textbf{Tuần} & \textbf{Kế hoạch đề ra (Giai đoạn 1)} & \textbf{Kết quả thực tế đạt được} & \textbf{Trạng thái} \\
+    \textbf{Tuần} &
+        \textbf{Kế hoạch đề ra (Giai đoạn 1)} &
+        \textbf{Kết quả thực tế đạt được} &
+        \textbf{Trạng thái} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Tuần} & \textbf{Kế hoạch đề ra (Giai đoạn 1)} & \textbf{Kết quả thực tế đạt được} & \textbf{Trạng thái} \\
+    \textbf{Tuần} &
+        \textbf{Kế hoạch đề ra (Giai đoạn 1)} &
+        \textbf{Kết quả thực tế đạt được} &
+        \textbf{Trạng thái} \\
     \hline
     \endhead
     \hline
     \endfoot
 
-    Tuần 1 & Dựng bản thử nghiệm bàn cờ $6 \times 6$, AP, di chuyển, hợp thể, tạo vật cản ngẫu nhiên và kiểm tra nước đi. & Hoàn thiện khối logic cốt lõi tách rời đồ họa: trạng thái bàn cờ, thẩm định nước đi, mã hóa $9$ kỹ năng nội tại, sinh $1$--$2$ vật cản trung tuyến và cơ chế đòn bồi Surge. & Hoàn thành \\
+    Tuần 1 &
+        Dựng bản thử nghiệm bàn cờ $6 \times 6$, AP, di chuyển, hợp thể, tạo vật cản ngẫu nhiên
+        và kiểm tra nước đi. &
+        Hoàn thiện khối logic cốt lõi tách rời đồ họa: trạng thái bàn cờ, thẩm định nước đi, mã
+        hóa $9$ kỹ năng nội tại, sinh $1$--$2$ vật cản trung tuyến và cơ chế đòn bồi Surge. &
+        Hoàn thành \\
     \hline
-    Tuần 2 & Tách cấu hình, PvP Offline, tô sáng ô cờ, rung/phóng cận camera và Minimax Alpha-Beta cơ bản. & Hoàn thiện nguồn cấu hình tập trung, chế độ đấu hai người cùng máy tự động xoay bàn cờ, hiệu ứng camera và bộ tìm kiếm Minimax Alpha-Beta. & Hoàn thành \\
+    Tuần 2 &
+        Tách cấu hình, PvP Offline, tô sáng ô cờ, rung/phóng cận camera và Minimax Alpha-Beta cơ
+        bản. &
+        Hoàn thiện nguồn cấu hình tập trung, chế độ đấu hai người cùng máy tự động xoay bàn cờ,
+        hiệu ứng camera và bộ tìm kiếm Minimax Alpha-Beta. &
+        Hoàn thành \\
     \hline
-    Tuần 3 & Xây dựng đội hình theo ngân sách điểm, điều kiện kết thúc, mô phỏng tìm lỗi kẹt cờ, khảo sát Photon. & Hoàn thiện màn hình xây dựng đội hình (hạn mức $12$ điểm), kiểm tra và lưu trữ đội hình cục bộ, tích hợp nền tảng Photon Fusion 2. & Hoàn thành \\
+    Tuần 3 &
+        Xây dựng đội hình theo ngân sách điểm, điều kiện kết thúc, mô phỏng tìm lỗi kẹt cờ, khảo
+        sát Photon. &
+        Hoàn thiện màn hình xây dựng đội hình (hạn mức $12$ điểm), kiểm tra và lưu trữ đội hình
+        cục bộ, tích hợp nền tảng Photon Fusion 2. &
+        Hoàn thành \\
     \hline
-    Tuần 4 & Kết nối mạng 2 máy (region, phòng, đồng bộ đội hình, timer) và bắt đầu huấn luyện ML-Agents. & Hiện thực \texttt{OnlineSessionManager} (\texttt{GameMode.Shared}), \texttt{OnlineDataBroadcastNetwork}, \texttt{OnlineTurnTimer} và khởi động huấn luyện PPO cho Hybrid Bot. & Hoàn thành \\
+    Tuần 4 &
+        Kết nối mạng 2 máy (phòng chờ, đồng bộ đội hình, bộ đếm lượt) và bắt đầu huấn luyện
+        ML-Agents. &
+        Hoàn thiện bản thử nghiệm mạng thế hệ đầu trên Photon Fusion 2 (tạo phòng, đồng bộ đội
+        hình, bộ đếm lượt) và khởi động huấn luyện PPO cho Hybrid Bot. &
+        Hoàn thành \\
     \hline
-    Tuần 5 & Thay mô hình 3D Trung cổ, dựng môi trường đối kháng AI tự động, sửa lỗi đồng bộ Ready/Tên Online. & Tích hợp $6$ mẫu quân cờ 3D Trung cổ, hoàn thiện hệ thống chạy và ghi nhận đối kháng AI tự động, sửa lỗi đồng bộ tên/Ready trực tuyến. & Hoàn thành \\
+    Tuần 5 &
+        Thay mô hình 3D Trung cổ, dựng môi trường đối kháng AI tự động, sửa lỗi đồng bộ
+        Ready/Tên Online. &
+        Tích hợp $6$ mẫu quân cờ 3D Trung cổ, hoàn thiện hệ thống chạy và ghi nhận đối kháng AI
+        tự động, sửa lỗi đồng bộ tên/Ready trực tuyến. &
+        Hoàn thành \\
     \hline
-    Tuần 6 & Thử nghiệm Hybrid Bot (học máy kết hợp Minimax), hoạt họa cơ bản, dựng lại giao diện chính/sảnh chờ/trong trận. & Hoàn thiện kiến trúc Hybrid Bot giai đoạn đầu, máy trạng thái hoạt họa quân cờ và bộ giao diện quản lý tập trung. & Hoàn thành \\
+    Tuần 6 &
+        Thử nghiệm Hybrid Bot (học máy kết hợp Minimax), hoạt họa cơ bản, dựng lại giao diện
+        chính/sảnh chờ/trong trận. &
+        Hoàn thiện kiến trúc Hybrid Bot giai đoạn đầu, máy trạng thái hoạt họa quân cờ và bộ
+        giao diện quản lý tập trung. &
+        Hoàn thành \\
     \hline
-    Tuần 7 & Hoạt họa bị đánh trúng/tiêu diệt, hiệu ứng đòn đánh, phóng cận camera khi ăn quân, nâng cấp bàn cờ 3D. & Hoàn thiện đủ $5$ pha hoạt họa quân cờ 3D, chuẩn hóa bộ chuyển tiếp sự kiện hoạt họa, nâng cấp bàn cờ 3D và hiệu ứng vệt chuyển động. & Hoàn thành \\
+    Tuần 7 &
+        Hoạt họa bị đánh trúng/tiêu diệt, hiệu ứng đòn đánh, phóng cận camera khi ăn quân, nâng
+        cấp bàn cờ 3D. &
+        Hoàn thiện đủ $5$ pha hoạt họa quân cờ 3D, chuẩn hóa bộ chuyển tiếp sự kiện hoạt họa,
+        nâng cấp bàn cờ 3D và hiệu ứng vệt chuyển động. &
+        Hoàn thành \\
     \hline
-    Tuần 8 & Hệ thống âm thanh, cân chỉnh ánh sáng bối cảnh và khởi động nghiên cứu tùy biến nhân vật 3D (Nam/Nữ). & Hoàn thiện quản lý âm thanh, ánh sáng và bầu trời 3D trong Unity 6, chuẩn bị bộ khung nhân vật Nam/Nữ trên MPFB v2 (Blender 4.2). & Hoàn thành \\
+    Tuần 8 &
+        Hệ thống âm thanh, cân chỉnh ánh sáng bối cảnh và khởi động nghiên cứu tùy biến nhân vật
+        3D (Nam/Nữ). &
+        Hoàn thiện quản lý âm thanh, ánh sáng và bầu trời 3D trong Unity 6, chuẩn bị bộ khung
+        nhân vật Nam/Nữ trên MPFB v2 (Blender 4.2). &
+        Hoàn thành \\
     \hline
-    Tuần 9 & Thử nghiệm tái tạo hình học 3D từ ảnh 2D, xử lý màu da và xem trước trong Unity. & Xây dựng luồng kết nối xử lý ảnh cục bộ giữa Python và Unity, kiểm chứng loại bỏ hướng dùng chiều sâu MediaPipe trực tiếp và mạng sinh da tổng hợp. & Hoàn thành \\
+    Tuần 9 &
+        Thử nghiệm tái tạo hình học 3D từ ảnh 2D, xử lý màu da và xem trước trong Unity. &
+        Xây dựng luồng kết nối xử lý ảnh cục bộ giữa Python và Unity, kiểm chứng loại bỏ hướng
+        dùng chiều sâu MediaPipe trực tiếp và mạng sinh da tổng hợp. &
+        Hoàn thành \\
     \hline
-    Tuần 10 & Đưa giao diện tùy biến nhân vật vào game kèm thanh trượt thủ công và nghiên cứu khử bóng da. & Hoàn thiện màn hình thử nghiệm tùy biến nhân vật kèm thanh trượt chỉnh tay, phương pháp tái tạo hình học thế hệ đầu ($25$ thông số) và chốt kỹ thuật khử bóng lệch theo đối xứng khuôn mặt. & Hoàn thành \\
+    Tuần 10 &
+        Đưa giao diện tùy biến nhân vật vào game kèm thanh trượt thủ công và nghiên cứu khử bóng
+        da. &
+        Hoàn thiện màn hình thử nghiệm tùy biến nhân vật kèm thanh trượt chỉnh tay, phương pháp
+        tái tạo hình học thế hệ đầu ($25$ thông số) và chốt kỹ thuật khử bóng lệch theo đối xứng
+        khuôn mặt. &
+        Hoàn thành \\
     \hline
-    Tuần 11 & Làm mượt vùng chuyển tiếp cổ, hạn chế méo bề mặt và kiểm tra chuyển đổi Nam -- Nữ. & Hoàn thiện quy trình chiếu ngược PyTorch3D tự cài đặt, hòa trộn đa tầng $64$ điểm ảnh, vật liệu mắt phản xạ tự nhiên, quy trình xử lý tự chủ cục bộ và \textbf{bổ sung hệ thống kiểu tóc 3D MPFB v2 (mở rộng đến $14$ kiểu)}. & Mở rộng vượt kế hoạch \\
+    Tuần 11 &
+        Làm mượt vùng chuyển tiếp cổ, hạn chế méo bề mặt và kiểm tra chuyển đổi Nam -- Nữ. &
+        Hoàn thiện quy trình chiếu ngược PyTorch3D tự cài đặt, hòa trộn đa tầng $64$ điểm ảnh,
+        vật liệu mắt phản xạ tự nhiên, quy trình xử lý tự chủ cục bộ và \textbf{bổ sung hệ thống
+        kiểu tóc 3D MPFB v2 (mở rộng đến $14$ kiểu)}. &
+        Mở rộng vượt kế hoạch \\
     \hline
-    Tuần 12 & Mở rộng tự đấu AI, kiểm tra ổn định mạng; \textit{thêm tìm trận tự động, đấu hạng, Elo}. & Hoàn thiện \textbf{Residual NNUE, bộ mã hóa $654$ đặc trưng cho Hybrid Bot và tập luật LLM Bot ($4$ mô-đun)}; chạy đo đạc $10$ lần thăm dò mạng. Hạng mục ghép trận/Elo dời sang DATN. & Mở rộng AI; dời Elo sang DATN \\
+    Tuần 12 &
+        Mở rộng tự đấu AI, kiểm tra ổn định mạng; \textit{thêm tìm trận tự động, đấu hạng, Elo}.
+        &
+        Hoàn thiện \textbf{Residual NNUE, bộ mã hóa $654$ đặc trưng cho Hybrid Bot và tập luật
+        LLM Bot ($4$ mô-đun)}; chuyển đổi kiến trúc trực tuyến sang Dedicated Server ASP.NET
+        Core trên Render kết hợp Supabase (xác thực OAuth 2.0, ghép trận tự động theo Elo, kết
+        nối lại $60$ giây, đầu hàng, trò chuyện phòng) và chạy đo đạc $10$ lần thăm dò đối chiếu
+        $3$ phương án mạng. &
+        Mở rộng AI và hoàn thiện máy chủ trực tuyến \\
     \hline
-    Tuần 13 & Mô phỏng cân bằng đi trước/đi sau, rà soát tình huống biên AP/Hợp thể, hiệu ứng; \textit{bảng xếp hạng, bạn bè}. & Xử lý lỗi xung đột thứ tự giữa hoạt họa tấn công và di chuyển, kiểm thử hàng trăm ván tự đấu AI, hoàn thiện bộ hiệu ứng sấm sét và va chạm. Hạng mục bảng xếp hạng và bạn bè dời sang DATN. & Hoàn thành Logic/AI; dời tính năng xã hội sang DATN \\
+    Tuần 13 &
+        Mô phỏng cân bằng đi trước/đi sau, rà soát tình huống biên AP/Hợp thể, hiệu ứng;
+        \textit{bảng xếp hạng, bạn bè}. &
+        Xử lý lỗi xung đột thứ tự giữa hoạt họa tấn công và di chuyển, kiểm thử hàng trăm ván tự
+        đấu AI, hoàn thiện bộ hiệu ứng sấm sét và va chạm. Hạng mục bảng xếp hạng và bạn bè dời
+        sang DATN. &
+        Hoàn thành Logic/AI; dời tính năng xã hội sang DATN \\
     \hline
-    Tuần 14 & Ghép luồng cài đặt, thử nghiệm lưu dữ liệu, đo hiệu năng khung hình và bộ nhớ. & Hoàn thiện khung hộp thoại cài đặt kèm mục cài đặt chung, lưu dữ liệu cục bộ và đo đạc tốc độ phản hồi của các cấu hình AI. Mục âm thanh/đồ họa chuyển sang DATN. & Hoàn thành cơ bản \\
+    Tuần 14 &
+        Ghép luồng cài đặt, thử nghiệm lưu dữ liệu, đo hiệu năng khung hình và bộ nhớ. &
+        Hoàn thiện khung hộp thoại cài đặt kèm mục cài đặt chung, lưu dữ liệu cục bộ và đo đạc
+        tốc độ phản hồi của các cấu hình AI. Mục âm thanh/đồ họa chuyển sang DATN. &
+        Hoàn thành cơ bản \\
     \hline
-    Tuần 15 & Chơi thử tìm lỗi tình huống biên, tổng hợp danh sách hạn chế và dựng bản cài đặt mẫu PC. & Nâng cấp tái tạo hình học khuôn mặt lên mạng Student gọn nhẹ $60$ thông số (chỉ dùng điểm mốc 2D, huấn luyện trên nhãn 3D từ ảnh thật FairFace) kèm bản đồ pháp tuyến mịn; tổng hợp danh sách hạn chế cho Giai đoạn 2, hoàn thiện hệ thống lược đồ kiến trúc và báo cáo tổng kết Giai đoạn 1 (DACN). & Hoàn thành \\
+    Tuần 15 &
+        Chơi thử tìm lỗi tình huống biên, tổng hợp danh sách hạn chế và dựng bản cài đặt mẫu PC.
+        &
+        Nâng cấp tái tạo hình học khuôn mặt lên mạng Student gọn nhẹ $60$ thông số (chỉ dùng
+        điểm mốc 2D, huấn luyện trên nhãn 3D từ ảnh thật FairFace) kèm bản đồ pháp tuyến mịn;
+        tổng hợp danh sách hạn chế cho Giai đoạn 2, hoàn thiện hệ thống lược đồ kiến trúc và báo
+        cáo tổng kết Giai đoạn 1 (DACN). &
+        Hoàn thành \\
 \end{longtable}
 
 \subsection{Tổng kết đóng góp của từng thành viên trong giai đoạn 1}
-Bảng \ref{tab:member_contrib} tổng kết phạm vi phụ trách và các hạng mục đã hoàn thành của hai thành viên trong suốt Giai đoạn 1.
+Bảng \ref{tab:member_contrib} tổng kết phạm vi phụ trách và các hạng mục đã hoàn thành của hai
+thành viên trong suốt Giai đoạn 1.
 
 \begin{table}[H]
     \centering
     \caption{Bảng tổng kết phân công và đóng góp của thành viên trong giai đoạn 1 (DACN)}
     \label{tab:member_contrib}
-    \begin{tabularx}{\textwidth}{|L{3.2cm}|Y|C{2.2cm}|}
+    \begin{tabularx}{\textwidth}{|L{3.2cm}|Y|C{2.0cm}|}
         \hline
-        \textbf{Thành viên} & \textbf{Các hạng mục chủ trì và hoàn thành} & \textbf{Tỷ trọng} \\
+        \textbf{Thành viên} & \textbf{Các hạng mục phụ trách và hoàn thành} & \textbf{Tỷ trọng} \\
         \hline
-        Nguyễn Thiên Văn (Chủ trì Logic trò chơi, AI và Smart Customization) & Thiết kế kiến trúc tổng thể tách biệt logic và giao diện; xây dựng toàn bộ logic trò chơi $6 \times 6$; xây dựng và huấn luyện hai dòng tác nhân AI chính là \textbf{Hybrid Bot} (Minimax Alpha-Beta, học tăng cường PPO tự đấu, bộ mã hóa $654$ đặc trưng và mạng Residual NNUE) và \textbf{LLM Bot} (tiến hóa tập luật tường minh); xây dựng quy trình tùy biến nhân vật 3D cục bộ (mạng Student $60$ thông số chỉ dùng điểm mốc 2D, chiếu ngược PyTorch3D, khử bóng lệch theo đối xứng khuôn mặt, $14$ kiểu tóc 3D và vật liệu mắt); bộ chuyển tiếp sự kiện hoạt họa và hệ thống đánh giá đối kháng AI tự động. & 50\% \\
+        \textbf{Nguyễn Thiên Văn}\newline (Phụ trách Logic trò chơi, AI và Smart Customization) &
+            \begin{itemize}[leftmargin=*, nosep, before=\vspace{-0.6\baselineskip}, after=\vspace{3pt}]
+                \item \textbf{Kiến trúc \& Logic cốt lõi:} Thiết kế kiến trúc tổng thể tách biệt logic và giao diện; xây dựng toàn bộ logic trò chơi $6 \times 6$.
+                \item \textbf{Trí tuệ nhân tạo (AI):} Xây dựng và huấn luyện hai dòng tác nhân chính là \textbf{Hybrid Bot} (Minimax Alpha-Beta, học tăng cường PPO tự đấu, bộ mã hóa $654$ đặc trưng, mạng Residual NNUE) và \textbf{LLM Bot} (tiến hóa tập luật tường minh).
+                \item \textbf{Smart Customization:} Quy trình tùy biến nhân vật 3D cục bộ (mạng Student $60$ thông số chỉ dùng điểm mốc 2D, chiếu ngược PyTorch3D, khử bóng lệch theo đối xứng khuôn mặt, $14$ kiểu tóc 3D và vật liệu mắt).
+                \item \textbf{Hoạt họa \& Đánh giá:} Bộ chuyển tiếp sự kiện hoạt họa và hệ thống đánh giá đối kháng AI tự động.
+            \end{itemize} &
+            50\% \\
         \hline
-        Trần Nhật Đăng (Chủ trì Multiplayer và View Layer) & Khảo sát và triển khai Multiplayer trên Photon Fusion (\texttt{OnlineSessionManager}, \texttt{OnlineDataBroadcastNetwork}, 9 \texttt{BroadcastDataHandler}, \texttt{NetworkController}, \texttt{OnlineLocalMoveSender}, \texttt{OnlineTurnTimer}, đo benchmark NetworkObject vs Reliable Data); chế độ đấu hai người cùng máy tự động xoay bàn cờ; tầng hiển thị 3D bàn cờ, ô cờ, $6$ quân cờ Trung cổ và hàng đợi diễn hoạt; toàn bộ hệ thống giao diện người dùng (màn hình chính, xây dựng đội hình, sảnh chờ trực tuyến, bảng thông số trong trận); tích hợp hiệu ứng hình ảnh, âm thanh và bối cảnh 3D. & 50\% \\
+        \textbf{Trần Nhật Đăng}\newline (Phụ trách Multiplayer và View Layer) &
+            \begin{itemize}[leftmargin=*, nosep, before=\vspace{-0.6\baselineskip}, after=\vspace{3pt}]
+                \item \textbf{Khảo sát \& Đấu trực tuyến:} Đo đạc đối chiếu hai cơ chế trên Photon Fusion 2 với Dedicated Server; xây dựng máy chủ thẩm quyền (ASP.NET Core trên Render, WebSockets, Supabase) gồm đăng nhập OAuth 2.0, hồ sơ/ảnh đại diện, phòng tùy chỉnh mã $6$ ký tự, ghép trận theo Elo, đếm giờ $60$ giây, đầu hàng, kết nối lại $60$ giây, khán giả vào giữa trận và trò chuyện tách kênh.
+                \item \textbf{PvP Offline:} Chế độ đấu hai người cùng máy tự động xoay bàn cờ.
+                \item \textbf{Tầng hiển thị 3D:} Bàn cờ, ô cờ, $6$ quân cờ Trung cổ và hàng đợi diễn hoạt.
+                \item \textbf{Giao diện \& Tích hợp:} Các màn hình chính (sảnh chờ, xây dựng đội hình, thông số trong trận, khung chờ cài đặt âm thanh/đồ họa); tích hợp hiệu ứng va chạm, âm thanh cơ bản và bối cảnh 3D.
+
+            \end{itemize} &
+            50\% \\
         \hline
     \end{tabularx}
 \end{table}
-
 \subsection{Đánh giá chung và các hạn chế còn tồn tại}
-Kết thúc Giai đoạn 1 (DACN), nhóm đã bước đầu kiểm chứng tính khả thi kỹ thuật của bốn mảng trọng tâm: phần logic cờ chiến thuật $6 \times 6$ tách rời hoàn toàn khỏi đồ họa, hai dòng tác nhân AI \textbf{Hybrid Bot} (Residual NNUE kết hợp Minimax) và \textbf{LLM Bot} (tập luật tường minh), giao thức mạng nhị phân 4-byte trên Photon Fusion tiết kiệm $78{,}1\%$ băng thông và quy trình tái tạo khuôn mặt cùng tóc 3D từ ảnh chân dung chạy thực tế trên máy tính tầm trung (chi tiết số liệu đo đạc tại Chương 6).
+Kết thúc Giai đoạn 1 (DACN), nhóm đã bước đầu kiểm chứng tính khả thi kỹ thuật của bốn mảng
+trọng tâm: phần logic cờ chiến thuật $6 \times 6$ tách rời hoàn toàn khỏi đồ họa, hai dòng tác
+nhân AI \textbf{Hybrid Bot} (Minimax, mạng chính sách PPO và Residual NNUE) và
+\textbf{LLM Bot} (tập luật tường minh), hệ thống trực tuyến theo mô hình Dedicated Server thẩm
+quyền bằng ASP.NET Core trên Render kết hợp Supabase và WebSockets 
 
-Tuy nhiên, do phạm vi DACN tập trung vào khảo sát, kiến trúc và bản thử nghiệm, sản phẩm hiện vẫn còn sáu hạn chế chính cần giải quyết triệt để ở Giai đoạn 2:
+Tuy nhiên, do phạm vi DACN tập trung vào khảo sát, kiến trúc và bản thử nghiệm, sản phẩm hiện
+vẫn còn sáu hạn chế chính cần giải quyết triệt để ở Giai đoạn 2:
 \begin{enumerate}
-    \item \textbf{Chưa hoàn thiện xử lý sự cố mạng, luồng hết giờ/đầu hàng và tài khoản người chơi:} Hệ thống Multiplayer hiện chưa có cơ chế tự động kết nối lại (Reconnect) sau khi đứt mạng giữa trận; các sự kiện hết giờ (\texttt{OnlineTurnTimer.OnTimerExpired}), đầu hàng (\texttt{MSG\_SURRENDER}) và hết thời gian chờ ngắt kết nối mới dừng ở mức khung giao thức/sự kiện chưa tích hợp hoàn chỉnh tới \texttt{MatchManager} và UI; chưa tích hợp xác thực tài khoản (Google/Facebook) hay cơ sở dữ liệu đám mây.
-    \item \textbf{Chưa có hệ thống cạnh tranh xã hội và hoàn thiện giao diện phụ trợ:} Các tính năng ghép trận tự động, tính điểm xếp hạng Elo, bảng xếp hạng toàn cục, danh sách bạn bè, giao diện chuyên biệt cho khán giả, các mục cài đặt âm thanh/đồ họa, nối dữ liệu hiển thị danh sách quân bị tiêu diệt trong trận và hiệu ứng hình ảnh riêng cho sự kiện kích hoạt đòn bồi Surge cần được hoàn thiện ở Giai đoạn 2.
-    \item \textbf{Quy trình tùy biến nhân vật 3D mới ở màn hình thử nghiệm riêng và còn phụ thuộc môi trường Python cục bộ:} Dù toàn bộ quy trình từ sinh nhãn huấn luyện đến suy luận đã tự chủ hoàn toàn trên chuỗi mô hình mở, giao diện tùy biến hiện vẫn chạy ở màn thử nghiệm độc lập, chưa nối nút mở từ sảnh chính; đồng thời bộ xử lý ảnh vẫn chạy cục bộ trên máy có GPU rời nên cần đóng gói thành dịch vụ máy chủ hoặc chế độ rút gọn khi phát hành.
-    \item \textbf{Chưa áp dụng quy tắc hòa lặp thế cờ $3$ lần và cần tiếp tục cân bằng bộ tham số AP:} Hiện hệ thống mới giới hạn hòa theo tổng số lượt ($60$ lượt đi đơn) và giới hạn số lần bỏ lượt; đồng thời cần chuẩn hóa và cân bằng lại bộ tham số chi phí AP di chuyển giữa các quân di chuyển tầm xa (như Tượng và Xe) thông qua mô phỏng số lượng lớn trước khi phát hành chính thức.
-    \item \textbf{Chưa tối ưu đồ họa chuyên sâu và chưa kiểm thử người dùng quy mô lớn:} Chưa áp dụng các kỹ thuật gom lượt vẽ đồ họa (batching) và tái sử dụng đối tượng (object pooling) cho máy cấu hình thấp, chưa có màn hướng dẫn tương tác cho người mới làm quen với luật hợp thể và Surge, cũng như chưa thu thập khảo sát trải nghiệm từ cộng đồng người chơi thực tế.
-    \item \textbf{Hybrid Bot chưa vượt cấu hình Minimax cùng Residual NNUE thuần và chưa đấu trực tiếp với LLM Bot:} Ở thực nghiệm hiện tại, phần mạng chính sách của Hybrid Bot chưa mang lại lợi ích so với Minimax kết hợp Residual NNUE ở cùng độ sâu; LLM Bot mới được đấu thử với cấu hình Minimax cùng Residual NNUE thế hệ 8 ($31\%$ thắng so với $46\%$ trên $100$ trận) chứ chưa đấu trực tiếp với Hybrid Bot đầy đủ có mạng chính sách, và một số phép đo ở độ sâu 5, 6 mới chỉ có $20$ trận nên cần tăng số trận để có kết luận chắc chắn.
+    \item \textbf{Giới hạn hạ tầng thử nghiệm và các tính năng trực tuyến mở rộng:} Dù hệ thống
+        trực tuyến đã hoàn thiện máy chủ thẩm quyền, xác thực tài khoản, ghép trận theo Elo, đếm
+        giờ $60$ giây, đầu hàng và kết nối lại trong $60$ giây, bản hiện tại vẫn chạy trên một
+        tiến trình máy chủ đơn ở gói miễn phí Render nên phát sinh trễ khởi động nguội
+        $30$--$60$ giây sau $15$ phút nhàn rỗi và chưa chịu lỗi nếu máy chủ khởi động lại giữa
+        trận. Ngoài ra, hệ thống chưa hỗ trợ đấu lại ngay sau trận, cầu hòa, đổi phe Trắng/Đen
+        trong phòng tùy chỉnh, lưu trữ đội hình trên đám mây, cũng như chưa mở giao diện tra cứu
+        lịch sử trận đấu và bảng xếp hạng toàn cục; phép đo mạng hiện mới ở quy mô thăm dò $10$
+        gói tin ping qua WebSockets.
+    \item \textbf{Chưa có tính năng xã hội và hoàn thiện giao diện phụ trợ:} Danh sách bạn bè
+        (mời đấu trực tiếp), lưu lịch sử trò chuyện lâu dài vào cơ sở dữ liệu, giao diện lớp phủ
+        chuyên biệt cho khán giả, các mục cài đặt âm thanh/đồ họa, nối dữ liệu hiển thị danh
+        sách quân bị tiêu diệt trong trận và hiệu ứng hình ảnh riêng cho sự kiện kích hoạt đòn
+        bồi Surge cần được hoàn thiện ở Giai đoạn 2.
+    \item \textbf{Quy trình tùy biến nhân vật 3D mới ở màn hình thử nghiệm riêng và còn phụ
+        thuộc môi trường Python cục bộ:} Dù toàn bộ quy trình từ sinh nhãn huấn luyện đến suy
+        luận đã tự chủ hoàn toàn trên chuỗi mô hình mở, giao diện tùy biến hiện vẫn chạy ở màn
+        thử nghiệm độc lập, chưa nối nút mở từ sảnh chính; đồng thời bộ xử lý ảnh vẫn chạy cục
+        bộ trên máy có GPU rời nên cần đóng gói thành dịch vụ máy chủ hoặc chế độ rút gọn khi
+        phát hành.
+    % \item \textbf{Chưa áp dụng quy tắc hòa lặp thế cờ $3$ lần và cần tiếp tục cân bằng bộ tham
+    %     số AP:} Hiện hệ thống mới giới hạn hòa theo tổng số lượt ($60$ lượt đi đơn) và giới hạn
+    %     số lần bỏ lượt; đồng thời cần chuẩn hóa và cân bằng lại bộ tham số chi phí AP di chuyển
+    %     giữa các quân di chuyển tầm xa (như Tượng và Xe) thông qua mô phỏng số lượng lớn trước
+    %     khi phát hành chính thức.
+    \item \textbf{Chưa tối ưu đồ họa chuyên sâu và chưa kiểm thử người dùng quy mô lớn:} Chưa áp
+        dụng các kỹ thuật gom lượt vẽ đồ họa (batching) và tái sử dụng đối tượng (object
+        pooling) cho máy cấu hình thấp, chưa có màn hướng dẫn tương tác cho người mới làm quen
+        với luật hợp thể và Surge, cũng như chưa thu thập khảo sát trải nghiệm từ cộng đồng
+        người chơi thực tế.
+    \item \textbf{Hybrid Bot chưa vượt cấu hình Minimax kết hợp Residual NNUE và một số phép đo ở độ
+        sâu lớn còn ít trận:} Ở thực nghiệm hiện tại, phần mạng chính sách của Hybrid Bot chưa
+        mang lại lợi ích so với Minimax kết hợp Residual NNUE ở cùng độ sâu; khi đối đầu trực
+        tiếp với LLM Bot ở độ sâu 4 ($100$ trận), Hybrid Bot thắng $50.00\%$, hòa $25.00\%$
+        và thua $25.00\%$ nhưng trong cùng phiên đối đầu này chậm hơn gấp $14.9$ lần
+        ($208\text{ ms}$ so với $14\text{ ms}$ mỗi nước). Ngoài ra, một số phép đo ở độ sâu 5, 6
+        mới chỉ có $20$ trận nên cần tăng số trận để có kết luận chắc chắn.
 \end{enumerate}
 
 \subsection{Kế hoạch triển khai giai đoạn 2 -- Đồ án tốt nghiệp (DATN)}
-Nếu Giai đoạn 1 (DACN) là chặng \textit{nghiên cứu, đánh giá và kiểm chứng bản thử nghiệm}, thì \textbf{Giai đoạn 2 (DATN -- dự kiến 16 tuần, từ Tuần 16 đến Tuần 31)} hướng thẳng tới mục tiêu \textbf{hoàn thiện sản phẩm đạt chất lượng phát hành công khai} trên nền tảng PC (itch.io / Steam Demo). Hình \ref{fig:roadmap_gantt} và Bảng \ref{tab:stage2_plan} mô tả lộ trình chuyển tiếp liền mạch giữa hai giai đoạn.
+Nếu Giai đoạn 1 (DACN) là chặng \textit{nghiên cứu, đánh giá và kiểm chứng bản thử nghiệm}, thì
+\textbf{Giai đoạn 2 (DATN -- dự kiến 15 tuần)} hướng thẳng tới mục tiêu
+\textbf{hoàn thiện sản phẩm đạt chất lượng bản thử nghiệm công khai} trên nền tảng PC (itch.io
+/ Steam Demo). Hình \ref{fig:roadmap_gantt} tổng hợp lộ trình Giai đoạn 2 theo $7$ phần công việc
+gối đầu nhau (mỗi phần kéo dài $3$ tuần), và Bảng \ref{tab:stage2_plan} trình bày kế hoạch chi
+tiết theo từng tuần.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Diagrams/images/chart_roadmap_gantt.png}
-    \caption{Lộ trình tổng thể hai giai đoạn từ Đồ án chuyên ngành (Tuần 1--15) sang Đồ án tốt nghiệp (Tuần 16--31)}
+    \caption{Biểu đồ Gantt kế hoạch triển khai giai đoạn 2 (Đồ án tốt nghiệp, Tuần 1--15)}
     \label{fig:roadmap_gantt}
 \end{figure}
 
 {\small
-\begin{longtable}{|L{2.5cm}|L{2.0cm}|L{5.7cm}|L{4.7cm}|}
-    \caption{Kế hoạch chi tiết triển khai giai đoạn 2 (Đồ án tốt nghiệp -- DATN) hướng tới hoàn thiện và phát hành}
+\begin{longtable}{|C{1.4cm}|L{8.1cm}|L{5.6cm}|}
+    \caption{Kế hoạch chi tiết từng tuần cho giai đoạn 2 hướng tới hoàn thiện và phát hành}
     \label{tab:stage2_plan} \\
     \hline
-    \textbf{Giai đoạn con} & \textbf{Mốc thời gian} & \textbf{Hạng mục công việc trọng tâm} & \textbf{Kết quả đầu ra dự kiến} \\
+    \textbf{Tuần} &
+        \textbf{Hạng mục công việc trọng tâm} &
+        \textbf{Kết quả đầu ra dự kiến} \\
     \hline
     \endfirsthead
     \hline
-    \textbf{Giai đoạn con} & \textbf{Mốc thời gian} & \textbf{Hạng mục công việc trọng tâm} & \textbf{Kết quả đầu ra dự kiến} \\
+    \textbf{Tuần} &
+        \textbf{Hạng mục công việc trọng tâm} &
+        \textbf{Kết quả đầu ra dự kiến} \\
     \hline
     \endhead
     \hline
     \endfoot
-        Pha 2.1: Hạ tầng tài khoản và dữ liệu đám mây & Tuần 16 -- 19 & Tích hợp đăng nhập tài khoản (Google/Facebook); thiết kế cơ sở dữ liệu đám mây lưu hồ sơ người chơi, đội hình, lịch sử đấu và thông số nhân vật 3D. & Hệ thống tài khoản đa thiết bị, lưu trữ đám mây thay thế lưu cục bộ đơn lẻ, lược đồ cơ sở dữ liệu hoàn chỉnh. \\
+        Tuần 1 &
+            \textbf{[Phần 1]} Chuyển máy chủ đấu trực tuyến sang hạ tầng chạy thường trực để loại
+            bỏ trễ khởi động nguội $30$--$60$ giây; bổ sung giới hạn tốc độ yêu cầu và cơ chế lưu
+            giữ trạng thái phòng khi khởi động lại. &
+            Máy chủ trực tuyến vận hành liên tục, không còn trễ khởi động nguội và bảo toàn phiên
+            đấu khi khởi động lại. \\
         \hline
-        Pha 2.2: Ổn định mạng, Matchmaking và Elo & Tuần 18 -- 22 & Hoàn thiện xử lý timeout, grace period và cơ chế Reconnect đồng bộ lại toàn bộ \texttt{GameState}; xây dựng hàng đợi ghép trận tự động (Matchmaking) và thuật toán tính điểm Elo; cân nhắc nâng cấp kiến trúc kiểm soát chống gian lận phía server (Authoritative Validation). & Chế độ Đấu hạng (Ranked PvP Online) ổn định trước sự cố ngắt mạng; vượt qua kiểm thử mô phỏng rớt gói $5\%$--$10\%$. \\
+        Tuần 2 &
+            \textbf{[Phần 1]} Bổ sung tính năng đấu lại ngay sau trận, cầu hòa và đổi phe
+            Trắng/Đen trong phòng tùy chỉnh. &
+            Luồng phòng đấu và tương tác trong trận trực tuyến có đầy đủ các tùy chọn thi đấu. \\
         \hline
-        Pha 2.3: Hệ thống xã hội và hoàn thiện luật chơi & Tuần 21 -- 24 & Xây dựng bảng xếp hạng, danh sách bạn bè (mời đấu trực tiếp), xem lại đội hình; bổ sung luật hòa lặp thế cờ $3$ lần và hoàn thiện chế độ Khán giả nâng cao (xem lại trận đấu và giao diện khán giả). & Màn hình bảng xếp hạng, tính năng bạn bè, lịch sử trận đấu và bộ luật hoàn chỉnh không còn tình huống biên chưa xử lý. \\
+        Tuần 3 &
+            \textbf{[Phần 1]} Kiểm thử chịu tải với nhiều phòng đấu đồng thời; đo độ trễ truyền tải
+            gói tin nước đi thực tế (tối thiểu $100$ nước đi cho mỗi kịch bản) kết hợp mô phỏng rớt
+            gói $5\%$--$10\%$. &
+            Bộ số liệu kiểm thử chịu tải và độ trễ gói tin nước đi thực tế đạt ngưỡng dưới
+            $150\text{ ms}$. \\
         \hline
-        Pha 2.4: Cân bằng AI, tối ưu hóa và hướng dẫn tân thủ & Tuần 23 -- 27 & Cải thiện \textbf{Hybrid Bot} để mạng chính sách mang lại lợi ích rõ rệt so với Residual NNUE kết hợp Minimax thuần và tổ chức đối đầu trực tiếp giữa Hybrid Bot với \textbf{LLM Bot}; phân tầng độ khó cho chế độ đấu với máy dựa trên các cấu hình của hai tác nhân này; chạy mô phỏng trên $10{,}000$ ván để cân bằng tỷ lệ thắng đi trước/đi sau và chi phí AP/điểm đội hình; tối ưu đồ họa và bộ nhớ cho máy cấu hình thấp; xây dựng màn hướng dẫn tương tác cho người mới. & Báo cáo đo đạc hiệu năng trước/sau tối ưu (duy trì từ $60$ khung hình/giây trên máy cấu hình thấp); các mức độ khó AI cân bằng; màn hướng dẫn tân thủ. \\
+        Tuần 4 &
+            \textbf{[Phần 2]} Thiết kế lược đồ và triển khai đồng bộ, quản lý đội hình đa thiết bị
+            trên cơ sở dữ liệu Supabase; xây dựng danh sách bạn bè và mời đấu trực tiếp. &
+            Người chơi đồng bộ được đội hình trên nhiều thiết bị, kết bạn và mời đấu trực tiếp. \\
         \hline
-        Pha 2.5: Đóng gói tùy biến 3D, thử nghiệm người dùng và phát hành & Tuần 26 -- 31 & Nối màn hình tùy biến nhân vật 3D vào sảnh chính và hồ sơ người chơi, đồng thời đóng gói bộ xử lý ảnh trên máy chủ có GPU (kèm chế độ dự phòng nhẹ khi không có kết nối mạng); tổ chức thử nghiệm mở với tối thiểu $50$ người chơi thực tế để thu thập dữ liệu phản hồi và bảng hỏi trải nghiệm; sửa lỗi cuối cùng và phát hành bản cài đặt Windows hoàn chỉnh. & Bản phát hành công khai trên itch.io / Steam Demo; tập dữ liệu khảo sát người dùng và báo cáo khóa luận tốt nghiệp hoàn chỉnh. \\
+        Tuần 5 &
+            \textbf{[Phần 2]} Xây dựng giao diện tra cứu lịch sử trận đấu (kèm xem lại diễn biến
+            nước đi) và bảng xếp hạng toàn cục theo điểm Elo. \textbf{[Phần 3]} Bổ sung quy tắc
+            hòa lặp thế cờ $3$ lần vào lõi xử lý luật chơi. &
+            Người chơi tra cứu được lịch sử đấu và thứ hạng Elo; bộ luật xử lý được tình huống lặp
+            thế cờ $3$ lần. \\
+        \hline
+        Tuần 6 &
+            \textbf{[Phần 2]} Hoàn thiện lưu trữ lịch sử trò chuyện lâu dài và kiểm thử đồng bộ đa
+            thiết bị theo các kịch bản chuyển máy và ngắt kết nối. \textbf{[Phần 3]} Chạy mô phỏng
+            $10{,}000$ ván tự đấu để khảo sát tỷ lệ thắng đi trước/đi sau và chi phí AP của quân
+            tầm xa (Tượng, Xe). &
+            Dữ liệu trò chuyện lưu trữ bền vững, đồng bộ ổn định khi mất mạng; có báo cáo phân
+            tích mất cân bằng AP trên $10{,}000$ ván. \\
+        \hline
+        Tuần 7 &
+            \textbf{[Phần 3]} Tinh chỉnh chi phí AP, điểm đội hình và chạy lại kiểm chứng đối xứng
+            trên $10{,}000$ ván để chốt bộ tham số luật chơi. \textbf{[Phần 4]} Hoàn thiện giao
+            diện quan sát trận đấu dành cho khán giả, đồng bộ hiển thị danh sách quân bị tiêu diệt
+            và hiệu ứng riêng cho đòn bồi Surge. &
+            Chốt bộ tham số luật chơi cân bằng cho giai đoạn huấn luyện AI; hoàn thiện giao diện
+            khán giả và hiệu ứng Surge. \\
+        \hline
+        Tuần 8 &
+            \textbf{[Phần 4]} Hoàn thiện hộp thoại cài đặt âm thanh/đồ họa chi tiết và màn hướng
+            dẫn tương tác cho người mới (luật hợp thể và đòn bồi Surge). \textbf{[Phần 5]} Cải
+            thiện cơ chế kết hợp mạng chính sách PPO của Hybrid Bot (vượt cấu hình Minimax kết hợp
+            Residual NNUE) và tối ưu chi phí suy luận tìm kiếm để giảm độ trễ từ $208\text{ ms}$/nước
+            xuống ngưỡng phục vụ trực tuyến. &
+            Hộp thoại cài đặt và màn hướng dẫn tân thủ hoàn chỉnh; có phiên bản Hybrid Bot cải thiện
+            cả sức mạnh lẫn tốc độ trên bộ luật mới. \\
+        \hline
+        Tuần 9 &
+            \textbf{[Phần 4]} Áp dụng kỹ thuật gộp lệnh vẽ (batching) và tái sử dụng đối tượng
+            (object pooling) cho máy cấu hình thấp. \textbf{[Phần 5]} Mở rộng thực nghiệm AI ở độ
+            sâu $5$--$6$ lên tối thiểu $100$ trận mỗi cặp (thay mức $20$ trận cũ) và cho Hybrid Bot
+            bản cải tiến đối đầu trực tiếp với LLM Bot. &
+            Đạt tối thiểu $60$ khung hình/giây ở độ phân giải 1080p trên cấu hình phổ thông tham
+            chiếu (CPU 4 nhân, đồ họa tích hợp, 8 GB RAM); đủ mẫu thống kê AI ở độ sâu lớn. \\
+        \hline
+        Tuần 10 &
+            \textbf{[Phần 5]} Phân tầng các mức độ khó AI cho chế độ đấu với máy dựa trên số liệu
+            đối chứng thực nghiệm của Hybrid Bot và LLM Bot. \textbf{[Phần 6]} Tích hợp màn hình
+            tùy biến nhân vật 3D vào sảnh chính và hồ sơ người chơi; đo trực tiếp sai số tổng hợp
+            Student--Teacher trên tập kiểm thử độc lập hoàn toàn. &
+            Các mức độ khó AI được phân tầng rõ ràng theo số liệu thực nghiệm; có kết quả kiểm
+            định độc lập sai số tổng hợp 3D. \\
+        \hline
+        Tuần 11 &
+            \textbf{[Phần 6]} Tinh chỉnh mô hình (nếu sai số kiểm định vượt ngưỡng); đóng gói bộ xử
+            lý ảnh tùy biến 3D thành dịch vụ chạy trên máy chủ có GPU và xây dựng chế độ dự phòng
+            ngoại tuyến (dùng bộ thanh trượt hình thái ONNX nhẹ cục bộ khi mất mạng hoặc máy chủ quá
+            tải). &
+            Quy trình tùy biến 3D vận hành độc lập qua dịch vụ GPU từ xa kèm cơ chế dự phòng ngoại
+            tuyến. \\
+        \hline
+        Tuần 12 &
+            \textbf{[Phần 6]} Kiểm thử tích hợp toàn bộ luồng tùy biến nhân vật 3D trong hồ sơ và
+            phòng đấu trực tuyến; hoàn thiện bản dựng thử nghiệm nội bộ trước khi mở cho cộng đồng. &
+            Bản dựng ứng dụng ổn định, sẵn sàng cho đợt thử nghiệm người chơi thực tế. \\
+        \hline
+        Tuần 13 &
+            \textbf{[Phần 7]} Tổ chức đợt thử nghiệm mở cho tối thiểu $50$ người chơi thực tế và thu
+            thập dữ liệu phản hồi qua bảng hỏi trải nghiệm người dùng. &
+            Hoàn tất thu thập dữ liệu sử dụng thực tế và bảng hỏi đánh giá từ tối thiểu $50$ người
+            chơi. \\
+        \hline
+        Tuần 14 &
+            \textbf{[Phần 7]} Tổng hợp phân tích phản hồi người chơi, sửa các lỗi phát sinh từ đợt
+            thử nghiệm và nộp kiểm duyệt bản thử nghiệm trên kênh phát hành (itch.io / Steam Demo). &
+            Danh sách lỗi sau thử nghiệm được xử lý; bản dựng hoàn tất bước nộp kiểm duyệt phát
+            hành. \\
+        \hline
+        Tuần 15 &
+            \textbf{[Phần 7]} Phát hành bản thử nghiệm công khai cho Windows trên itch.io (và hoàn
+            tất trang Steam Demo sau khi qua kiểm duyệt) cùng báo cáo Đồ án tốt nghiệp (DATN) hoàn
+            chỉnh. &
+            Bản phát hành thử nghiệm công khai trên itch.io / Steam Demo và báo cáo Đồ án tốt nghiệp
+            (DATN) hoàn chỉnh. \\
 \end{longtable}
 }

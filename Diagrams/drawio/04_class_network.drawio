@@ -1,72 +1,146 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <mxfile host="app.diagrams.net" type="device">
-  <diagram id="page1" name="Class Diagram Multiplayer">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+  <diagram id="page1" name="Kiến trúc thành phần Multiplayer">
+    <mxGraphModel dx="1360" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="780" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="osm" value="OnlineSessionManager&#10;---&#10;NetworkRunner (GameMode.Shared)&#10;White/Black/Spectators, MatchSeed&#10;CreateRoomAsync(), JoinRoomAsync()&#10;SendMove(), OnReliableDataReceived()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="380" y="40" width="320" height="130" as="geometry" />
+
+        <!-- Title -->
+        <mxCell id="title" value="LƯỢC ĐỒ THÀNH PHẦN HỆ THỐNG NHIỀU NGƯỜI CHƠI TRỰC TUYẾN (DEDICATED SERVER &amp; SUPABASE)" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontFamily=Helvetica;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="120" y="15" width="1120" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="odbn" value="OnlineDataBroadcastNetwork&#10;---&#10;_reliableSeq, Inbound Events&#10;OnHandleReliableDataReceived()&#10;SendMove(), SendSurrender()&#10;CreateBroadcastDataHandler()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="380" y="230" width="320" height="130" as="geometry" />
+
+        <!-- Group 1: Unity Client -->
+        <mxCell id="grp_client" value="MÁY KHÁCH UNITY (CLIENT)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=10;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="65" width="320" height="670" as="geometry" />
         </mxCell>
-        <mxCell id="idb" value="&lt;&lt;enum&gt;&gt;&#10;BroadcastDataIdentifierByte&#10;---&#10;MSG_SLOTS_UPDATE..MSG_REQUEST_SLOT_SYNC&#10;(MSG_START_MATCH = 2 [reserved])" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="760" y="240" width="300" height="95" as="geometry" />
+        <mxCell id="c_ui" value="&lt;b&gt;Giao diện Sảnh, Phòng chờ &amp;amp; Trận đấu 3D&lt;/b&gt;&lt;br&gt;Tạo/vào phòng mã 6 ký tự, ghép trận,&lt;br&gt;khán giả xem trực tiếp, trò chuyện" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="55" y="120" width="270" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="bdh" value="BroadcastDataHandler (abstract)&#10;---&#10;HandleData(runner, sender, key)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="390" y="420" width="290" height="70" as="geometry" />
+        <mxCell id="c_hint" value="&lt;b&gt;Bộ kiểm tra cục bộ gợi ý nước đi&lt;/b&gt;&lt;br&gt;Chỉ tô sáng ô hợp lệ để xem trước;&lt;br&gt;chờ phản hồi chính thức từ máy chủ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="55" y="245" width="270" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="h1" value="BroadcastMoveDataHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="80" y="550" width="200" height="55" as="geometry" />
+        <mxCell id="c_ws" value="&lt;b&gt;Bộ kết nối WebSockets (JSON)&lt;/b&gt;&lt;br&gt;Gửi lệnh nước đi/đội hình, nhận chuỗi sự kiện&lt;br&gt;kèm bản sao trạng thái đầy đủ (Snapshot)&lt;br&gt;đưa vào hàng đợi diễn hoạt 3D" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="55" y="375" width="270" height="115" as="geometry" />
         </mxCell>
-        <mxCell id="h2" value="BroadcastSlotsUpdateDataHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="300" y="550" width="220" height="55" as="geometry" />
+        <mxCell id="c_http" value="&lt;b&gt;Dịch vụ gọi HTTP / OAuth 2.0&lt;/b&gt;&lt;br&gt;Đăng nhập Google/Facebook, làm mới JWT,&lt;br&gt;đồng bộ hồ sơ &amp;amp; kiểm tra máy chủ sẵn sàng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="55" y="540" width="270" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="h3" value="BroadcastReady/SquadDataHandlers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="540" y="550" width="230" height="55" as="geometry" />
+
+        <!-- Group 2: Dedicated Server -->
+        <mxCell id="grp_server" value="DEDICATED SERVER — ASP.NET CORE (.NET 10, DOCKER TRÊN RENDER)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=10;fillColor=#ecfdf5;strokeColor=#047857;strokeWidth=2;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#064e3b;" vertex="1" parent="1">
+          <mxGeometry x="430" y="65" width="520" height="670" as="geometry" />
         </mxCell>
-        <mxCell id="h4" value="BroadcastMatchInit/SurrenderHandlers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="790" y="550" width="240" height="55" as="geometry" />
+        <mxCell id="s_ws" value="&lt;b&gt;Cổng WebSockets &amp;amp; Quản lý phiên&lt;/b&gt;&lt;br&gt;Xác thực JWT khi mở kết nối,&lt;br&gt;1 phiên duy nhất/tài khoản,&lt;br&gt;Heartbeat 5s / Timeout 15s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="455" y="120" width="230" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="nc" value="NetworkController (NetworkBehaviour)&#10;(IMoveInputProvider)&#10;UniTaskCompletionSource&lt;MoveCommand&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="120" width="270" height="90" as="geometry" />
+        <mxCell id="s_http" value="&lt;b&gt;Tầng HTTP API&lt;/b&gt;&lt;br&gt;Quản lý hồ sơ người chơi,&lt;br&gt;ảnh đại diện, kiểm tra hoạt động&lt;br&gt;(Health Check)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#059669;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="710" y="120" width="215" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="ols" value="OnlineLocalMoveSender&#10;(Wraps RaycastController)&#10;(IMoveInputProvider)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="260" width="270" height="80" as="geometry" />
+        <mxCell id="s_router" value="&lt;b&gt;Bộ định tuyến bản tin JSON&lt;/b&gt;&lt;br&gt;Phân loại yêu cầu phòng đấu,&lt;br&gt;ghép trận, nước đi, đầu hàng, trò chuyện" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#059669;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="455" y="255" width="230" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="pvp" value="PvPOnlModeBootstrapper&#10;+ OnlineTurnTimer (60s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="770" y="60" width="280" height="100" as="geometry" />
+        <mxCell id="s_mm" value="&lt;b&gt;Hàng đợi ghép trận Elo&lt;/b&gt;&lt;br&gt;Đấu thường &amp;amp; Đấu hạng;&lt;br&gt;quét mỗi 1s (biên độ ±100,&lt;br&gt;nới +50 sau mỗi 10s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#059669;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="710" y="255" width="215" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="composes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="osm" target="odbn">
+        <mxCell id="s_room" value="&lt;b&gt;Quản lý Phòng đấu (Hàng đợi xử lý tuần tự từng lệnh)&lt;/b&gt;&lt;br&gt;Loại bỏ xung đột thao tác đồng thời • Đồng hồ lượt 60s • Tạm dừng chờ kết nối lại 60s&lt;br&gt;Tách riêng kênh trò chuyện khán giả (giữ tối đa 50 tin) • Tăng số thứ tự sự kiện (seq)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#047857;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="455" y="380" width="470" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="s_core" value="&lt;b&gt;Lõi logic trò chơi C# thuần dùng chung (Độc lập Unity)&lt;/b&gt;&lt;br&gt;Kiểm định ngân sách đội hình 12 điểm • Sinh 1–2 vật cản trung tuyến &amp;amp; đặt 2 Vua&lt;br&gt;Thẩm định nước đi, hợp thể, khiên, đòn bồi Surge • Phát chuỗi sự kiện + State Snapshot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=2;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="455" y="525" width="470" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="s_note" value="Tái sử dụng trực tiếp khối logic C# thuần từ tầng Core — không cần bản chạy Unity không giao diện" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontFamily=Helvetica;fontColor=#92400e;" vertex="1" parent="1">
+          <mxGeometry x="455" y="655" width="470" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Group 3: Supabase -->
+        <mxCell id="grp_supa" value="HỆ SINH THÁI SUPABASE" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=10;fillColor=#f5f3ff;strokeColor=#6d28d9;strokeWidth=2;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#4c1d95;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="65" width="300" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="db_auth" value="&lt;b&gt;Xác thực OAuth 2.0 &amp;amp; JWT&lt;/b&gt;&lt;br&gt;Đăng nhập Google, Facebook;&lt;br&gt;cấp và kiểm định mã phiên JWT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#6d28d9;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="135" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="db_pg" value="&lt;b&gt;Cơ sở dữ liệu PostgreSQL&lt;/b&gt;&lt;br&gt;Lưu hồ sơ người chơi, điểm Elo,&lt;br&gt;kết quả ván đấu (chỉ máy chủ ghi Elo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="310" width="250" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="db_storage" value="&lt;b&gt;Kho lưu trữ ảnh đại diện (Storage)&lt;/b&gt;&lt;br&gt;Lưu và phục vụ ảnh đại diện người chơi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="495" width="250" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Internal Client Edges -->
+        <mxCell id="e_c1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;" edge="1" parent="1" source="c_ui" target="c_hint">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="routes by byte[0]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="odbn" target="idb">
+        <mxCell id="e_c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;" edge="1" parent="1" source="c_hint" target="c_ws">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="factory creates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;html=1;strokeColor=#475569;fontSize=11;" edge="1" parent="1" source="odbn" target="bdh">
+
+        <!-- Internal Server Edges -->
+        <mxCell id="e_s1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;" edge="1" parent="1" source="s_ws" target="s_router">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="h1" target="bdh">
+        <mxCell id="e_s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;" edge="1" parent="1" source="s_router" target="s_mm">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="h2" target="bdh">
+        <mxCell id="e_s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;" edge="1" parent="1" source="s_router" target="s_room">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="h3" target="bdh">
+        <mxCell id="e_s4" value="Tạo phòng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;fontSize=11;" edge="1" parent="1" source="s_mm" target="s_room">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="h4" target="bdh">
+        <mxCell id="e_s5" value="Thẩm định &amp;amp; thực thi luật" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;" edge="1" parent="1" source="s_room" target="s_core">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e8" value="subscribes OnRemoteMove" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="nc" target="osm">
+
+        <!-- Cross-System Edges: Client <-> Server -->
+        <mxCell id="e_cs_ws" value="WebSockets (JSON)&lt;br&gt;2 chiều thời gian thực" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;endArrow=classic;strokeColor=#1d4ed8;strokeWidth=2;fontSize=11;fontStyle=1;" edge="1" parent="1" source="c_ws" target="s_ws">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="432" />
+              <mxPoint x="385" y="172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cs_http" value="HTTPS / REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;endArrow=classic;strokeColor=#334155;strokeWidth=1.5;fontSize=11;" edge="1" parent="1" source="c_http" target="s_http">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="590" />
+              <mxPoint x="370" y="695" />
+              <mxPoint x="985" y="695" />
+              <mxPoint x="985" y="95" />
+              <mxPoint x="817" y="95" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Cross-System Edges: Server <-> Supabase -->
+        <mxCell id="e_sd_auth" value="Kiểm định JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6d28d9;strokeWidth=1.5;fontSize=11;" edge="1" parent="1" source="s_http" target="db_auth">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e9" value="sends local move" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="ols" target="osm">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_sd_pg1" value="Đọc Elo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6d28d9;strokeWidth=1.5;fontSize=11;" edge="1" parent="1" source="s_mm" target="db_pg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="300" />
+              <mxPoint x="995" y="345" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e10" value="wires role" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;fontSize=11;" edge="1" parent="1" source="pvp" target="osm">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_sd_pg2" value="Ghi kết quả &amp;amp; Elo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6d28d9;strokeWidth=1.5;fontSize=11;" edge="1" parent="1" source="s_room" target="db_pg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="432" />
+              <mxPoint x="995" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sd_st" value="Ảnh đại diện" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#6d28d9;strokeWidth=1.5;fontSize=11;" edge="1" parent="1" source="s_http" target="db_storage">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="965" y="200" />
+              <mxPoint x="965" y="540" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
