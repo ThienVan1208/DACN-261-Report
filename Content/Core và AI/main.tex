@@ -329,36 +329,34 @@ hóa tầng (LN), hàm kích hoạt SiLU và Dropout.
 
 Đầu ra của mạng tách thành hai nhánh (Hình \ref{fig:sc_stage2_student}):
 \begin{itemize}
-    \item \textbf{Nhánh chính:} Dự đoán $108$ trọng số hình thái qua hàm chặn biên độ an toàn $\hat{w} = \alpha \cdot \tanh(\text{Linear}(512 \to 108))$, gồm $60$ thông số được tinh chỉnh ($9$ sọ--trán, $3$ cung mày, $11$ mắt--mí, $20$ mũi, $4$ gò má, $5$ môi khép và $8$ hàm--cằm) và $48$ thông số cố định về mặt giải phẫu (khóa dáng môi khép tự nhiên để tránh hở khe răng). Việc giữ đủ $108$ đầu ra giúp đồng nhất định dạng vector với bộ thanh trượt chỉnh tay của MPFB v2 trong Unity 6 và thuận tiện khi mở khóa thêm kênh ở Giai đoạn 2.
-    \item \textbf{Nhánh phụ (chỉ dùng lúc huấn luyện):} Dự đoán $3$ góc quay đầu $[\text{pitch}, \text{yaw}, \text{roll}]$ nhằm ép mạng tách biệt góc chụp camera khỏi cấu trúc xương mặt 3D.
+    \item \textbf{Nhánh chính:} Dự đoán $108$ trọng số hình thái qua phép chiếu tuyến tính kết hợp hàm giới hạn miền giá trị đầu ra $\hat{w} = 0.85 \cdot \tanh(W h + b)$ (với $h \in \mathbb{R}^{512}$ là vector đặc trưng ở tầng ẩn cuối), gồm $60$ thông số được tinh chỉnh ($9$ sọ--trán, $3$ cung mày, $11$ mắt--mí, $20$ mũi, $4$ gò má, $5$ môi khép và $8$ hàm--cằm) và $48$ thông số cố định về mặt giải phẫu (chẳng hạn các thông số độ mở miệng và dáng môi nghỉ nhằm giữ môi khép tự nhiên, tránh hở khe răng). Việc giữ đủ $108$ đầu ra giúp đồng nhất định dạng vector với bộ thanh trượt chỉnh tay của MPFB v2 trong Unity 6 và thuận tiện khi mở khóa thêm thông số ở Giai đoạn 2 của đồ án; trong quá trình chạy thực tế, $48$ thông số cố định luôn được gán trực tiếp về giá trị giải phẫu mặc định sau suy luận.
+    \item \textbf{Nhánh phụ (chỉ dùng lúc huấn luyện):} Dự đoán đồng thời $3$ góc quay đầu $[\text{pitch}, \text{yaw}, \text{roll}]$ theo nhãn tư thế thu được từ bộ giải Teacher (học đa nhiệm), giúp tầng biểu diễn chung nhận biết biến dạng phối cảnh do góc nghiêng đầu khi ước lượng hình thái xương mặt 3D.
 \end{itemize}
 
-Mạng được huấn luyện trong $60$ vòng (epoch) bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin) theo hàm mất mát tổng hợp sáu thành phần:
+Mạng được huấn luyện trong $60$ chu kỳ (epoch) bằng bộ tối ưu AdamW (giảm tốc độ học theo hàm cosin) theo hàm mất mát tổng hợp ba thành phần:
 \[
     \mathcal{L}_{\text{SC}} = \lambda_{w}\,\mathcal{L}_{w} +
     \lambda_{3\text{D}}\,\mathcal{L}_{3\text{D}} +
-    \lambda_{\text{cos}}\,\mathcal{L}_{\text{cos}} +
-    \lambda_{\text{mag}}\,\mathcal{L}_{\text{mag}} +
-    \lambda_{\text{lock}}\,\mathcal{L}_{\text{lock}} +
     \lambda_{\text{pose}}\,\mathcal{L}_{\text{pose}}
 \]
-trong đó từng thành phần đảm nhiệm một vai trò riêng (các trọng số $\lambda$ được cân chỉnh thực
-nghiệm để cân bằng thang đo giữa các thành phần):
+trong đó mỗi thành phần đảm nhiệm một mục tiêu rõ ràng (các hệ số $\lambda$ được cân chỉnh thực
+nghiệm để cân bằng thang đo giữa không gian thông số, không gian hình học $3\text{D}$ và góc quay đầu):
 \begin{itemize}
-    \item \textbf{$\mathcal{L}_{w}$ (Smooth L1 trên thông số):} Khớp trực tiếp $60$ thông số
-        hình thái với nhãn Teacher.
-    \item \textbf{$\mathcal{L}_{3\text{D}}$ (Smooth L1 theo mili-mét trên đỉnh lưới 3D):} Đo
-        trực tiếp sai lệch hình khối và ưu tiên các vùng dễ nhận diện (mũi, hàm--cằm, gò má,
-        viền mắt, trán), vì các thông số khác nhau tạo mức biến dạng 3D rất khác nhau.
-    \item \textbf{$\mathcal{L}_{\text{cos}}$ (mất mát tương đồng cosin):} Bảo toàn hướng biến
-        dạng nhằm giữ nét đặc trưng riêng của từng khuôn mặt.
-    \item \textbf{$\mathcal{L}_{\text{mag}}$ (Smooth L1 theo chuẩn $L_2$):} Giữ đúng độ lớn biến
-        dạng, ngăn hiện tượng mạng chọn phương án an toàn kéo mọi khuôn mặt về dạng trung bình.
-    \item \textbf{$\mathcal{L}_{\text{lock}}$ (MSE trên các thông số khóa):} Giữ cố định $48$
-        thông số khóa giải phẫu (như dáng môi khép tự nhiên) tại giá trị mặc định.
+    \item \textbf{$\mathcal{L}_{w}$ (Smooth L1 trên $60$ thông số tinh chỉnh):} Khớp trực tiếp
+        $60$ thông số hình thái với nhãn Teacher, giúp ổn định nghiệm khi nhiều thanh trượt có tác
+        động hình học chồng lấn cục bộ. Cả $\mathcal{L}_{w}$ lẫn $\mathcal{L}_{3\text{D}}$ đều
+        loại trừ $48$ thông số khóa giải phẫu khỏi phép tính mất mát, đồng nhất với việc gán cố
+        định chúng về giá trị mặc định sau suy luận.
+    \item \textbf{$\mathcal{L}_{3\text{D}}$ (Smooth L1 trên đỉnh lưới 3D):} Từ $60$
+        thông số dự đoán, hệ thống nhân tuyến tính với ma trận dịch chuyển đỉnh 3D của lưới mẫu
+        MPFB v2 ngay trong quá trình huấn luyện (giúp lan truyền ngược sai số hình học về cập nhật
+        trọng số mạng), rồi tính Smooth L1 theo từng tọa độ $(x, y, z)$ so với kết quả dựng từ bộ
+        nhãn $60$ thông số của Teacher, có nhân trọng số ưu tiên các vùng dễ nhận diện (mũi,
+        hàm--cằm, gò má, viền mắt, trán). Thành phần này cần thiết vì mỗi thông số hình thái tạo
+        ra mức dịch chuyển đỉnh 3D rất khác nhau.
     \item \textbf{$\mathcal{L}_{\text{pose}}$ (Smooth L1 trên góc đầu):} Giám sát nhánh phụ $3$
-        góc quay đầu để ép phần thân mạng phân tách biến dạng do góc chụp camera khỏi cấu trúc
-        xương mặt 3D.
+        góc quay đầu theo nhãn tư thế từ bộ giải Teacher, hỗ trợ phần thân mạng xử lý tốt hơn các
+        ảnh chân dung chụp nghiêng.
 \end{itemize}
 
 Khi xuất sang định dạng ONNX để chạy thực tế trong Unity 6, nhánh phụ dự đoán góc đầu và toàn bộ

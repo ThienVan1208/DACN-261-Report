@@ -20,10 +20,10 @@
         <mxCell id="n_head_aux" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;Nhánh phụ: 3 góc đầu&lt;/b&gt;&lt;br&gt;pitch, yaw, roll" vertex="1">
           <mxGeometry height="110" width="210" x="654" y="144" as="geometry"/>
         </mxCell>
-        <mxCell id="n_head_main" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;Nhánh chính: 108 kênh&lt;/b&gt;&lt;br&gt;60 tinh chỉnh + 48 khóa&lt;br&gt;giải phẫu" vertex="1">
+        <mxCell id="n_head_main" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;Nhánh chính&lt;/b&gt;&lt;br&gt;&lt;b&gt;(108 thông số)&lt;/b&gt;&lt;br&gt;60 tinh chỉnh + 48 khóa&lt;br&gt;giải phẫu" vertex="1">
           <mxGeometry height="136" width="210" x="654" y="300" as="geometry"/>
         </mxCell>
-        <mxCell id="n_loss" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;Hàm mất mát 6 thành phần&lt;/b&gt;&lt;br/&gt;Khớp 60 thông số, đỉnh 3D,&lt;br/&gt;hướng, biên độ, khóa 48 kênh&lt;br/&gt;giải phẫu và 3 góc quay đầu" vertex="1">
+        <mxCell id="n_loss" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;Hàm mất mát 3 thành phần&lt;/b&gt;&lt;br/&gt;Smooth L1 trên 60 thông số,&lt;br/&gt;vị trí đỉnh lưới 3D (mm)&lt;br/&gt;và 3 góc quay đầu" vertex="1">
           <mxGeometry height="144" width="276" x="942" y="126" as="geometry"/>
         </mxCell>
         <mxCell id="n_onnx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.3;fontSize=17.5;" value="&lt;b&gt;Mô hình Student ONNX&lt;/b&gt;&lt;br&gt;(8,71 MB mỗi giới tính)" vertex="1">
