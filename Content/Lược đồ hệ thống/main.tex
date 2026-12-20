@@ -15,19 +15,17 @@ $6 \times 6$. Kịch bản chi tiết của toàn bộ $12$ Use-case này đư�
 \end{figure}
 
 {\small
-\begin{longtable}{|L{2.5cm}|L{2.4cm}|L{5.3cm}|L{4.7cm}|}
+\begin{longtable}{|L{3.0cm}|L{6.6cm}|L{5.5cm}|}
     \caption{Đặc tả kịch bản cho 12 Use-case của hệ thống}
     \label{tab:usecase_specs} \\
     \hline
     \textbf{Use-case} &
-        \textbf{Tác nhân và tiền điều kiện} &
         \textbf{Luồng sự kiện chính} &
         \textbf{Luồng ngoại lệ và ràng buộc} \\
     \hline
     \endfirsthead
     \hline
     \textbf{Use-case} &
-        \textbf{Tác nhân và tiền điều kiện} &
         \textbf{Luồng sự kiện chính} &
         \textbf{Luồng ngoại lệ và ràng buộc} \\
     \hline
@@ -35,148 +33,193 @@ $6 \times 6$. Kịch bản chi tiết của toàn bộ $12$ Use-case này đư�
     \hline
     \endfoot
         UC01: Xây dựng và lưu đội hình &
-            Người chơi chính; đang ở màn hình chính. &
-            (1) Mở màn hình xây dựng đội hình; (2) Kéo thả quân cờ vào các ô trống thuộc hai
-            hàng sân nhà (12 ô, trừ ô đặt Vua cố định); (3) Hệ thống tự động tính tổng điểm đội
-            hình theo thời gian thực trong hạn mức $12$ điểm; (4) Nhấn Lưu để lưu cấu hình đội
-            hình xuống bộ nhớ máy. &
+            \begin{tabenumerate}
+                \item Mở màn hình xây dựng đội hình.
+                \item Kéo thả quân cờ vào các ô trống thuộc hai hàng sân nhà (12 ô, trừ ô đặt Vua
+                cố định).
+                \item Hệ thống tự động tính tổng điểm đội hình theo thời gian thực trong hạn mức
+                $12$ điểm.
+                \item Nhấn Lưu để lưu cấu hình đội hình xuống bộ nhớ máy.
+            \end{tabenumerate} &
             Nếu tổng điểm vượt quá hạn mức $12$, chọn loại quân không được phép bố trí sẵn trước
             trận (quân Hậu) hoặc đặt vào ô đã có quân/Vua, thao tác sẽ bị chặn kèm thông báo rõ
             ràng. \\
         \hline
         UC02: Cài đặt tên người chơi và hệ thống &
-            Người chơi chính; đang ở màn hình chính. &
-            (1) Mở hộp thoại Cài đặt từ màn hình chính; (2) Tại mục Cài đặt chung, nhập tên hiển
-            thị của người chơi và nhấn xác nhận; (3) Hệ thống loại bỏ khoảng trắng thừa, lưu cấu
-            hình xuống bộ nhớ máy và cập nhật ngay cho các phiên trực tuyến về sau. &
-            Nếu để trống hoặc chỉ nhập khoảng trắng, hệ thống tự động đặt tên mặc định là
-            ``Player''. Nếu việc đọc hoặc ghi tệp cấu hình gặp sự cố, hệ thống giữ nguyên tên
-            hiện hành mà không làm gián đoạn ứng dụng. Các nhóm tùy chọn đồ họa, âm thanh và
-            điều khiển hiện ở dạng khung chờ để mở rộng ở Giai đoạn 2. \\
+            \begin{tabenumerate}
+                \item Mở hộp thoại Cài đặt từ màn hình chính.
+                \item Tại mục Cài đặt chung, nhập tên hiển thị của người chơi và nhấn xác nhận.
+                \item Hệ thống loại bỏ khoảng trắng thừa, lưu cấu hình xuống bộ nhớ máy và cập nhật
+                ngay cho các phiên trực tuyến về sau.
+            \end{tabenumerate} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Nếu để trống hoặc chỉ nhập khoảng trắng, hệ thống tự động đặt tên mặc định là
+                ``Player''.
+                \item Nếu việc đọc hoặc ghi tệp cấu hình gặp sự cố, hệ thống giữ nguyên tên hiện
+                hành mà không làm gián đoạn ứng dụng.
+                \item Các nhóm tùy chọn đồ họa, âm thanh và điều khiển hiện ở dạng khung chờ để mở
+                rộng ở Giai đoạn 2.
+            \end{tabitemize} \\
         \hline
         UC03: Tùy biến nhân vật 3D từ ảnh chân dung (Màn thử nghiệm) &
-            Người chơi chính; đang mở màn hình thử nghiệm tùy biến và bộ xử lý ảnh cục bộ đã sẵn
-            sàng. &
-            (1) Chọn giới tính (Nam/Nữ) và tải lên ảnh chân dung 2D trên giao diện thử nghiệm;
-            (2) Hệ thống phân tích ảnh bằng bộ xử lý cục bộ để tái tạo hình khối khuôn mặt ($60$
-            thông số hình thái), chiếu màu da, khử bóng lệch và tạo độ nổi bề mặt lên mô hình
-            3D; (3) Hiển thị kết quả xem trước kèm màu mắt, màu tóc tự nhận diện và cho phép
-            tinh chỉnh thủ công khuôn mặt hoặc đổi giữa $14$ kiểu tóc 3D (cùng chế độ không
-            tóc). &
-            Nếu ảnh đầu vào không phát hiện được khuôn mặt hoặc quá trình phân tích gặp sự cố,
-            hệ thống giữ nguyên nhân vật mặc định và hiển thị thông báo lỗi mà không gây treo
-            ứng dụng. Ở Giai đoạn 1, tính năng dừng ở mức xem trước trên màn hình thử nghiệm độc
-            lập; việc nối từ màn hình chính và lưu/gắn nhân vật vào trận đấu sẽ hoàn thiện ở
-            Giai đoạn 2. \\
+            \begin{tabenumerate}
+                \item Chọn giới tính (Nam/Nữ) và tải lên ảnh chân dung 2D trên giao diện thử
+                nghiệm.
+                \item Hệ thống phân tích ảnh bằng bộ xử lý cục bộ để tái tạo hình khối khuôn mặt
+                ($60$ thông số hình thái), chiếu màu da, khử bóng lệch và tạo độ nổi bề mặt lên mô
+                hình 3D.
+                \item Hiển thị kết quả xem trước kèm màu mắt, màu tóc tự nhận diện và cho phép tinh
+                chỉnh thủ công khuôn mặt hoặc đổi giữa $14$ kiểu tóc 3D (cùng chế độ không tóc).
+            \end{tabenumerate} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Nếu ảnh đầu vào không phát hiện được khuôn mặt hoặc quá trình phân tích gặp
+                sự cố, hệ thống giữ nguyên nhân vật mặc định và hiển thị thông báo lỗi mà không gây
+                treo ứng dụng.
+                \item Ở Giai đoạn 1, tính năng dừng ở mức xem trước trên màn hình thử nghiệm độc
+                lập; việc nối từ màn hình chính và lưu/gắn nhân vật vào trận đấu sẽ hoàn thiện ở
+                Giai đoạn 2.
+            \end{tabitemize} \\
         \hline
         UC04: Đăng nhập tài khoản và quản lý phiên trực tuyến &
-            Người chơi chính; có kết nối Internet và đang ở màn hình sảnh chờ trực tuyến. &
-            (1) Đăng nhập qua Google hoặc Facebook thông qua Supabase Auth để nhận mã xác thực
-            JWT; (2) Máy khách thiết lập kết nối WebSockets tới Dedicated Server trên Render
-            và xác thực mã JWT bằng khóa công khai; (3) Hệ thống tự khởi tạo hoặc nạp hồ sơ
-            người chơi (tên hiển thị, ảnh đại diện, điểm Elo) và duy trì tín hiệu kiểm tra kết
-            nối định kỳ. &
-            Nếu tài khoản đăng nhập từ thiết bị khác, hệ thống tự ngắt phiên cũ để chỉ giữ duy
-            nhất một phiên hoạt động. Nếu máy chủ đang ở trạng thái ngủ trên gói miễn phí
-            Render, máy khách gửi yêu cầu đánh thức sớm và thông báo trạng thái kết nối. \\
+            \begin{tabenumerate}
+                \item Đăng nhập qua Google hoặc Facebook thông qua Supabase Auth để nhận mã xác
+                thực JWT.
+                \item Máy khách thiết lập kết nối WebSockets tới Dedicated Server trên Render và
+                xác thực mã JWT bằng khóa công khai.
+                \item Hệ thống tự khởi tạo hoặc nạp hồ sơ người chơi (tên hiển thị, ảnh đại diện,
+                điểm Elo) và duy trì tín hiệu kiểm tra kết nối định kỳ.
+            \end{tabenumerate} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Nếu tài khoản đăng nhập từ thiết bị khác, hệ thống tự ngắt phiên cũ để chỉ giữ
+                duy nhất một phiên hoạt động.
+                \item Nếu máy chủ đang ở trạng thái ngủ trên gói miễn phí Render, máy khách gửi yêu
+                cầu đánh thức sớm và thông báo trạng thái kết nối.
+            \end{tabitemize} \\
         \hline
         UC05: Tạo phòng tùy chỉnh, tham gia theo mã hoặc ghép trận tự động &
-            Người chơi chính, Đối thủ trực tuyến, Khán giả; đã đăng nhập và kết nối ổn định tới
-            Dedicated Server. &
-            (1) Với phòng tùy chỉnh: chủ phòng tạo mã phòng $6$ ký tự (mặc định cầm Trắng),
-            người chơi thứ hai nhập mã để vào cầm Đen, hoặc người xem nhập mã chọn vào vai trò
-            Khán giả; (2) Với ghép trận tự động: người chơi chọn Đấu thường hoặc Đấu hạng để vào
-            hàng đợi; máy chủ đọc điểm Elo từ cơ sở dữ liệu và tự ghép cặp mỗi giây (biên độ ban
-            đầu $\pm 100$ Elo, mở rộng $+50$ Elo sau mỗi $10$ giây chờ) rồi phân ngẫu nhiên phe
-            Trắng và Đen. &
-            Nếu mã phòng không tồn tại hoặc phòng tùy chỉnh đã đủ hai người chơi chính (khi
-            không chọn vào làm khán giả), máy chủ từ chối và trả thông báo rõ ràng. Riêng phòng
-            tùy chỉnh hiện chưa có nút đổi phe Trắng/Đen trong phòng chờ. \\
+            \begin{tabitemize}[itemsep=2pt]
+                \item Với phòng tùy chỉnh: chủ phòng tạo mã phòng $6$ ký tự (mặc định cầm Trắng),
+                người chơi thứ hai nhập mã để vào cầm Đen, hoặc người xem nhập mã chọn vào vai trò
+                Khán giả.
+                \item Với ghép trận tự động: người chơi chọn Đấu thường hoặc Đấu hạng để vào hàng
+                đợi; máy chủ đọc điểm Elo từ cơ sở dữ liệu và tự ghép cặp mỗi giây (biên độ ban đầu
+                $\pm 100$ Elo, mở rộng $+50$ Elo sau mỗi $10$ giây chờ) rồi phân ngẫu nhiên phe
+                Trắng và Đen.
+            \end{tabitemize} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Nếu mã phòng không tồn tại hoặc phòng tùy chỉnh đã đủ hai người chơi chính
+                (khi không chọn vào làm khán giả), máy chủ từ chối và trả thông báo rõ ràng.
+                \item Riêng phòng tùy chỉnh hiện chưa có nút đổi phe Trắng/Đen trong phòng chờ.
+            \end{tabitemize} \\
         \hline
         UC06: Xác nhận đội hình và sẵn sàng vào trận &
-            Người chơi chính, Đối thủ trực tuyến; đã vào cùng một phòng đấu. &
-            (1) Mỗi người chơi gửi đội hình cục bộ đã chọn (hạn mức $12$ điểm) lên máy chủ; (2)
-            Máy chủ tự kiểm định tính hợp lệ của đội hình và cập nhật trạng thái sẵn sàng cho cả
-            phòng; (3) Khi cả hai bên đều sẵn sàng, máy chủ tự sinh $1$--$2$ vật cản ngẫu nhiên
-            ở vùng trung tuyến, đặt quân Vua, khởi tạo bàn cờ và phát tín hiệu bắt đầu trận đấu
-            cho hai người chơi cùng khán giả. &
-            Đội hình vượt quá ngân sách $12$ điểm, chứa quân bị khóa mua trước trận hoặc đặt sai
-            vị trí sân nhà sẽ bị máy chủ từ chối; trận đấu chỉ bắt đầu khi cả hai người chơi
-            chính đều đã xác nhận đội hình hợp lệ và sẵn sàng. \\
+            \begin{tabenumerate}
+                \item Mỗi người chơi gửi đội hình cục bộ đã chọn (hạn mức $12$ điểm) lên máy chủ.
+                \item Máy chủ tự kiểm định tính hợp lệ của đội hình và cập nhật trạng thái sẵn sàng
+                cho cả phòng.
+                \item Khi cả hai bên đều sẵn sàng, máy chủ tự sinh $1$--$2$ vật cản ngẫu nhiên ở
+                vùng trung tuyến, đặt quân Vua, khởi tạo bàn cờ và phát tín hiệu bắt đầu trận đấu
+                cho hai người chơi cùng khán giả.
+            \end{tabenumerate} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Đội hình vượt quá ngân sách $12$ điểm, chứa quân bị khóa mua trước trận hoặc
+                đặt sai vị trí sân nhà sẽ bị máy chủ từ chối.
+                \item Trận đấu chỉ bắt đầu khi cả hai người chơi chính đều đã xác nhận đội hình hợp
+                lệ và sẵn sàng.
+            \end{tabitemize} \\
         \hline
         UC07: Đấu PvE với Bot AI &
-            Người chơi chính, Tác nhân AI (Hybrid Bot / LLM Bot); đang ở màn hình chính. &
-            (1) Chọn chế độ đấu với máy, chọn đối thủ AI (Hybrid Bot hoặc LLM Bot) và phe đi
-            trước hoặc đi sau; (2) Hệ thống nạp đội hình hai bên, đặt hai quân Vua cố định và
-            sinh ngẫu nhiên $1$--$2$ vật cản tại hai hàng ở giữa bàn cờ (vùng trung tuyến); (3)
-            Người chơi và tác nhân AI luân phiên thực hiện nước đi theo kịch bản UC10 cho đến
-            khi trận đấu kết thúc. &
-            Nếu người chơi chưa lưu đội hình riêng, hệ thống nạp đội hình mặc định hợp lệ trong
-            hạn mức $12$ điểm. Mọi nước đi do tác nhân AI tính toán đều được hệ thống kiểm tra
-            hợp lệ theo luật chơi trước khi thực thi. \\
+            \begin{tabenumerate}
+                \item Chọn chế độ đấu với máy, chọn đối thủ AI (Hybrid Bot hoặc LLM Bot) và phe đi
+                trước hoặc đi sau.
+                \item Hệ thống nạp đội hình hai bên, đặt hai quân Vua cố định và sinh ngẫu nhiên
+                $1$--$2$ vật cản tại hai hàng ở giữa bàn cờ (vùng trung tuyến).
+                \item Người chơi và tác nhân AI luân phiên thực hiện nước đi theo kịch bản UC10 cho
+                đến khi trận đấu kết thúc.
+            \end{tabenumerate} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Nếu người chơi chưa lưu đội hình riêng, hệ thống nạp đội hình mặc định hợp lệ
+                trong hạn mức $12$ điểm.
+                \item Mọi nước đi do tác nhân AI tính toán đều được hệ thống kiểm tra hợp lệ theo
+                luật chơi trước khi thực thi.
+            \end{tabitemize} \\
         \hline
         UC08: Đấu PvP Offline (Cùng máy) &
-            Người chơi chính, Người chơi 2; cả hai thao tác trên cùng một thiết bị. &
-            (1) Chọn chế độ đấu hai người trên cùng máy từ màn hình chính; (2) Hệ thống nạp đội
-            hình riêng cho từng phe (từ cấu hình đã lưu hoặc đội hình mặc định trong hạn mức
-            $12$ điểm) và khởi tạo vật cản tại hai hàng ở giữa bàn cờ; (3) Hai người chơi luân
-            phiên thực hiện nước đi theo kịch bản UC10; sau mỗi lần đổi lượt, bàn cờ tự động
-            xoay $180^\circ$ về đúng phía người chơi đang tới lượt. &
+            \begin{tabenumerate}
+                \item Chọn chế độ đấu hai người trên cùng máy từ màn hình chính.
+                \item Hệ thống nạp đội hình riêng cho từng phe (từ cấu hình đã lưu hoặc đội hình
+                mặc định trong hạn mức $12$ điểm) và khởi tạo vật cản tại hai hàng ở giữa bàn cờ.
+                \item Hai người chơi luân phiên thực hiện nước đi theo kịch bản UC10; sau mỗi lần
+                đổi lượt, bàn cờ tự động xoay $180^\circ$ về đúng phía người chơi đang tới lượt.
+            \end{tabenumerate} &
             Trong lúc bàn cờ đang xoay hoặc hoạt ảnh nước đi đang chạy, thao tác chọn ô tạm thời
             bị khóa để tránh bấm nhầm sang lượt đối thủ. \\
         \hline
         UC09: Đấu PvP trực tuyến trên máy chủ thẩm quyền &
-            Người chơi chính, Đối thủ trực tuyến; phòng đấu đã nhận tín hiệu khởi tạo trận từ
-            Dedicated Server. &
-            (1) Hệ thống tự xoay góc nhìn bàn cờ đúng phía từng người chơi và kết nối kênh
-            gửi/nhận nước đi qua WebSockets; (2) Khi tới lượt (trong giới hạn $60$ giây do máy
-            chủ đếm ngược), máy khách chỉ tô sáng các ô gợi ý hợp lệ rồi gửi lệnh nước đi dưới
-            dạng JSON lên máy chủ; (3) Máy chủ kiểm tra đúng lượt, thực thi luật chơi trên khối
-            logic C\# dùng chung, đặt lại đồng hồ lượt rồi phát tán chuỗi sự kiện kèm bản sao
-            trạng thái đầy đủ của bàn cờ cho hai người chơi và khán giả để diễn hoạt đồng bộ. &
-            Lệnh nước đi sai lượt hoặc vi phạm luật chơi đều bị máy chủ từ chối. Khi hết $60$
-            giây, máy chủ tự động bỏ lượt nếu còn lượt bỏ hoặc đang ở giai đoạn đòn bồi Surge,
-            ngược lại xử thua ngay. Nếu một người chơi rớt mạng giữa trận, phòng tạm dừng và chờ
-            kết nối lại tối đa $60$ giây trước khi xử thua do ngắt kết nối. \\
+            \begin{tabenumerate}
+                \item Hệ thống tự xoay góc nhìn bàn cờ đúng phía từng người chơi và kết nối kênh
+                gửi/nhận nước đi qua WebSockets.
+                \item Khi tới lượt (trong giới hạn $60$ giây do máy chủ đếm ngược), máy khách chỉ
+                tô sáng các ô gợi ý hợp lệ rồi gửi lệnh nước đi dưới dạng JSON lên máy chủ.
+                \item Máy chủ kiểm tra đúng lượt, thực thi luật chơi trên khối logic C\# dùng
+                chung, đặt lại đồng hồ lượt rồi phát tán chuỗi sự kiện kèm bản sao trạng thái đầy
+                đủ của bàn cờ cho hai người chơi và khán giả để diễn hoạt đồng bộ.
+            \end{tabenumerate} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Lệnh nước đi sai lượt hoặc vi phạm luật chơi đều bị máy chủ từ chối.
+                \item Khi hết $60$ giây, máy chủ tự động bỏ lượt nếu còn lượt bỏ hoặc đang ở giai
+                đoạn đòn bồi Surge, ngược lại xử thua ngay.
+                \item Nếu một người chơi rớt mạng giữa trận, phòng tạm dừng và chờ kết nối lại tối
+                đa $60$ giây trước khi xử thua do ngắt kết nối.
+            \end{tabitemize} \\
         \hline
         UC10: Di chuyển, Tấn công, Hợp thể và đòn bồi Surge &
-            Người chơi đang tới lượt hoặc Tác nhân AI (bao hàm bởi UC07, UC08, UC09); trận đấu
-            đang chờ nước đi. &
-            (1) Phe tới lượt chọn quân đồng minh và nước đi dự kiến (với người chơi, giao diện
-            tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ để chọn ô đích); (2) Hệ thống
-            kiểm tra tính hợp lệ, cập nhật trạng thái bàn cờ (gồm tương tác Khiên hộ mệnh, phong
-            cấp Tốt) và hiển thị kết quả nước đi lên giao diện; (3) Nếu vừa hợp thể và còn đủ
-            điểm hành động (AP), mở giai đoạn đòn bồi (Surge) cho phép đi thêm một nước hoặc kết
-            thúc lượt giữ AP; (4) Chuyển lượt, hoặc kết thúc trận (xử thắng khi tiêu diệt Vua
-            địch, xử thua khi phe tới lượt không còn nước đi hợp lệ và đã hết lượt bỏ, hoặc xử
-            hòa khi vượt quá $60$ lượt đi đơn). &
+            \begin{tabenumerate}
+                \item Phe tới lượt chọn quân đồng minh và nước đi dự kiến (với người chơi, giao
+                diện tô sáng các ô di chuyển, tấn công và hợp thể hợp lệ để chọn ô đích).
+                \item Hệ thống kiểm tra tính hợp lệ, cập nhật trạng thái bàn cờ (gồm tương tác Khiên
+                hộ mệnh, phong cấp Tốt) và hiển thị kết quả nước đi lên giao diện.
+                \item Nếu vừa hợp thể và còn đủ điểm hành động (AP), mở giai đoạn đòn bồi (Surge)
+                cho phép đi thêm một nước hoặc kết thúc lượt giữ AP.
+                \item Chuyển lượt, hoặc kết thúc trận (xử thắng khi tiêu diệt Vua địch, xử thua khi
+                phe tới lượt không còn nước đi hợp lệ và đã hết lượt bỏ, hoặc xử hòa khi vượt quá
+                $60$ lượt đi đơn).
+            \end{tabenumerate} &
             Các nước đi không đủ AP, quân di chuyển tầm xa đi xuyên vật cản, hợp thể hai quân
             cùng loại hoặc hợp thể lại quân đã từng hợp thể đều bị từ chối. \\
         \hline
         UC11: Bỏ lượt và Đầu hàng &
-            Người chơi đang tới lượt hoặc Tác nhân AI (mở rộng từ UC10; AI chỉ dùng Bỏ lượt);
-            trận đấu đang diễn ra. &
-            (1) Khi muốn giữ lại AP hoặc không có nước đi có lợi, phe tới lượt chọn hành động Bỏ
-            lượt để kết thúc lượt ngay; hệ thống trừ $1$ lần trong số lượt bỏ còn lại và chuyển
-            lượt; (2) Ở chế độ trực tuyến, người chơi có thể chọn Đầu hàng (hoặc rời phòng giữa
-            trận) để máy chủ kết thúc ván đấu ngay và cập nhật kết quả (kèm điểm Elo nếu là trận
-            Đấu hạng). &
-            Mỗi bên được bỏ lượt tối đa $3$ lần trong cả trận; khi đã hết quyền bỏ lượt, hành
-            động này bị chặn và nếu không còn nước đi hợp lệ nào khác, phe tới lượt bị xử thua.
-            Các tính năng mở rộng như cầu hòa hoặc đấu lại ngay sẽ được bổ sung ở Giai đoạn 2.
-            \\
+            \begin{tabitemize}[itemsep=2pt]
+                \item Khi muốn giữ lại AP hoặc không có nước đi có lợi, phe tới lượt chọn hành động
+                Bỏ lượt để kết thúc lượt ngay; hệ thống trừ $1$ lần trong số lượt bỏ còn lại và
+                chuyển lượt.
+                \item Ở chế độ trực tuyến, người chơi có thể chọn Đầu hàng (hoặc rời phòng giữa
+                trận) để máy chủ kết thúc ván đấu ngay và cập nhật kết quả (kèm điểm Elo nếu là trận
+                Đấu hạng).
+            \end{tabitemize} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Mỗi bên được bỏ lượt tối đa $3$ lần trong cả trận; khi đã hết quyền bỏ lượt,
+                hành động này bị chặn và nếu không còn nước đi hợp lệ nào khác, phe tới lượt bị xử
+                thua.
+                \item Các tính năng mở rộng như cầu hòa hoặc đấu lại ngay sẽ được bổ sung ở Giai
+                đoạn 2.
+            \end{tabitemize} \\
         \hline
         UC12: Quan sát trận đấu trực tiếp &
-            Khán giả; đã tham gia phòng trực tuyến ở vai trò khán giả (trước khi bắt đầu hoặc
-            khi trận đang diễn ra). &
-            (1) Khi vào phòng đang thi đấu, máy chủ lập tức gửi bản sao trạng thái đầy đủ của
-            bàn cờ, số thứ tự sự kiện hiện hành và thời gian lượt còn lại để khán giả đồng bộ
-            ngay; (2) Trong suốt trận đấu, máy khách khán giả khóa toàn bộ thao tác chọn ô, chỉ
-            nhận chuỗi sự kiện từ máy chủ để diễn hoạt trực tiếp và trò chuyện trên kênh riêng
-            dành cho khán giả. &
-            Khán giả không thể gửi lệnh nước đi và không thể nhắn tin vào kênh của hai người
-            chơi chính nhằm tránh gợi ý nước đi; giao diện lớp phủ chuyên biệt dành riêng cho
-            khán giả sẽ tiếp tục được hoàn thiện ở Giai đoạn 2. \\
+            \begin{tabenumerate}
+                \item Khi vào phòng đang thi đấu, máy chủ lập tức gửi bản sao trạng thái đầy đủ của
+                bàn cờ, số thứ tự sự kiện hiện hành và thời gian lượt còn lại để khán giả đồng bộ
+                ngay.
+                \item Trong suốt trận đấu, máy khách khán giả khóa toàn bộ thao tác chọn ô, chỉ nhận
+                chuỗi sự kiện từ máy chủ để diễn hoạt trực tiếp và trò chuyện trên kênh riêng dành
+                cho khán giả.
+            \end{tabenumerate} &
+            \begin{tabitemize}[itemsep=2pt]
+                \item Khán giả không thể gửi lệnh nước đi và không thể nhắn tin vào kênh của hai
+                người chơi chính nhằm tránh gợi ý nước đi.
+                \item Giao diện lớp phủ chuyên biệt dành riêng cho khán giả sẽ tiếp tục được hoàn
+                thiện ở Giai đoạn 2.
+            \end{tabitemize} \\
 \end{longtable}
 }
 

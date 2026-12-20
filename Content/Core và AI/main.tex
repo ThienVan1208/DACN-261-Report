@@ -3,13 +3,17 @@
 \subsubsection{Tổ chức kiến trúc logic tách rời và cấu hình cân bằng tập trung}
 Từ phân tích đánh đổi giữa các hướng triển khai trên Unity ở Mục 3.2, toàn bộ phần xử lý luật
 chơi của \textit{Convergence Chess} được thiết kế tách rời hoàn toàn khỏi đồ họa 3D và tổ chức
-quanh ba khối thành phần chính (minh họa tổ chức đối tượng và tài nguyên cấu hình trong Unity
-tại Hình \ref{fig:unity_core_config}):
+quanh ba khối thành phần chính:
 \begin{itemize}
     \item \textbf{Nguồn cấu hình cân bằng tập trung:} Lưu toàn bộ tham số trò chơi (ngân sách
-        $12$ điểm đội hình, chi phí điểm và chi phí AP của từng loại quân, mức hồi $+2$ AP mỗi
-        lượt, trần tích lũy $5$ AP, phụ phí hợp thể hiện đặt bằng $0$, giới hạn $3$ lượt bỏ và
-        $60$ lượt đấu) trong một tệp dữ liệu cấu hình riêng của Unity. Cách tổ chức này giúp
+        $12$ điểm đội hình, chi phí điểm và chi phí AP của từng loại quân, $3$ AP khởi đầu, mức
+        hồi $+2$ AP mỗi lượt, trần tích lũy $5$ AP, phụ phí hợp thể hiện đặt bằng $0$, giới hạn
+        $3$ lượt bỏ, $60$ lượt đấu và danh sách bật/tắt các quân được phép chọn trước trận như
+        khóa mua Hậu; riêng Vua là quân bắt buộc mặc định) trong một tệp dữ liệu cấu hình riêng
+        và điều chỉnh trực tiếp qua công cụ cấu hình nhiều thẻ trên Unity 6. Hình
+        \ref{fig:unity_core_config} minh họa thẻ thiết lập luật chơi chung (\textit{Gameplay},
+        trong đó trường \textit{Max Slots in Squad} tương ứng với trần ngân sách $12$ điểm đội
+        hình; thông số chi tiết từng loại quân nằm ở thẻ cấu hình quân). Cách tổ chức này giúp
         nhóm điều chỉnh cân bằng lối chơi nhanh chóng mà không phải sửa trực tiếp logic xử lý.
     \item \textbf{Cấu trúc trạng thái ván đấu thống nhất:} Lưu tập trung toàn bộ dữ liệu của một
         trận đấu trong cùng một cấu trúc duy nhất, gồm vị trí quân cờ trên lưới $36$ ô, $1$--$2$
@@ -25,8 +29,8 @@ tại Hình \ref{fig:unity_core_config}):
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.98\textwidth]{Content/Core và AI/images/unity_core_config_hierarchy.png}
-    \caption{Tổ chức bàn đấu độc lập và nguồn cấu hình cân bằng tập trung trong Unity 6}
+    \includegraphics[width=0.68\textwidth]{Content/Core và AI/images/unity_core_config_hierarchy.png}
+    \caption{Giao diện thiết lập các tham số luật chơi chung trong công cụ cấu hình tập trung trên Unity 6}
     \label{fig:unity_core_config}
 \end{figure}
 
@@ -111,7 +115,7 @@ gồm ba thành phần:
 \begin{enumerate}
     \item \textbf{Khung tìm kiếm Minimax Alpha-Beta tối ưu:} Cài đặt tìm kiếm cây trò chơi ở độ
         sâu mặc định $4$ với cắt tỉa Alpha-Beta, ghi nhớ nước cắt tỉa tốt theo độ sâu, bảng điểm
-        lịch sử cho nước đi thường và ưu tiên duyệt nước ăn quân hoặc hợp thể. Bảng hoán vị
+        lịch sử cho nước đi thường và ưu tiên duyệt nước ăn quân hoặc hợp thể. Bảng chuyển vị
         64-bit Zobrist băm toàn bộ trạng thái đặc thù của bàn cờ (vị trí quân, vật cản, kỹ năng,
         trạng thái hợp thể, AP hai bên, số lượt bỏ lượt, trạng thái Surge và phe tới lượt); đồng
         thời bộ tìm kiếm không trừ độ sâu tại bước kích hoạt đòn bồi Surge nhằm đánh giá trọn
@@ -128,8 +132,8 @@ gồm ba thành phần:
         \Delta V_{\text{NNUE}} = \lambda \cdot \left(\gamma \Phi_{\text{NNUE}}(s_{t+1}, p) -
         \Phi_{\text{NNUE}}(s_t, p)\right)
     \]
-    trong đó $\Phi_{\text{NNUE}}(s, p)$ là điểm đánh giá thế cờ $s$ theo góc nhìn phe đi $p$, $\gamma$ là hệ số chiết khấu và $\lambda$ là trọng số điều chỉnh biên độ phần thưởng dẫn hướng. Trong trận đấu, mạng chính sách cung cấp phân phối xác suất ưu tiên nước đi: bộ tìm kiếm duyệt đủ độ sâu với nước tốt nhất từ bảng hoán vị, toàn bộ nước ăn quân hoặc hợp thể và nhóm khoảng $5$ nước đi được ưu tiên (hoặc nhóm đạt ngưỡng xác suất tích lũy $90\%$); các nước đi tĩnh còn lại chỉ được thăm dò ở độ sâu giảm $2$ tầng và được kiểm chứng lại ở độ sâu đầy đủ nếu xuất hiện điểm vượt trội.
-    \item \textbf{Mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE):} Thay vì dự đoán toàn bộ điểm thế cờ từ đầu, mạng giữ điểm đánh giá viết tay $V_{\text{base}}(s)$ làm điểm nền (\textit{baseline}) và học phần hiệu chỉnh nhỏ cho các tình huống chiến thuật tinh tế mà luật viết tay khó mô tả \cite{nnue, nnue_stockfish}. Kiến trúc mạng ba tầng gọn nhẹ được tóm tắt tại Bảng \ref{tab:nnue_arch}:
+    trong đó $\Phi_{\text{NNUE}}(s, p)$ là điểm đánh giá thế cờ $s$ theo góc nhìn phe đi $p$, $\gamma$ là hệ số chiết khấu và $\lambda$ là trọng số điều chỉnh biên độ phần thưởng dẫn hướng. Trong trận đấu, mạng chính sách cung cấp phân phối xác suất ưu tiên nước đi: bộ tìm kiếm duyệt đủ độ sâu với nước tốt nhất từ bảng chuyển vị, toàn bộ nước ăn quân hoặc hợp thể và nhóm khoảng $5$ nước đi được ưu tiên (hoặc nhóm đạt ngưỡng xác suất tích lũy $90\%$); các nước đi tĩnh còn lại chỉ được thăm dò ở độ sâu giảm $2$ tầng và được kiểm chứng lại ở độ sâu đầy đủ nếu xuất hiện điểm vượt trội.
+    \item \textbf{Mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE):} Lấy cảm hứng từ kiến trúc mạng đánh giá nông đầu vào thưa trên CPU của NNUE \cite{nnue, nnue_stockfish}, nhóm xây dựng mô hình hiệu chỉnh phần dư: thay vì dự đoán toàn bộ điểm thế cờ từ đầu, mạng giữ điểm đánh giá viết tay $V_{\text{base}}(s)$ làm nền (\textit{baseline}) và chỉ học phần hiệu chỉnh nhỏ cho các tình huống chiến thuật tinh tế mà luật viết tay khó mô tả. Kiến trúc mạng ba tầng gọn nhẹ được tóm tắt tại Bảng \ref{tab:nnue_arch}:
     \begin{table}[H]
         \centering
         \caption{Tóm tắt kiến trúc mạng đánh giá nhanh hiệu chỉnh phần dư (Residual NNUE)}
@@ -171,7 +175,7 @@ Song song với Hybrid Bot dựa trên mạng nơ-ron, nhóm phát triển \text
 tuệ nhân tạo ký hiệu (Symbolic AI) có thể giải thích được (lấy cảm hứng từ FunSearch
 \cite{funsearch}):
 \begin{itemize}
-    \item Toàn bộ trạng thái bàn cờ $6 \times 6$ được biểu diễn siêu gọn trên lưới $36$ ô, cho phép Gemini API sinh và tiến hóa từng mô-đun quy tắc đánh giá ngắn gọn ứng với $8$ ngữ cảnh chiến thuật riêng biệt: luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp thể, tàn cuộc ít quân, tranh chấp khiên hộ mệnh, Vua bị đe dọa, đua phong cấp Tốt và trạng thái tích trữ AP cao. Mỗi mô-đun đều được bọc cơ chế đánh giá đối xứng giữa hai phe để bảo đảm công bằng.
+    \item Toàn bộ trạng thái bàn cờ $6 \times 6$ được biểu diễn siêu gọn trên lưới $36$ ô, cho phép Gemini API \cite{gemini_api} sinh và tiến hóa từng mô-đun quy tắc đánh giá ngắn gọn ứng với $8$ ngữ cảnh chiến thuật riêng biệt: luôn áp dụng, khai cuộc chưa hợp thể, trung cuộc đã hợp thể, tàn cuộc ít quân, tranh chấp khiên hộ mệnh, Vua bị đe dọa, đua phong cấp Tốt và trạng thái tích trữ AP cao. Mỗi mô-đun đều được bọc cơ chế đánh giá đối xứng giữa hai phe để bảo đảm công bằng.
     \item Mỗi quy tắc mới do LLM đề xuất đều phải vượt qua \textbf{4 cổng kiểm định tự động}:
     \begin{enumerate}
         \item Kiểm tra tính an toàn cú pháp và hiệu năng bộ nhớ;
@@ -359,7 +363,7 @@ nghiệm để cân bằng thang đo giữa không gian thông số, không gian
         ảnh chân dung chụp nghiêng.
 \end{itemize}
 
-Khi xuất sang định dạng ONNX để chạy thực tế trong Unity 6, nhánh phụ dự đoán góc đầu và toàn bộ
+Khi xuất sang định dạng ONNX \cite{onnx} để chạy thực tế trong Unity 6, nhánh phụ dự đoán góc đầu và toàn bộ
 tổ hợp Teacher được loại bỏ hoàn toàn, chỉ giữ lại phần thân mạng và nhánh chính thành tệp mô
 hình $8.71\text{ MB}$ mỗi giới tính (tốc độ xử lý và sai số kiểm định trình bày tại Chương 6).
 
@@ -408,7 +412,7 @@ minh họa trực tiếp kết quả trung gian qua năm bước liên tiếp tr
 \subsubsection{Đánh giá ưu và nhược điểm của giải pháp Smart Customization tự xây dựng}
 \begin{itemize}
     \item \textbf{Ưu điểm:}Mô hình dự đoán hình học có dung lượng nhỏ ($8.71\text{ MB}$ mỗi giới tính), tách được đầu vào điểm mốc 2D khỏi điều kiện ánh sáng ảnh chụp và kết hợp với quy trình xử lý da cho bề mặt liền mạch vùng cổ cùng bản đồ pháp tuyến mịn.
-    \item \textbf{Nhược điểm:} Ở giai đoạn hiện tại, kết quả tái tạo mới dừng ở mức gợi đúng khung xương đại thể và tông da, chưa đạt mức nhận diện cao như các nghiên cứu chuyên biệt kiểu \textbf{MeInGame} \cite{meingame}. Lý do đến từ chuỗi đánh đổi có chủ đích:
+    \item \textbf{Nhược điểm:} Ở giai đoạn hiện tại, kết quả tái tạo mới dừng ở mức gợi đúng khung xương đại thể và tông da, chưa đạt mức nhận diện cao như các nghiên cứu chuyên biệt kiểu \textbf{MeInGame}. Lý do đến từ chuỗi đánh đổi có chủ đích:
     \begin{itemize}
         \item Mạng Student chỉ dùng $968$ đặc trưng điểm mốc 2D thay vì ảnh RGB gốc.
         \item Sai số trung bình vài milimét khi quy đổi qua $60$ thông số MPFB v2 tuy nhỏ trên toàn vùng trán--má nhưng lại dễ làm lệch thần thái tại các vùng nhạy cảm như mắt, mũi, miệng (vốn còn bị khóa $48$ thông số để giữ môi khép khi diễn hoạt).
